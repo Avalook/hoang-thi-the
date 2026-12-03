@@ -325,7 +325,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .fc-modal.open{display:flex;animation:fcFade .3s ease}
 .save-modal{z-index:1200;gap:16px;overflow-y:auto}
 .save-img{display:block;width:min(100%,64vh,520px);aspect-ratio:1;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.save-hint{margin:0;color:#F9EFE6;font-family:'HTT Body',sans-serif;font-size:14px;text-align:center}
+.save-hint{margin:0;max-width:340px;line-height:1.6;color:#F9EFE6;font-family:'HTT Body',sans-serif;font-size:14px;text-align:center}
+.save-modal .fc-btn{text-decoration:none}
 .save-modal .fc-btn[hidden]{display:none}
 @keyframes fcFade{from{opacity:0}to{opacity:1}}
 .fc-wrap{position:relative;width:min(90vmin, 900px);height:min(90vmin, 900px)}
@@ -610,12 +611,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
   </div>
 </div>
 
-<!-- Điện thoại: hiện ảnh đã dựng để người dùng lưu -->
+<!-- Trình duyệt nằm trong app: hiện ảnh đã dựng để người dùng lưu -->
 <div class="fc-modal save-modal" id="saveModal" role="dialog" aria-modal="true" aria-label="Lưu ảnh thiệp">
   <img class="save-img" id="saveImg" alt="Ảnh thiệp của bạn">
-  <p class="save-hint">Nhấn giữ vào ảnh rồi chọn <b>Lưu ảnh</b>.</p>
+  <p class="save-hint">Ứng dụng bạn đang mở không cho tải thẳng.<br><b>Nhấn giữ vào ảnh để lưu</b>, hoặc mở trang bằng Safari / Chrome rồi bấm Tải ảnh.</p>
   <div class="fc-tools">
     <button class="fc-btn primary" id="saveShare" type="button">Lưu qua bảng chia sẻ</button>
+    <a class="fc-btn primary" id="saveChrome" hidden>Mở bằng Chrome</a>
     <button class="fc-btn" id="saveClose" type="button">Đóng</button>
   </div>
 </div>
@@ -1169,7 +1171,7 @@ async function saveCardFile(file){
   // Save via Claude's downloads capability
   if (downloadsApi) {
     await downloadsApi.save({ filename: file.name, data: file });
-  } else if (isPhone()) {
+  } else if (isInAppBrowser()) {
     // Trình duyệt trong Zalo/Messenger không tải được qua a[download] → hiện ảnh để lưu.
     await showSaveImage(file);
     return 'shown';
@@ -1178,14 +1180,31 @@ async function saveCardFile(file){
     const a = document.createElement('a');
     a.href = url; a.download = file.name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    // iPhone hỏi xác nhận trước khi tải: thu hồi URL sớm là hỏng lượt tải (WebKit bug 211234).
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
   }
   return 'downloaded';
 }
 
-function isPhone(){
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-    || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function isInAppBrowser(){
+  const ua = navigator.userAgent;
+  return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Barcelona|Line\/|MicroMessenger|musical_ly|BytedanceWebview|; wv\)/i.test(ua)
+    // WebView trên iPhone thường không có chữ "Safari/" mà Safari, Chrome, Firefox đều có
+    || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+}
+
+// Android trong app: link intent mở trang bằng Chrome, ở đó bấm Tải ảnh là về luôn.
+// https://developer.chrome.com/docs/android/intents
+function chromeIntentUrl(pageUrl){
+  const url = new URL(pageUrl);
+  return 'intent://' + url.host + url.pathname + '#Intent;scheme=https;package=com.android.chrome;'
+    + 'S.browser_fallback_url=' + encodeURIComponent(url.origin + url.pathname) + ';end';
+}
+
+const saveChrome = document.getElementById('saveChrome');
+if (/Android/i.test(navigator.userAgent)) {
+  saveChrome.href = chromeIntentUrl(location.href);
+  saveChrome.hidden = false;
 }
 
 const saveModal = document.getElementById('saveModal');

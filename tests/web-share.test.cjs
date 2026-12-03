@@ -80,19 +80,61 @@ test('unsupported browser downloads the PNG and reports clipboard failure truthf
   assert.equal(result.copied, false);
 });
 
-test('phones show the card image instead of an a[download] link that in-app browsers reject', async () => {
-  const implementation = html.match(/^async function saveCardFile\(file\)\{[\s\S]*?^\}/m)?.[0];
-  assert.ok(implementation, 'Expected a card file saver');
-  const shown = [];
-  const file = {type:'image/png'};
-  const result = await vm.runInNewContext(implementation + '\nsaveCardFile(file);', {
-    file, downloadsApi: null,
-    isPhone: () => true,
-    showSaveImage: async value => { shown.push(value); },
-    document: {createElement() { throw new Error('a[download] must not be used on phones'); }},
+const functionSource = name => {
+  const source = html.match(new RegExp(`^(async )?function ${name}\\([^)]*\\)\\{[\\s\\S]*?^\\}`, 'm'))?.[0];
+  assert.ok(source, 'Expected function ' + name);
+  return source;
+};
+
+async function saveWith(userAgent) {
+  const log = [];
+  const file = {name:'thiep.png', type:'image/png'};
+  const link = {click() { log.push(['download', this.download]); }};
+  const result = await vm.runInNewContext(
+    functionSource('isInAppBrowser') + '\n' + functionSource('saveCardFile') + '\nsaveCardFile(file);', {
+      file, downloadsApi: null, navigator: {userAgent},
+      showSaveImage: async () => { log.push(['shown']); },
+      URL: {createObjectURL: () => 'blob:x', revokeObjectURL() {}},
+      document: {createElement: () => link, body: {appendChild() {}, removeChild() {}}},
+      setTimeout: (fn, ms) => { log.push(['revoke-after', ms]); },
+    });
+  return {result, log};
+}
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
+
+for (const [name, userAgent] of [
+  ['Safari on iPhone', IPHONE + 'Version/18.0 Mobile/15E148 Safari/604.1'],
+  ['Chrome on iPhone', IPHONE + 'CriOS/140.0 Mobile/15E148 Safari/604.1'],
+  ['Chrome on Android', 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36'],
+  ['Samsung Internet', 'Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0 Mobile Safari/537.36'],
+]) {
+  test(name + ' downloads the card on the first tap', async () => {
+    const {result, log} = await saveWith(userAgent);
+    assert.equal(result, 'downloaded');
+    assert.deepEqual(log, [['download', 'thiep.png'], ['revoke-after', 60000]]);
   });
-  assert.equal(result, 'shown');
-  assert.deepEqual(shown, [file]);
+}
+
+for (const [name, userAgent] of [
+  ['Zalo', IPHONE + 'Mobile/15E148 Zalo iOS/600'],
+  ['Messenger', IPHONE + 'Mobile/15E148 [FBAN/MessengerForiOS;FBAV/500.0]'],
+  ['unnamed iPhone webview', IPHONE + 'Mobile/15E148'],
+  ['Android webview', 'Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0 Mobile Safari/537.36'],
+]) {
+  test(name + ' shows the card image because the app blocks downloads', async () => {
+    const {result, log} = await saveWith(userAgent);
+    assert.equal(result, 'shown');
+    assert.deepEqual(log, [['shown']]);
+  });
+}
+
+test('Android in-app browsers get a Chrome link to the same page without query data', () => {
+  const link = vm.runInNewContext(functionSource('chromeIntentUrl') + '\nchromeIntentUrl(page);', {
+    URL, page: site + '?zarsrc=30#x',
+  });
+  assert.equal(link, 'intent://avalook.github.io/hoang-thi-the/#Intent;scheme=https;package=com.android.chrome;'
+    + 'S.browser_fallback_url=https%3A%2F%2Favalook.github.io%2Fhoang-thi-the%2F;end');
 });
 
 test('canceled or unavailable share sheet keeps the file for explicit download', async () => {
