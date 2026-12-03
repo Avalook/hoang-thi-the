@@ -381,6 +381,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .cap-img{display:block;width:min(220px,60%);aspect-ratio:1;margin:0 auto 18px;border-radius:8px;background:#F9EFE6;box-shadow:0 4px 14px rgba(51,45,79,.25)}
 .cap-img:not([src]){box-shadow:none;border:1.5px dotted #332D4F}
 .cap-btn:disabled{opacity:.45;cursor:wait}
+.share-notice{position:fixed;z-index:1200;inset:auto 16px calc(16px + env(safe-area-inset-bottom));width:fit-content;max-width:calc(100% - 32px);margin:0 auto;padding:10px 16px;border-radius:12px;background:#332D4F;color:#FEFEFE;font:13px/1.45 'HTT Body',sans-serif}
+.share-notice:empty{display:none}
 </style>
 </head>
 <body>
@@ -537,6 +539,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
     <div class="footer">© 2026 Avalook. All rights reserved</div>
   </div>
 </div>
+
+<p class="share-notice" id="shareNotice" role="status"></p>
 
 <!-- Caption sheet -->
 <div class="cap-modal" id="capModal" role="dialog" aria-modal="true" aria-labelledby="capTitle">
@@ -1189,6 +1193,7 @@ const capModal = document.getElementById('capModal');
 const capText  = document.getElementById('capText');
 const capNote  = document.getElementById('capNote');
 const capStatus = document.getElementById('capStatus');
+const shareNotice = document.getElementById('shareNotice');
 const capNetworks = document.getElementById('capNetworks');
 const capGo    = document.getElementById('capGo');
 const capImg     = document.getElementById('capImg');
@@ -1199,6 +1204,13 @@ const APP_NAME  = {fb:'Facebook', th:'Threads', ig:'Instagram'};
 const CARD_SHARE_URL = document.querySelector('meta[property="og:url"]').content;
 const hasCrossposter = () => document.documentElement.dataset.httCrossposter === '1';
 let crossposterBusy = false;
+let shareNoticeTimer;
+
+function showShareNotice(message){
+  clearTimeout(shareNoticeTimer);
+  shareNotice.textContent = message;
+  shareNoticeTimer = setTimeout(() => { shareNotice.textContent = ''; }, 6000);
+}
 
 function sendCardToCrossposter(platform, file, text){
   return new Promise(resolve => {
@@ -1247,8 +1259,52 @@ async function prepareCardShare(){
   }
 }
 
-shareBtn.addEventListener('click', () => {
-  if (state === 'card' && currentCard) openCaption(null);
+async function shareCardFile(file, text){
+  // Start copying before opening the share sheet without losing the click gesture.
+  const clipboard = copyCaption(text, false);
+  let action;
+  try {
+    if (canShareFile(file)) {
+      await navigator.share({ files: [file], text });
+      action = 'shared';
+    } else {
+      await saveCardFile(file);
+      action = 'downloaded';
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') console.warn('Không chia sẻ được ảnh thiệp', error);
+    action = 'fallback';
+  }
+  return {action, copied: await clipboard};
+}
+
+shareBtn.addEventListener('click', async () => {
+  if (state !== 'card' || !currentCard) return;
+  const card = currentCard;
+  const file = pngCache?.card === card ? pngCache.file : null;
+  if (!file) {
+    await openCaption(null);
+    return;
+  }
+  shareBtn.disabled = true;
+  try {
+    const result = await shareCardFile(file, DEFAULT_CAPTION);
+    if (card !== currentCard || state !== 'card') return;
+    const instruction = result.copied
+      ? 'Đã sao chép nội dung. Chọn Dán nếu ô bài viết còn trống.'
+      : 'Chưa sao chép được nội dung. Dùng nút Sao chép nội dung trên thiệp.';
+    if (result.action === 'shared' && result.copied) {
+      showShareNotice(instruction);
+      return;
+    }
+    await openCaption(null);
+    if (card !== currentCard || state !== 'card') return;
+    const prefix = result.action === 'downloaded' ? 'Ảnh thiệp đã tải. '
+      : result.action === 'fallback' ? 'Bạn có thể tải ảnh thiệp ở đây. ' : '';
+    capStatus.textContent = prefix + instruction;
+  } finally {
+    if (card === currentCard && state === 'card') shareBtn.disabled = false;
+  }
 });
 
 function shareHint(target, file){
@@ -1290,9 +1346,15 @@ async function openCaption(target, text = DEFAULT_CAPTION){
   }
 }
 function closeCaption(){ capModal.classList.remove('open'); }
-async function copyCaption(){
-  try{ await navigator.clipboard.writeText(capText.value.trim()); return true; }
-  catch(e){ capText.select(); try{ return document.execCommand('copy'); }catch(_){ return false; } }
+async function copyCaption(text = capText.value.trim(), selectOnFailure = true){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    if (!selectOnFailure) return false;
+    capText.select();
+    try { return document.execCommand('copy'); } catch { return false; }
+  }
 }
 function openApp(url, label){
   const link = document.createElement('a');
@@ -1322,16 +1384,20 @@ capGo.addEventListener('click', async () => {
   if (!capFile || capTarget !== 'ig') return;
 
   if (!capGo.dataset.manual && canShareFile(capFile)) {
-    try {
-      await navigator.share({ files: [capFile], text: capText.value.trim() });
-      return;
-    } catch (error) {
-      if (error.name !== 'AbortError') console.warn('Không mở được bảng chia sẻ', error);
-      capStatus.textContent = 'Bạn có thể tải ảnh, sao chép nội dung rồi mở Instagram.';
-      capGo.textContent = 'Mở Instagram';
-      capGo.dataset.manual = 'true';
+    const result = await shareCardFile(capFile, capText.value.trim());
+    if (capTarget !== 'ig' || !capModal.classList.contains('open')) return;
+    if (result.action === 'shared') {
+      capStatus.textContent = result.copied
+        ? 'Đã sao chép nội dung. Chọn Dán nếu ô bài viết còn trống.'
+        : 'Chưa sao chép được nội dung. Bạn có thể dùng nút Sao chép nội dung.';
       return;
     }
+    capStatus.textContent = 'Bạn có thể tải ảnh rồi mở Instagram. ' + (result.copied
+      ? 'Nội dung đã sao chép.'
+      : 'Dùng nút Sao chép nội dung trước khi mở Instagram.');
+    capGo.textContent = 'Mở Instagram';
+    capGo.dataset.manual = 'true';
+    return;
   }
   capStatus.textContent = 'Trên Instagram, chọn Tạo bài viết rồi thêm ảnh và nội dung đã chuẩn bị.';
   openApp('https://www.instagram.com/', 'Mở Instagram');

@@ -40,3 +40,50 @@ test('preview has a public canonical URL, description and a real local image', (
   assert.ok(image?.startsWith(site));
   assert.ok(existsSync(join(root, image.slice(site.length))));
 });
+
+function shareCardFixture({supports = true, error, copied = true} = {}) {
+  const implementation = html.match(/^async function shareCardFile\(file, text\)\{[\s\S]*?^\}/m)?.[0];
+  assert.ok(implementation, 'Expected an image-and-caption share handler');
+  const calls = [];
+  const file = {type:'image/png'};
+  const text = 'Một lời cảm ơn';
+  const result = vm.runInNewContext(implementation + '\nshareCardFile(file, text);', {
+    file, text,
+    copyCaption(value) {
+      calls.push(['copy', value]);
+      return Promise.resolve(copied);
+    },
+    canShareFile: () => supports,
+    navigator: {share(payload) {
+      calls.push(['share', payload.files[0], payload.text]);
+      return error ? Promise.reject(error) : Promise.resolve();
+    }},
+    saveCardFile(value) {calls.push(['download', value]);},
+    console: {warn() {}},
+  });
+  return {result, calls, file, text};
+}
+
+test('native share starts with the PNG and caption in the same click as clipboard', async () => {
+  const flow = shareCardFixture();
+  assert.deepEqual(flow.calls, [['copy', flow.text], ['share', flow.file, flow.text]]);
+  const result = await flow.result;
+  assert.equal(result.action, 'shared');
+  assert.equal(result.copied, true);
+});
+
+test('unsupported browser downloads the PNG and reports clipboard failure truthfully', async () => {
+  const flow = shareCardFixture({supports:false, copied:false});
+  const result = await flow.result;
+  assert.deepEqual(flow.calls, [['copy', flow.text], ['download', flow.file]]);
+  assert.equal(result.action, 'downloaded');
+  assert.equal(result.copied, false);
+});
+
+test('canceled or unavailable share sheet keeps the file for explicit download', async () => {
+  const flow = shareCardFixture({error:new DOMException('', 'AbortError')});
+  const result = await flow.result;
+  assert.equal(result.action, 'fallback');
+  assert.equal(result.copied, true);
+  assert.equal(flow.calls.some(([action]) => action === 'download'), false);
+});
