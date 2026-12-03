@@ -323,6 +323,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 /* --- Full-size card modal --- */
 .fc-modal{position:fixed;inset:0;z-index:1000;display:none;background:rgba(20,15,30,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:20px}
 .fc-modal.open{display:flex;animation:fcFade .3s ease}
+.save-modal{z-index:1200;gap:16px;overflow-y:auto}
+.save-img{display:block;width:min(100%,64vh,520px);aspect-ratio:1;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.save-hint{margin:0;color:#F9EFE6;font-family:'HTT Body',sans-serif;font-size:14px;text-align:center}
+.save-modal .fc-btn[hidden]{display:none}
 @keyframes fcFade{from{opacity:0}to{opacity:1}}
 .fc-wrap{position:relative;width:min(90vmin, 900px);height:min(90vmin, 900px)}
 #tcardFull{position:relative!important;left:0!important;top:0!important;width:100%!important;height:100%!important;opacity:1!important;pointer-events:auto!important;transform:none!important;--cs:min(90vmin, 900px);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -603,6 +607,16 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
       Tải ảnh
     </button>
     <button class="fc-btn" id="fcClose" type="button">Đóng</button>
+  </div>
+</div>
+
+<!-- Điện thoại: hiện ảnh đã dựng để người dùng lưu -->
+<div class="fc-modal save-modal" id="saveModal" role="dialog" aria-modal="true" aria-label="Lưu ảnh thiệp">
+  <img class="save-img" id="saveImg" alt="Ảnh thiệp của bạn">
+  <p class="save-hint">Nhấn giữ vào ảnh rồi chọn <b>Lưu ảnh</b>.</p>
+  <div class="fc-tools">
+    <button class="fc-btn primary" id="saveShare" type="button">Lưu qua bảng chia sẻ</button>
+    <button class="fc-btn" id="saveClose" type="button">Đóng</button>
   </div>
 </div>
 
@@ -1155,15 +1169,54 @@ async function saveCardFile(file){
   // Save via Claude's downloads capability
   if (downloadsApi) {
     await downloadsApi.save({ filename: file.name, data: file });
+  } else if (isPhone()) {
+    // Trình duyệt trong Zalo/Messenger không tải được qua a[download] → hiện ảnh để lưu.
+    await showSaveImage(file);
+    return 'shown';
   } else {
-    // Fallback (local test outside artifact viewer)
     const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url; a.download = file.name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
   }
+  return 'downloaded';
 }
+
+function isPhone(){
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+
+const saveModal = document.getElementById('saveModal');
+const saveImg   = document.getElementById('saveImg');
+const saveShare = document.getElementById('saveShare');
+let saveFile = null;
+
+async function showSaveImage(file){
+  // data: URL (không dùng blob:) để nhấn giữ lưu được cả trong trình duyệt nhúng
+  saveImg.src = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  saveFile = file;
+  saveShare.hidden = !canShareFile(file);
+  saveModal.classList.add('open');
+}
+saveShare.addEventListener('click', async () => {
+  try {
+    await navigator.share({ files: [saveFile] });
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      console.warn('Không mở được bảng chia sẻ', error);
+      saveShare.hidden = true;
+    }
+  }
+});
+document.getElementById('saveClose').addEventListener('click', () => saveModal.classList.remove('open'));
+saveModal.addEventListener('click', e => { if (e.target === saveModal) saveModal.classList.remove('open'); });
 
 async function exportCardAsPNG(){
   if (!currentCard) return;
@@ -1268,8 +1321,7 @@ async function shareCardFile(file, text){
       await navigator.share({ files: [file], text });
       action = 'shared';
     } else {
-      await saveCardFile(file);
-      action = 'downloaded';
+      action = await saveCardFile(file) || 'downloaded';
     }
   } catch (error) {
     if (error.name !== 'AbortError') console.warn('Không chia sẻ được ảnh thiệp', error);

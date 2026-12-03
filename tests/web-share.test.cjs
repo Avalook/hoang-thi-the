@@ -80,6 +80,21 @@ test('unsupported browser downloads the PNG and reports clipboard failure truthf
   assert.equal(result.copied, false);
 });
 
+test('phones show the card image instead of an a[download] link that in-app browsers reject', async () => {
+  const implementation = html.match(/^async function saveCardFile\(file\)\{[\s\S]*?^\}/m)?.[0];
+  assert.ok(implementation, 'Expected a card file saver');
+  const shown = [];
+  const file = {type:'image/png'};
+  const result = await vm.runInNewContext(implementation + '\nsaveCardFile(file);', {
+    file, downloadsApi: null,
+    isPhone: () => true,
+    showSaveImage: async value => { shown.push(value); },
+    document: {createElement() { throw new Error('a[download] must not be used on phones'); }},
+  });
+  assert.equal(result, 'shown');
+  assert.deepEqual(shown, [file]);
+});
+
 test('canceled or unavailable share sheet keeps the file for explicit download', async () => {
   const flow = shareCardFixture({error:new DOMException('', 'AbortError')});
   const result = await flow.result;
