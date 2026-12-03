@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoàng Thị Thế — Cõi Trăng Huyền Truyện</title>
+<meta name="description" content="Thiệp cảm ơn gửi riêng cho những người đã đồng hành cùng Hoàng Thị Thế — Cõi Trăng Huyền Truyện.">
+<meta property="og:title" content="Thiệp cảm ơn — Hoàng Thị Thế">
+<meta property="og:description" content="Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:'HTT Body';src:url(font-lexend.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'HTT Head';src:url(font-stampa.otf) format('opentype');font-display:swap}
+@font-face{font-family:'HTT Sub';src:url(font-voltaire.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'HTT Sign';src:url(font-motherland.ttf) format('truetype');font-display:swap}
+
+:root{
+  --navy:#332D4F;
+  --purple:#726787;
+  --orange:#EB9363;
+  --cream:#F9EFE6;
+  --gold:#F0D59E;
+  --pink:#DEB5BD;
+  --paper:#EFE1CC;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(paper-desk.jpg) center/cover;font-family:'HTT Body',sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+
+#bgBand{position:fixed;left:0;right:0;bottom:0;top:100%;background:url(silk.jpg) center/cover #E7D5B3;box-shadow:inset 0 3px 6px rgba(80,55,15,.18)}
+#viewport{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;transform-origin:center center;overflow:hidden;border:0;background:var(--paper) center/cover}
+#stage.desktop{width:1280px;height:720px;border-radius:0;background-image:url(paper-desk.jpg)}
+#stage.mobile{width:390px;height:844px;border-radius:0;background-image:url(paper-mob.jpg)}
+
+/* --- Silk band --- */
+.silk-band{position:absolute;left:0;right:0;background:url(silk.jpg) center/cover var(--gold);box-shadow:inset 0 3px 6px rgba(80,55,15,.18);z-index:0}
+.desktop .silk-band{top:560px;height:160px}
+.mobile .silk-band{top:650px;height:194px}
+
+/* --- Footer --- */
+.footer{position:absolute;left:0;right:0;z-index:12;pointer-events:none;letter-spacing:.04em;opacity:.8;transition:top .6s;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--navy);font-family:'HTT Body',sans-serif}
+.desktop .footer{top:694px;height:26px}
+.mobile .footer{top:812px;height:28px}
+
+/* --- CTA stamp (top right) --- */
+.cta{position:absolute;top:31px;z-index:8;text-decoration:none;filter:drop-shadow(0 6px 7px rgba(51,45,79,.3));transform:rotate(3deg);cursor:pointer;transition:transform .3s;background:transparent;border:none;padding:0}
+.cta:hover{transform:rotate(3deg) scale(1.04)}
+.desktop .cta{right:44px;width:214px;height:52px}
+.mobile .cta{right:12px;top:26px;width:172px;height:42px}
+.cta svg.stamp{position:absolute;inset:0;display:block;width:100%;height:100%}
+.cta-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--navy);font-family:'HTT Head',sans-serif;line-height:1.15;text-align:center}
+.desktop .cta-inner{font-size:13px;letter-spacing:.06em}
+.mobile .cta-inner{font-size:10px;letter-spacing:.04em}
+.cta-line1{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* --- Logo (positions driven by state) --- */
+.logo{position:absolute;display:block;z-index:1;object-fit:contain;transition:all .6s cubic-bezier(.4,0,.2,1);
+  mix-blend-mode:multiply;filter:contrast(1.05) brightness(.97)}
+[data-state="email"] .logo,[data-state="wait"] .logo,[data-state="card"] .logo{opacity:0;pointer-events:none}
+/* project symbol: replaces the text logo on the email + card screens */
+.logo-sym{position:absolute;z-index:2;opacity:0;pointer-events:none;transition:opacity .5s .15s;
+  mix-blend-mode:multiply;filter:contrast(1.05) brightness(.97)}
+.desktop .logo-sym{left:44px;top:22px;width:66px;height:66px}
+.mobile .logo-sym{left:14px;top:18px;width:52px;height:52px}
+[data-state="email"] .logo-sym,[data-state="wait"] .logo-sym,[data-state="card"] .logo-sym{opacity:1}
+/* Closed (default) */
+.desktop[data-state="closed"] .logo{left:320px;top:66px;width:640px;height:141px}
+.mobile[data-state="closed"] .logo{left:45px;top:88px;width:300px;height:66px}
+/* Email */
+.desktop[data-state="email"] .logo{left:450px;top:20px;width:380px;height:84px}
+.mobile[data-state="email"] .logo{left:65px;top:74px;width:260px;height:57px}
+/* Wait */
+.desktop[data-state="wait"] .logo{left:360px;top:36px;width:560px;height:124px}
+.mobile[data-state="wait"] .logo{left:45px;top:88px;width:300px;height:66px}
+/* Card */
+.desktop[data-state="card"] .logo{left:460px;top:14px;width:360px;height:79px}
+.mobile[data-state="card"] .logo{left:65px;top:84px;width:260px;height:57px}
+
+/* --- Postcards: closed state default values (desktop) --- */
+.pc{position:absolute;background:#F5EFE2;padding:10px 10px 24px;border-radius:2px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 16px 30px rgba(70,35,10,.24),0 2px 5px rgba(70,35,10,.22);
+    transition:left .7s cubic-bezier(.5,.05,.2,1),top .7s cubic-bezier(.5,.05,.2,1),width .7s cubic-bezier(.5,.05,.2,1),height .7s cubic-bezier(.5,.05,.2,1),transform .7s cubic-bezier(.5,.05,.2,1),opacity .4s,translate .22s cubic-bezier(.2,.7,.3,1),scale .25s ease,box-shadow .25s ease;z-index:3;
+    translate:0 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pc img{-webkit-user-drag:none;pointer-events:none}
+.pc:hover{scale:1.035;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 24px 40px rgba(70,35,10,.3),0 3px 8px rgba(70,35,10,.24)}
+.pc.dragging{cursor:grabbing;scale:1.06;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 34px 50px rgba(70,35,10,.34),0 4px 10px rgba(70,35,10,.26)}
+[data-state="wait"] .pc,[data-state="card"] .pc{cursor:default}
+.pc .photo{display:block;width:100%;height:100%;overflow:hidden}
+.pc .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pc .cap{position:absolute;left:12px;bottom:5px;font-size:8px;font-family:'HTT Body',sans-serif;color:#6B6558}
+
+/* DESKTOP closed — 5 postcards */
+.desktop[data-state="closed"] .pc-1{left:28px;top:236px;width:250px;height:170px;transform:rotate(-6deg);opacity:1}
+.desktop[data-state="closed"] .pc-2{left:22px;top:446px;width:125px;height:175px;transform:rotate(-8deg);opacity:1;z-index:4}
+.desktop[data-state="closed"] .pc-3{left:140px;top:470px;width:160px;height:108px;transform:rotate(5deg);opacity:1;z-index:5}
+.desktop[data-state="closed"] .pc-4{left:1000px;top:236px;width:250px;height:167px;transform:rotate(6deg);opacity:1}
+.desktop[data-state="closed"] .pc-5{left:1008px;top:450px;width:240px;height:162px;transform:rotate(-5deg);opacity:1;z-index:5}
+
+/* DESKTOP email — 4 visible */
+.desktop[data-state="email"] .pc-1{left:28px;top:196px;width:250px;height:170px;transform:rotate(-6deg);opacity:1}
+.desktop[data-state="email"] .pc-3{left:50px;top:420px;width:220px;height:148px;transform:rotate(4deg);opacity:1}
+.desktop[data-state="email"] .pc-4{left:1004px;top:180px;width:240px;height:160px;transform:rotate(6deg);opacity:1}
+.desktop[data-state="email"] .pc-5{left:1010px;top:420px;width:220px;height:148px;transform:rotate(-4deg);opacity:1}
+.desktop[data-state="email"] .pc-2{left:-250px;opacity:0}
+
+/* MOBILE closed */
+.mobile[data-state="closed"] .pc-1{left:-18px;top:176px;width:150px;height:102px;transform:rotate(-8deg);opacity:1}
+.mobile[data-state="closed"] .pc-4{left:258px;top:170px;width:150px;height:100px;transform:rotate(8deg);opacity:1}
+.mobile[data-state="closed"] .pc-3{left:-16px;top:626px;width:132px;height:86px;transform:rotate(-7deg);opacity:1}
+.mobile[data-state="closed"] .pc-5{left:272px;top:620px;width:132px;height:88px;transform:rotate(7deg);opacity:1}
+.mobile[data-state="closed"] .pc-2{left:-120px;top:420px;width:100px;height:136px;transform:rotate(-10deg);opacity:0;pointer-events:none}
+
+/* MOBILE email — 3 visible */
+.mobile[data-state="email"] .pc-1{left:-50px;top:548px;width:180px;height:122px;transform:rotate(-9deg);opacity:1}
+.mobile[data-state="email"] .pc-4{left:262px;top:562px;width:170px;height:113px;transform:rotate(10deg);opacity:1}
+.mobile[data-state="email"] .pc-3{left:122px;top:612px;width:150px;height:100px;transform:rotate(3deg);opacity:1}
+.mobile[data-state="email"] .pc-2,.mobile[data-state="email"] .pc-5{opacity:0}
+
+/* Wait + Card: all postcards hidden */
+[data-state="wait"] .pc,[data-state="card"] .pc{opacity:0;transform:scale(.3);pointer-events:none}
+
+/* Về trang chủ: ảnh giữ nguyên vị trí lúc ẩn → chỉ mờ/phóng ra tại chỗ, không trượt từ góc */
+.desktop[data-state="wait"] .pc-1,.desktop[data-state="card"] .pc-1{left:28px;top:236px;width:250px;height:170px}
+.desktop[data-state="wait"] .pc-2,.desktop[data-state="card"] .pc-2{left:22px;top:446px;width:125px;height:175px}
+.desktop[data-state="wait"] .pc-3,.desktop[data-state="card"] .pc-3{left:140px;top:470px;width:160px;height:108px}
+.desktop[data-state="wait"] .pc-4,.desktop[data-state="card"] .pc-4{left:1000px;top:236px;width:250px;height:167px}
+.desktop[data-state="wait"] .pc-5,.desktop[data-state="card"] .pc-5{left:1008px;top:450px;width:240px;height:162px}
+.mobile[data-state="wait"] .pc-1,.mobile[data-state="card"] .pc-1{left:-18px;top:176px;width:150px;height:102px}
+.mobile[data-state="wait"] .pc-4,.mobile[data-state="card"] .pc-4{left:258px;top:170px;width:150px;height:100px}
+.mobile[data-state="wait"] .pc-3,.mobile[data-state="card"] .pc-3{left:-16px;top:626px;width:132px;height:86px}
+.mobile[data-state="wait"] .pc-5,.mobile[data-state="card"] .pc-5{left:272px;top:620px;width:132px;height:88px}
+.mobile[data-state="wait"] .pc-2,.mobile[data-state="card"] .pc-2{left:-120px;top:420px;width:100px;height:136px}
+
+/* --- Envelope closed --- */
+.env-closed{position:absolute;display:block;z-index:6;filter:drop-shadow(0 26px 26px rgba(30,20,10,.5));cursor:pointer;transition:all .6s cubic-bezier(.4,0,.2,1)}
+.desktop[data-state="closed"] .env-closed{left:380px;top:242px;width:520px;height:329px;opacity:1}
+.mobile[data-state="closed"] .env-closed{left:12px;top:280px;width:366px;height:232px;opacity:1}
+.desktop[data-state="wait"] .env-closed{left:360px;top:213px;width:560px;height:355px;opacity:1;cursor:default}
+.mobile[data-state="wait"] .env-closed{left:25px;top:280px;width:340px;height:215px;opacity:1;cursor:default}
+.desktop[data-state="email"] .env-closed{left:380px;top:242px;width:520px;height:329px;opacity:0;transform:scale(.6);pointer-events:none}
+.mobile[data-state="email"] .env-closed{left:12px;top:280px;width:366px;height:232px;opacity:0;transform:scale(.6);pointer-events:none}
+.desktop[data-state="card"] .env-closed{left:380px;top:242px;width:520px;height:329px;opacity:0;transform:scale(.6);pointer-events:none}
+.mobile[data-state="card"] .env-closed{left:12px;top:280px;width:366px;height:232px;opacity:0;transform:scale(.6);pointer-events:none}
+.env-closed svg,.env-open svg,.env-pocket svg{width:100%;height:100%;display:block;overflow:visible}
+.env-closed:hover{transform:translateY(-6px)}
+
+/* --- Envelope open (back + pocket) --- */
+.env-open,.env-pocket{position:absolute;display:block;z-index:6;filter:drop-shadow(0 22px 24px rgba(30,20,40,.45));opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.4,0,.2,1)}
+.env-pocket{z-index:8;filter:none;
+  clip-path:polygon(0% 42.7%,40.2% 71.9%,43.6% 70%,46.9% 68.8%,50.3% 68.4%,54.4% 69.2%,57.8% 70.4%,60.1% 72.1%,100% 42.7%,100% 100%,0% 100%)}
+.desktop[data-state="email"] .env-open,.desktop[data-state="email"] .env-pocket{left:405px;top:120px;width:470px;height:499px;opacity:1}
+.mobile[data-state="email"] .env-open,.mobile[data-state="email"] .env-pocket{left:30px;top:150px;width:330px;height:351px;opacity:1}
+
+/* --- Email card --- */
+.email-card{position:absolute;z-index:7;background:#FEFEFE;border-radius:3px;overflow:hidden;
+  box-shadow:0 8px 18px rgba(30,20,40,.32),inset 0 0 0 1px rgba(51,45,79,.08);
+  opacity:0;pointer-events:none;transition:opacity .5s .1s,transform .7s cubic-bezier(.4,0,.2,1) .1s,left .6s,top .6s}
+.desktop .email-card{left:445px;top:142px;width:390px;height:380px;transform:rotate(-1deg) translateY(80px)}
+.mobile .email-card{left:59px;top:164px;width:272px;height:300px;transform:rotate(-1deg) translateY(60px)}
+.desktop[data-state="email"] .email-card,.mobile[data-state="email"] .email-card{opacity:1;pointer-events:auto;transform:rotate(-1deg) translateY(0)}
+
+.email-card-pad{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.desktop .email-card-pad{padding:24px 34px}
+.mobile .email-card-pad{padding:16px 18px}
+.email-card-pm{position:absolute;opacity:.28;transform:rotate(12deg);pointer-events:none}
+.desktop .email-card-pm{right:16px;top:10px;width:80px;height:80px}
+.mobile .email-card-pm{right:10px;top:6px;width:54px;height:54px}
+.email-card h2{font-family:'HTT Head',sans-serif;line-height:1.15;color:var(--navy);letter-spacing:.02em;align-self:flex-start;text-align:left;margin:0;font-weight:400}
+.desktop .email-card h2{font-size:27px}
+.mobile .email-card h2{font-size:20px}
+.email-card .sub{color:#5A5A5A;align-self:flex-start;text-align:left;margin:6px 0 0;line-height:1.45;font-family:'HTT Body',sans-serif}
+.desktop .email-card .sub{font-size:12px;max-width:300px}
+.mobile .email-card .sub{font-size:10px;max-width:200px}
+.email-card .input-wrap{width:100%;box-sizing:border-box;border:2px dotted var(--navy);border-radius:6px;background:var(--cream);display:flex;align-items:center;padding:0 12px;gap:8px}
+.desktop .email-card .input-wrap{margin-top:16px;height:46px}
+.mobile .email-card .input-wrap{margin-top:10px;height:40px}
+.email-card input{border:none;background:transparent;outline:none;flex:1;color:var(--navy);font-family:'HTT Body',sans-serif;caret-color:var(--orange);min-width:0}
+.desktop .email-card input{font-size:15px}
+.mobile .email-card input{font-size:14px}
+.email-card input::placeholder{color:#8a7fa3;opacity:.7}
+.email-card .input-wrap.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.email-err{align-self:flex-start;text-align:left;color:#C14328;font-family:'HTT Body',sans-serif;line-height:1.35;min-height:1em;opacity:0;transition:opacity .25s}
+.desktop .email-err{font-size:11px;margin-top:8px;max-width:300px}
+.mobile .email-err{font-size:9.5px;margin-top:6px;max-width:220px}
+.email-err.show{opacity:1}
+
+/* --- Test emails panel (fixed outside stage) --- */
+#devPanel{position:fixed;z-index:999;top:12px;left:12px;background:rgba(27,20,38,.9);color:var(--cream);border-radius:10px;padding:10px 12px;backdrop-filter:blur(8px);font-family:'HTT Body',sans-serif;font-size:11px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:260px;transition:transform .3s cubic-bezier(.3,0,.2,1)}
+#devPanel.collapsed{transform:translateX(-85%)}
+#devPanel .dev-head{font-family:'HTT Head',sans-serif;letter-spacing:.06em;margin-bottom:6px;opacity:.85;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+#devPanel .dev-head .toggle{opacity:.6;font-size:11px}
+#devPanel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+#devPanel li{cursor:pointer;padding:3px 6px;border-radius:4px;transition:background .15s;display:flex;flex-direction:column;gap:0}
+#devPanel li:hover{background:rgba(255,255,255,.12)}
+#devPanel li .em{font-size:10.5px;opacity:.95}
+#devPanel li .nm{font-size:9.5px;opacity:.55}
+#devPanel .dev-foot{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2);font-size:9.5px;opacity:.7;line-height:1.4}
+
+.submit-wrap{margin-top:16px}
+.mobile .submit-wrap{margin-top:10px}
+.stamp-btn{background:transparent;border:none;padding:0;cursor:pointer;position:relative;flex:none;filter:drop-shadow(0 4px 5px rgba(51,45,79,.3));transition:transform .2s}
+.stamp-btn:hover{transform:translateY(-2px)}
+.desktop .submit-stamp{width:196px;height:54px}
+.mobile .submit-stamp{width:150px;height:44px}
+.stamp-btn svg.stamp{position:absolute;inset:0;display:block;width:100%;height:100%}
+.stamp-btn .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--navy);font-family:'HTT Head',sans-serif;letter-spacing:.1em}
+.desktop .submit-stamp .label{font-size:15px}
+.mobile .submit-stamp .label{font-size:12px}
+
+/* --- Thank card (dynamic) ---
+   Positions locked to Canva 1080×1080 layout, scaled by --cs (card display size).
+   Logo + AVALOOK/DeeDee + QR are baked into the bg template. */
+.tcard{--cs:450px;position:absolute;display:block;opacity:0;pointer-events:none;
+  border-radius:6px;box-shadow:0 22px 36px rgba(30,20,40,.4),0 3px 8px rgba(30,20,40,.25);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1) .2s,transform .7s cubic-bezier(.4,0,.2,1) .2s,left .6s,top .6s;z-index:10;overflow:hidden;
+  background-image:url(card-bg-purple.jpg);background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#726787}
+.desktop .tcard{left:240px;top:104px;width:450px;height:450px;--cs:450px;transform:rotate(-1.5deg) scale(.5)}
+.mobile .tcard{left:20px;top:240px;width:350px;height:350px;--cs:350px;transform:rotate(-1.5deg) scale(.5)}
+[data-state="card"] .tcard{opacity:1;transform:rotate(-1.5deg) scale(1);pointer-events:auto}
+
+/* Theme colors for text */
+.tcard.light{color:var(--navy)}
+.tcard.dark{color:var(--cream)}
+
+/* --- Photo (Canva X:86.2 Y:143.9 W:917.1 H:414.1) --- */
+.tcard-polbg,.tcard-polfx{position:absolute;left:10.565%;top:9.917%;width:79.73%;height:64.87%;pointer-events:none;overflow:visible}
+/* Polaroid 781.1×620.6 @ (154.1,147.1) trên canvas 1080 — ô ảnh 712×448 cách mép trái 36, trên 53 */
+.tcard-photo{position:absolute;left:17.602%;top:18.527%;width:65.926%;height:41.481%;overflow:hidden}
+.tcard-photo img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* --- Signature cursive (band mở rộng ~20% so với Canva để chữ rộng rãi hơn) --- */
+.tcard-signature{position:absolute;left:35.2%;top:63.4%;width:44.4%;height:7%;color:#332D4F;
+  display:flex;align-items:center;justify-content:flex-end;overflow:visible}  /* căn lề phải: mép phải tên cố định ở ~79.6% */
+.tcard-signature .sig-text{transform:rotate(-4deg);transform-origin:left center;font-family:'HTT Sign',cursive;white-space:nowrap;letter-spacing:.01em;line-height:1;display:inline-block;
+  font-size:calc(var(--cs) * 0.055) /* default; JS fits to box after render */}
+
+.tcard-thanks{position:absolute;left:34.7%;top:62.0%;font-family:'HTT Sign',cursive;color:#332D4F;white-space:nowrap;line-height:1;
+  font-size:calc(var(--cs) * 0.0225);transform:rotate(-4deg);transform-origin:left bottom}
+
+/* --- Tier badge with ornaments (Canva GÓI X:387.3 Y:800.7 W:314.9 H:25.6; ornament W:184.4 H:26) --- */
+/* Hoa văn dùng CSS mask + background-color: currentColor để luôn khớp màu chữ của theme */
+.tcard-tier{position:absolute;left:0;right:0;top:75.0%;height:2.41%;display:flex;align-items:center;justify-content:center}
+/* Hoa văn ngắn (SVG inline, tô màu bằng JS theo theme) — đứng cạnh nhãn gói, tự giãn theo độ dài nhãn */
+.tcard-tier{gap:3.3%}
+.tcard-tier .orn{flex:none;display:block;width:calc(var(--cs) * .0565);height:calc(var(--cs) * 0.0177);overflow:visible}
+.tcard-tier .label{font-family:'HTT Head',sans-serif;letter-spacing:.08em;white-space:nowrap;line-height:1;position:relative;z-index:2;
+  font-size:calc(var(--cs) * 0.019)}
+
+/* --- Wish block (Canva X:86.2 Y:854 W:917.1 H:77) --- */
+.tcard.anon .tcard-thanks{display:none}
+.tcard-wish{position:absolute;left:7.98%;top:80.6%;width:84.92%;height:7.13%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'HTT Body',sans-serif;line-height:1.35;
+  font-size:calc(var(--cs) * 0.026)}
+
+/* --- Tape hint --- */
+.tape{position:absolute;z-index:9;background:var(--gold);box-shadow:0 3px 8px rgba(70,35,10,.25);font-family:'HTT Sub',sans-serif;color:var(--navy);white-space:nowrap;transition:opacity .4s;overflow:hidden;border-radius:2px}
+.tape-hint{padding:4px 16px;font-size:19px}
+.desktop .tape-hint{left:508px;top:558px;transform:rotate(-2deg);font-size:19px}
+.mobile .tape-hint{left:88px;top:583px;transform:rotate(-3deg);font-size:17px;padding:3px 14px}
+[data-state="email"] .tape-hint,[data-state="wait"] .tape-hint,[data-state="card"] .tape-hint{opacity:0;pointer-events:none}
+
+/* --- Progress tape (wait state) --- */
+.tape-progress{opacity:0;padding:0;pointer-events:none;transition:opacity .25s}
+.desktop .tape-progress{left:500px;top:544px;width:280px;height:42px;transform:rotate(-2deg)}
+.mobile .tape-progress{left:75px;top:500px;width:240px;height:36px;transform:rotate(-2deg)}
+.tape-progress .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--orange)}
+.tape-progress .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'HTT Sub',sans-serif;color:var(--navy)}
+.desktop .tape-progress .label{font-size:20px}
+.mobile .tape-progress .label{font-size:17px}
+[data-state="wait"] .tape-progress{opacity:1}
+/* Fill width + transition set purely via JS to avoid CSS/inline-style conflicts */
+
+/* --- Stepper (vintage ticket strip) --- */
+.stepper{position:absolute;z-index:9;display:flex;align-items:center;transition:opacity .4s,top .6s;box-sizing:border-box;background:none;border-radius:0;box-shadow:none}
+.desktop .stepper{left:340px;top:600px;width:600px;gap:10px;padding:9px 22px}
+.mobile .stepper{left:96px;top:713px;width:198px;gap:6px;padding:6px 12px}
+.stepper .step{display:flex;align-items:center}
+.desktop .stepper .step{gap:10px}
+.stepper .dot{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'HTT Head',sans-serif;background:var(--cream);color:var(--navy);border:1.5px solid var(--navy);box-shadow:0 0 0 2.5px var(--cream),0 0 0 4px rgba(51,45,79,.55);transition:all .4s}
+.desktop .stepper .dot{width:32px;height:32px;font-size:16px;margin:4px}
+.mobile .stepper .dot{width:24px;height:24px;font-size:12px;margin:3px}
+.stepper .lbl{font-family:'HTT Head',sans-serif;color:var(--navy);white-space:nowrap;opacity:.7;transition:opacity .4s}
+.desktop .stepper .lbl{font-size:12.5px;letter-spacing:.12em}
+.mobile .stepper .lbl{display:none}
+.stepper .dash{flex:1;height:8px;position:relative;margin:0 2px}
+.stepper .dash::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted rgba(51,45,79,.55)}
+.stepper .dash::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;background:var(--orange);transform:translate(-50%,-50%) rotate(45deg);outline:2px solid var(--cream)}
+
+[data-state="closed"] .step1 .dot,
+[data-state="email"] .step2 .dot,
+[data-state="wait"] .step3 .dot{
+  background:var(--navy);color:var(--cream);box-shadow:0 0 0 2.5px var(--cream),0 0 0 4.5px var(--orange)
+}
+[data-state="closed"] .step1 .lbl,
+[data-state="email"] .step2 .lbl,
+[data-state="wait"] .step3 .lbl{opacity:1}
+/* completed steps fade back */
+.stepper .step{transition:opacity .4s}
+[data-state="email"] .step1,[data-state="wait"] .step1,[data-state="wait"] .step2,[data-state="card"] .step1,[data-state="card"] .step2{opacity:.35}
+[data-state="card"] .stepper{opacity:0;pointer-events:none}
+.desktop[data-state="email"] .stepper,.desktop[data-state="card"] .stepper{top:632px}
+.mobile[data-state="email"] .stepper,.mobile[data-state="card"] .stepper{top:734px}
+
+/* --- Share row (card state) --- */
+.share-row{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s .5s;z-index:11}
+.desktop .share-row{left:calc(740px + var(--dx));top:268px;align-items:flex-start;gap:16px}
+.mobile .share-row{left:0;right:0;top:674px}   /* sits inside the gold band */
+[data-state="card"] .share-row{opacity:1;pointer-events:auto}
+.action-row{display:flex;align-items:center;gap:8px}
+.action-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(254,254,254,.85);border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:6px 12px;font-family:'HTT Body',sans-serif;font-size:11px;cursor:pointer;transition:all .2s;backdrop-filter:blur(4px)}
+.action-btn:hover{background:var(--cream);transform:translateY(-1px)}
+.action-btn svg{display:block}
+.mobile .action-btn{font-size:10px;padding:5px 10px}
+.share-cluster{display:flex;align-items:center;gap:8px;order:-1}   /* share on top, view/download below */
+.desktop .share-stamp{width:136px;height:46px}
+.mobile .share-stamp{width:112px;height:38px}
+.desktop .share-stamp .label{font-size:13px}
+.mobile .share-stamp .label{font-size:11px}
+.share-stamp .label{color:#F0D59E}
+.share-stamp:disabled{cursor:default;pointer-events:none;transform:none}
+.share-dash{height:0;border-top:2px dashed rgba(51,45,79,.55);width:14px}
+.share-icon{flex:none;border-radius:50%;background:#FEFEFE;box-shadow:0 2px 5px rgba(51,45,79,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;transition:transform .2s}
+.share-icon:hover{transform:scale(1.08)}
+.desktop .share-icon{width:38px;height:38px}
+.mobile .share-icon{width:32px;height:32px}
+
+/* --- Full-size card modal --- */
+.fc-modal{position:fixed;inset:0;z-index:1000;display:none;background:rgba(20,15,30,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:20px}
+.fc-modal.open{display:flex;animation:fcFade .3s ease}
+@keyframes fcFade{from{opacity:0}to{opacity:1}}
+.fc-wrap{position:relative;width:min(90vmin, 900px);height:min(90vmin, 900px)}
+#tcardFull{position:relative!important;left:0!important;top:0!important;width:100%!important;height:100%!important;opacity:1!important;pointer-events:auto!important;transform:none!important;--cs:min(90vmin, 900px);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.fc-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fc-btn{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:none;color:var(--navy);border-radius:999px;padding:10px 20px;font-family:'HTT Body',sans-serif;font-size:14px;cursor:pointer;transition:all .2s}
+.fc-btn:hover{background:#fff;transform:translateY(-2px)}
+.fc-btn.primary{background:var(--orange);color:var(--cream)}
+.fc-btn:disabled{opacity:.5;cursor:wait}
+
+/* --- Restart --- */
+.restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:opacity .4s .7s;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.desktop .restart{left:44px;bottom:1px}   /* same row as the copyright, same side margin as the corner logo */
+.mobile .restart{left:50%;transform:translateX(-50%);bottom:34px}   /* centred just above the copyright */
+[data-state="card"] .restart{opacity:.85;pointer-events:auto}
+.restart:hover{opacity:1;background:var(--cream)}
+
+/* Hint pulse on initial envelope */
+@keyframes hintPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.desktop[data-state="closed"] .env-closed{animation:hintPulse 2.2s ease-in-out infinite}
+.mobile[data-state="closed"] .env-closed{animation:hintPulse 2.2s ease-in-out infinite}
+.desktop[data-state="closed"] .env-closed:hover,.mobile[data-state="closed"] .env-closed:hover{animation:none;transform:translateY(-6px)}
+
+/* ===== Responsive stage: keep the middle centred, spread photos into extra width/height ===== */
+#stage{--dx:0px;--dy:0px;--dyc:0px}
+.desktop .logo,.desktop .env-closed,.desktop .env-open,.desktop .env-pocket,.desktop .email-card,
+.desktop .tcard,.desktop .tape,.desktop .stepper{margin-left:var(--dx)}
+.desktop .pc-1,.desktop .pc-2,.desktop .pc-3{margin-left:calc(var(--dx) * .45)}
+.desktop .pc-4,.desktop .pc-5{margin-left:calc(var(--dx) * 1.55)}
+.mobile .env-closed,.mobile .env-open,.mobile .env-pocket,.mobile .email-card,.mobile .tape{margin-top:calc(var(--dy) * .45)}
+.mobile .stepper,.mobile .footer,.mobile .silk-band{margin-top:var(--dy)}
+.mobile .silk-band{height:calc(194px + max(0px, var(--dy)))}
+.mobile .pc{margin-top:calc(var(--dy) * .75)}
+.mobile[data-state="closed"] .pc-1,.mobile[data-state="closed"] .pc-4{margin-top:calc(var(--dy) * .25)}
+.mobile .tcard{margin-top:var(--dyc)}
+.mobile .share-row{margin-top:var(--dy)}
+
+/* --- Caption sheet (chia sẻ) --- */
+.cap-modal{position:fixed;inset:0;background:rgba(51,45,79,.55);display:none;align-items:center;justify-content:center;z-index:1100;padding:16px}
+.cap-modal.open{display:flex}
+.cap-box{background:#FEFEFE;border-radius:14px;width:min(460px,100%);padding:18px 18px 16px;box-shadow:0 14px 40px rgba(51,45,79,.35);font-family:'HTT Body',sans-serif;color:#332D4F}
+.cap-box h3{margin:0 0 18px;font-size:15px;font-weight:600}
+.cap-box p{margin:0 0 10px;font-size:12px;color:#726787;line-height:1.45}
+.cap-box textarea{width:100%;box-sizing:border-box;min-height:150px;resize:vertical;border:1.5px dotted #332D4F;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;line-height:1.5;color:#332D4F;background:#F9EFE6;outline:none}
+.cap-box textarea:focus{border-style:solid}
+.cap-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+.cap-btn{border-radius:999px;padding:8px 16px;font:inherit;font-size:12.5px;cursor:pointer;border:1.5px solid #332D4F;background:transparent;color:#332D4F}
+.cap-btn.primary{background:#332D4F;color:#F0D59E}
+.cap-btn:hover{opacity:.88}
+.cap-field{position:relative}
+.cap-tag{position:absolute;top:-9px;left:12px;background:#332D4F;color:#F0D59E;font-size:10.5px;letter-spacing:.02em;padding:2px 9px;border-radius:999px;z-index:1}
+.cap-box textarea{padding-top:16px}
+.cap-status{font-size:11.5px;color:#332D4F;min-height:14px;margin-top:2px}
+.cap-note{font-size:11.5px;color:#726787;margin-top:8px;min-height:15px}
+</style>
+</head>
+<body>
+
+<!-- Dev panel outside stage (fixed to viewport) -->
+<div id="devPanel">
+  <div class="dev-head" id="devHead"><span>✦ TEST MODE — email mẫu</span><span class="toggle" id="devToggle">▸</span></div>
+  <div id="devBody">
+    <ul id="devList"></ul>
+    <div class="dev-foot">Random: màu nền · ảnh phim · câu chúc</div>
+  </div>
+</div>
+
+<div id="bgBand"></div>
+<div id="viewport">
+  <div id="stage" class="desktop" data-state="closed">
+
+    <div class="silk-band"></div>
+
+    <!-- CTA stamp -->
+    <a class="cta" href="https://comico.la/hoangthithe" target="_blank" rel="noopener">
+      <svg class="stamp" viewBox="0 0 214 52" preserveAspectRatio="none">
+        <defs><mask id="ctamask"><rect width="214" height="52" fill="#fff"/><g fill="#000"><circle cx="9.7" cy="0" r="3.2"/><circle cx="29.2" cy="0" r="3.2"/><circle cx="48.6" cy="0" r="3.2"/><circle cx="68.1" cy="0" r="3.2"/><circle cx="87.5" cy="0" r="3.2"/><circle cx="107.0" cy="0" r="3.2"/><circle cx="126.5" cy="0" r="3.2"/><circle cx="145.9" cy="0" r="3.2"/><circle cx="165.4" cy="0" r="3.2"/><circle cx="184.8" cy="0" r="3.2"/><circle cx="204.3" cy="0" r="3.2"/><circle cx="9.7" cy="52" r="3.2"/><circle cx="29.2" cy="52" r="3.2"/><circle cx="48.6" cy="52" r="3.2"/><circle cx="68.1" cy="52" r="3.2"/><circle cx="87.5" cy="52" r="3.2"/><circle cx="107.0" cy="52" r="3.2"/><circle cx="126.5" cy="52" r="3.2"/><circle cx="145.9" cy="52" r="3.2"/><circle cx="165.4" cy="52" r="3.2"/><circle cx="184.8" cy="52" r="3.2"/><circle cx="204.3" cy="52" r="3.2"/><circle cx="0" cy="9" r="3.2"/><circle cx="214" cy="9" r="3.2"/><circle cx="0" cy="26" r="3.2"/><circle cx="214" cy="26" r="3.2"/><circle cx="0" cy="43" r="3.2"/><circle cx="214" cy="43" r="3.2"/></g></mask></defs>
+        <rect width="214" height="52" fill="#EB9363" mask="url(#ctamask)"/>
+        <rect x="7" y="7" width="200" height="38" fill="none" stroke="#F9EFE6" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+      </svg>
+      <span class="cta-inner">
+        <span class="cta-line1">ỦNG HỘ DỰ ÁN TẠI <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 L10 2 M4 2 H10 V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      </span>
+    </a>
+
+    <img class="logo" src="logo-text.png" alt="Hoàng Thị Thế — Cõi Trăng Huyền Truyện">
+    <img class="logo-sym" src="logo-symbol-emboss.png" alt="Hoàng Thị Thế">
+
+    <!-- Postcards (5 scenes) -->
+    <div class="pc pc-1"><div class="photo"><img src="art-family-waterfall.jpg"></div></div>
+    <div class="pc pc-2"><div class="photo"><img src="art-girl-smile.jpg" style="object-position:70% 50%"></div></div>
+    <div class="pc pc-3"><div class="photo"><img src="art-girl-bamboo.jpg" style="object-position:60% 50%"></div></div>
+    <div class="pc pc-4"><div class="photo"><img src="art-woman-sunset.jpg" style="object-position:70% 50%"></div></div>
+    <div class="pc pc-5"><div class="photo"><img src="art-ballroom-dance.jpg" style="object-position:50% 60%"></div></div>
+
+    <!-- Envelope + email card -->
+    <div class="env-open" data-env="open"></div>
+    <div class="email-card">
+      <div class="email-card-pad">
+        <h2>Email của bạn là gì?</h2>
+        <div class="sub">Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.</div>
+        <div class="input-wrap" id="inputWrap">
+          <svg viewBox="0 0 20 14" width="18" height="13"><rect x="1" y="1" width="18" height="12" rx="1.5" fill="none" stroke="#726787" stroke-width="1.6"/><path d="M2 2.5 L10 8.5 L18 2.5" fill="none" stroke="#726787" stroke-width="1.6"/></svg>
+          <input id="email" type="email" placeholder="test1@gmail.com" autocomplete="email">
+        </div>
+        <div class="email-err" id="emailErr"></div>
+        <div class="submit-wrap">
+          <button id="submitBtn" class="stamp-btn submit-stamp" type="button">
+            <svg class="stamp" viewBox="0 0 196 54" preserveAspectRatio="none">
+              <defs><mask id="btnmask"><rect width="196" height="54" fill="#fff"/><g fill="#000">
+                <circle cx="9" cy="0" r="3.2"/><circle cx="29" cy="0" r="3.2"/><circle cx="49" cy="0" r="3.2"/><circle cx="69" cy="0" r="3.2"/><circle cx="89" cy="0" r="3.2"/><circle cx="109" cy="0" r="3.2"/><circle cx="129" cy="0" r="3.2"/><circle cx="149" cy="0" r="3.2"/><circle cx="169" cy="0" r="3.2"/><circle cx="187" cy="0" r="3.2"/>
+                <circle cx="9" cy="54" r="3.2"/><circle cx="29" cy="54" r="3.2"/><circle cx="49" cy="54" r="3.2"/><circle cx="69" cy="54" r="3.2"/><circle cx="89" cy="54" r="3.2"/><circle cx="109" cy="54" r="3.2"/><circle cx="129" cy="54" r="3.2"/><circle cx="149" cy="54" r="3.2"/><circle cx="169" cy="54" r="3.2"/><circle cx="187" cy="54" r="3.2"/>
+                <circle cx="0" cy="9" r="3.2"/><circle cx="0" cy="27" r="3.2"/><circle cx="0" cy="45" r="3.2"/>
+                <circle cx="196" cy="9" r="3.2"/><circle cx="196" cy="27" r="3.2"/><circle cx="196" cy="45" r="3.2"/>
+              </g></mask></defs>
+              <rect width="196" height="54" fill="#EB9363" mask="url(#btnmask)"/>
+              <rect x="6" y="6" width="184" height="42" fill="none" stroke="#F9EFE6" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+            </svg>
+            <span class="label">NHẬN THIỆP</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="env-pocket" data-env="open"></div>
+    <div class="env-closed" data-env="closed" id="envClosed"></div>
+
+    <!-- Thank card (dynamic) — logo, AVALOOK, DeeDee, QR đã in trên template bg.
+         Overlay: photo, signature, tier+ornaments, wish. Toạ độ khớp Canva 1080×1080. -->
+    <div class="tcard dark" id="tcard">
+      <svg class="tcard-polbg" viewBox="-40 -40 861.1 700.6" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="apg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f7f3"/><stop offset=".55" stop-color="#f1f0eb"/><stop offset="1" stop-color="#e8e6df"/></linearGradient>
+          <filter id="ash" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#140a23" flood-opacity=".42"/></filter>
+          <filter id="agr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .3  0 0 0 .5 -.12"/></filter>
+        </defs>
+        <rect x="0" y="0" width="781.1" height="620.6" rx="3" fill="url(#apg)" filter="url(#ash)"/>
+        <rect x="0" y="0" width="781.1" height="620.6" rx="3" fill="#000" filter="url(#agr)" opacity=".5"/>
+        <rect x=".5" y=".5" width="780.1" height="619.6" rx="3" fill="none" stroke="#fff" stroke-opacity=".7"/>
+      </svg>
+      <div class="tcard-photo"><img class="tcard-img" src="art-family-waterfall.jpg" alt=""></div>
+      <svg class="tcard-polfx" viewBox="-40 -40 861.1 700.6" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="acp"><rect x="36" y="53" width="712" height="448"/></clipPath>
+          <filter id="ain" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <g clip-path="url(#acp)"><rect x="36" y="53" width="712" height="448" fill="none" stroke="#2a2438" stroke-opacity=".22" stroke-width="8" filter="url(#ain)"/></g>
+        <rect x="36" y="53" width="712" height="448" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+      </svg>
+      <div class="tcard-thanks">Cảm ơn backer</div>
+      <div class="tcard-signature"><span class="sig-text">Ngọc Ly</span></div>
+      <div class="tcard-tier">
+        <svg class="orn" viewBox="0 0 1201 377" preserveAspectRatio="none"><path class="orn-p" fill="#332D4F" fill-rule="evenodd" d="M98,377L1,377L1,250L1,124L64,124L127,124L127,93L127,62L158,62L190,62L190,31L190,0L350,0L510,0L510,64L510,128L476,128L443,128L443,97L443,66L350,66L257,66L257,126L257,186L602,186L948,186L948,126L948,66L855,66L762,66L762,97L762,128L728,128L695,128L695,64L695,0L855,0L1015,0L1015,31L1015,62L1046,62L1078,62L1078,93L1078,124L1140,124L1201,124L1201,250L1201,377L1106,377L1011,377L1011,344L1011,311L1074,311L1138,310L1138,250L1138,190L1076,190L1015,190L1015,221L1015,252L984,252L952,252L952,284L952,315L920,315L889,315L889,346L889,377L824,377L759,377L759,344L759,311L791,311L822,311L822,282L822,252L602,252L384,252L384,282L384,310L415,311L447,311L447,344L447,377L382,377L317,377L317,346L317,315L285,315L253,315L253,284L253,252L222,252L190,252L190,221L190,190L129,190L68,190L68,250L68,311L131,311L194,311L194,344L194,377L98,377Z"/></svg>
+        <span class="label">GÓI I</span>
+        <svg class="orn" viewBox="0 0 1201 377" preserveAspectRatio="none"><path class="orn-p" fill="#332D4F" fill-rule="evenodd" d="M98,377L1,377L1,250L1,124L64,124L127,124L127,93L127,62L158,62L190,62L190,31L190,0L350,0L510,0L510,64L510,128L476,128L443,128L443,97L443,66L350,66L257,66L257,126L257,186L602,186L948,186L948,126L948,66L855,66L762,66L762,97L762,128L728,128L695,128L695,64L695,0L855,0L1015,0L1015,31L1015,62L1046,62L1078,62L1078,93L1078,124L1140,124L1201,124L1201,250L1201,377L1106,377L1011,377L1011,344L1011,311L1074,311L1138,310L1138,250L1138,190L1076,190L1015,190L1015,221L1015,252L984,252L952,252L952,284L952,315L920,315L889,315L889,346L889,377L824,377L759,377L759,344L759,311L791,311L822,311L822,282L822,252L602,252L384,252L384,282L384,310L415,311L447,311L447,344L447,377L382,377L317,377L317,346L317,315L285,315L253,315L253,284L253,252L222,252L190,252L190,221L190,190L129,190L68,190L68,250L68,311L131,311L194,311L194,344L194,377L98,377Z"/></svg>
+      </div>
+      <div class="tcard-wish">Cảm ơn bạn đã đồng hành cùng Cõi Trăng Huyền Truyện.</div>
+    </div>
+
+    <!-- Tape hint -->
+    <div class="tape tape-hint">chạm vào phong bì để mở thư</div>
+
+    <!-- Progress tape -->
+    <div class="tape tape-progress"><div class="fill"></div><div class="label">đang in thiệp của bạn…</div></div>
+
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step step1"><div class="dot">1</div><div class="lbl">MỞ THƯ</div></div>
+      <div class="dash"></div>
+      <div class="step step2"><div class="dot">2</div><div class="lbl">NHẬP EMAIL</div></div>
+      <div class="dash"></div>
+      <div class="step step3"><div class="dot">3</div><div class="lbl">NHẬN THIỆP</div></div>
+    </div>
+
+    <!-- Share row (card state) -->
+    <div class="share-row">
+      <div class="action-row">
+        <button class="action-btn" id="viewFullBtn" type="button">
+          <svg viewBox="0 0 16 16" width="13" height="13"><path d="M2 6V2h4M14 10v4h-4M14 6V2h-4M2 10v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Xem thiệp đầy đủ
+        </button>
+        <button class="action-btn" id="downloadBtn" type="button">
+          <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 2v9M4 7l4 4 4-4M2 13h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tải ảnh chất lượng cao
+        </button>
+      </div>
+      <div class="share-cluster">
+        <button class="stamp-btn share-stamp" id="shareBtn" type="button" disabled aria-disabled="true">
+          <svg class="stamp" viewBox="0 0 136 46" preserveAspectRatio="none">
+            <defs><mask id="shmask"><rect width="136" height="46" fill="#fff"/><g fill="#000">
+              <circle cx="7" cy="0" r="3"/><circle cx="25" cy="0" r="3"/><circle cx="43" cy="0" r="3"/><circle cx="61" cy="0" r="3"/><circle cx="79" cy="0" r="3"/><circle cx="97" cy="0" r="3"/><circle cx="115" cy="0" r="3"/><circle cx="130" cy="0" r="3"/>
+              <circle cx="7" cy="46" r="3"/><circle cx="25" cy="46" r="3"/><circle cx="43" cy="46" r="3"/><circle cx="61" cy="46" r="3"/><circle cx="79" cy="46" r="3"/><circle cx="97" cy="46" r="3"/><circle cx="115" cy="46" r="3"/><circle cx="130" cy="46" r="3"/>
+              <circle cx="0" cy="8" r="3"/><circle cx="0" cy="23" r="3"/><circle cx="0" cy="38" r="3"/>
+              <circle cx="136" cy="8" r="3"/><circle cx="136" cy="23" r="3"/><circle cx="136" cy="38" r="3"/>
+            </g></mask></defs>
+            <rect width="136" height="46" fill="#332D4F" mask="url(#shmask)"/>
+            <rect x="6" y="6" width="124" height="34" fill="none" stroke="#F0D59E" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+          </svg>
+          <span class="label">
+            <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/><path d="M8.3 10.8 L15.7 6.7 M8.3 13.2 L15.7 17.3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+            CHIA SẺ
+          </span>
+        </button>
+        <div class="share-dash"></div>
+        <button class="share-icon" title="Facebook" onclick="shareTo('fb')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#332D4F"/></svg></button>
+        <button class="share-icon" title="Instagram" onclick="shareTo('ig')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#332D4F"/></svg></button>
+        <button class="share-icon" title="Threads" onclick="shareTo('th')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z" fill="#332D4F"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <button class="restart" id="restartBtn" type="button">
+      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 2 A4 4 0 1 1 2 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M1 4 L3 2 L5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      Trở lại trang chủ
+    </button>
+
+    <!-- Footer -->
+    <div class="footer">© 2026 Avalook. All rights reserved</div>
+  </div>
+</div>
+
+<!-- Caption sheet -->
+<div class="cap-modal" id="capModal" role="dialog" aria-modal="true" aria-labelledby="capTitle">
+  <div class="cap-box">
+    <h3 id="capTitle">Chia sẻ bài viết</h3>
+    <div class="cap-field"><span class="cap-tag">Nội dung đề xuất</span><textarea id="capText" spellcheck="false"></textarea></div>
+    <div class="cap-note" id="capNote"></div>
+    <div class="cap-status" id="capStatus" aria-live="polite"></div>
+    <div class="cap-actions">
+      <button class="cap-btn" id="capCopy" type="button">Sao chép trích dẫn</button>
+      <button class="cap-btn" id="capCancel" type="button">Đóng</button>
+      <button class="cap-btn primary" id="capGo" type="button">Chia sẻ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full-size card modal -->
+<div class="fc-modal" id="fcModal">
+  <div class="fc-wrap">
+    <div class="tcard dark" id="tcardFull">
+      <svg class="tcard-polbg" viewBox="-40 -40 861.1 700.6" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f7f3"/><stop offset=".55" stop-color="#f1f0eb"/><stop offset="1" stop-color="#e8e6df"/></linearGradient>
+          <filter id="bsh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#140a23" flood-opacity=".42"/></filter>
+          <filter id="bgr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .3  0 0 0 .5 -.12"/></filter>
+        </defs>
+        <rect x="0" y="0" width="781.1" height="620.6" rx="3" fill="url(#bpg)" filter="url(#bsh)"/>
+        <rect x="0" y="0" width="781.1" height="620.6" rx="3" fill="#000" filter="url(#bgr)" opacity=".5"/>
+        <rect x=".5" y=".5" width="780.1" height="619.6" rx="3" fill="none" stroke="#fff" stroke-opacity=".7"/>
+      </svg>
+      <div class="tcard-photo"><img class="tcard-img" src="art-family-waterfall.jpg" alt=""></div>
+      <svg class="tcard-polfx" viewBox="-40 -40 861.1 700.6" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="bcp"><rect x="36" y="53" width="712" height="448"/></clipPath>
+          <filter id="bin" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <g clip-path="url(#bcp)"><rect x="36" y="53" width="712" height="448" fill="none" stroke="#2a2438" stroke-opacity=".22" stroke-width="8" filter="url(#bin)"/></g>
+        <rect x="36" y="53" width="712" height="448" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+      </svg>
+      <div class="tcard-thanks">Cảm ơn backer</div>
+      <div class="tcard-signature"><span class="sig-text">Ngọc Ly</span></div>
+      <div class="tcard-tier">
+        <svg class="orn" viewBox="0 0 1201 377" preserveAspectRatio="none"><path class="orn-p" fill="#332D4F" fill-rule="evenodd" d="M98,377L1,377L1,250L1,124L64,124L127,124L127,93L127,62L158,62L190,62L190,31L190,0L350,0L510,0L510,64L510,128L476,128L443,128L443,97L443,66L350,66L257,66L257,126L257,186L602,186L948,186L948,126L948,66L855,66L762,66L762,97L762,128L728,128L695,128L695,64L695,0L855,0L1015,0L1015,31L1015,62L1046,62L1078,62L1078,93L1078,124L1140,124L1201,124L1201,250L1201,377L1106,377L1011,377L1011,344L1011,311L1074,311L1138,310L1138,250L1138,190L1076,190L1015,190L1015,221L1015,252L984,252L952,252L952,284L952,315L920,315L889,315L889,346L889,377L824,377L759,377L759,344L759,311L791,311L822,311L822,282L822,252L602,252L384,252L384,282L384,310L415,311L447,311L447,344L447,377L382,377L317,377L317,346L317,315L285,315L253,315L253,284L253,252L222,252L190,252L190,221L190,190L129,190L68,190L68,250L68,311L131,311L194,311L194,344L194,377L98,377Z"/></svg>
+        <span class="label">GÓI I</span>
+        <svg class="orn" viewBox="0 0 1201 377" preserveAspectRatio="none"><path class="orn-p" fill="#332D4F" fill-rule="evenodd" d="M98,377L1,377L1,250L1,124L64,124L127,124L127,93L127,62L158,62L190,62L190,31L190,0L350,0L510,0L510,64L510,128L476,128L443,128L443,97L443,66L350,66L257,66L257,126L257,186L602,186L948,186L948,126L948,66L855,66L762,66L762,97L762,128L728,128L695,128L695,64L695,0L855,0L1015,0L1015,31L1015,62L1046,62L1078,62L1078,93L1078,124L1140,124L1201,124L1201,250L1201,377L1106,377L1011,377L1011,344L1011,311L1074,311L1138,310L1138,250L1138,190L1076,190L1015,190L1015,221L1015,252L984,252L952,252L952,284L952,315L920,315L889,315L889,346L889,377L824,377L759,377L759,344L759,311L791,311L822,311L822,282L822,252L602,252L384,252L384,282L384,310L415,311L447,311L447,344L447,377L382,377L317,377L317,346L317,315L285,315L253,315L253,284L253,252L222,252L190,252L190,221L190,190L129,190L68,190L68,250L68,311L131,311L194,311L194,344L194,377L98,377Z"/></svg>
+      </div>
+      <div class="tcard-wish">Cảm ơn bạn đã đồng hành cùng Cõi Trăng Huyền Truyện.</div>
+    </div>
+  </div>
+  <div class="fc-tools">
+    <button class="fc-btn primary" id="fcDownload" type="button">
+      <svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 2v9M4 7l4 4 4-4M2 13h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tải ảnh
+    </button>
+    <button class="fc-btn" id="fcClose" type="button">Đóng</button>
+  </div>
+</div>
+
+<!-- Hidden 1080×1080 render target (for html2canvas export) -->
+<div id="renderRoot" style="position:fixed;left:-20000px;top:0;width:1080px;height:1080px;pointer-events:none"></div>
+
+<script src="html2canvas.min.js"></script>
+<script>
+// ============== DỮ LIỆU ==============
+
+// Danh sách người ủng hộ (từ file test_danh_sach_nguoi_ung_ho.xlsx)
+// Khi gắn backend, thay mảng này bằng fetch từ database/sheet.
+const participants = [
+  { email: 'test1@gmail.com', name: 'Ngọc Ly', tier: 'Gói I' },
+  { email: 'test2@gmail.com', name: 'Vũ', tier: 'Gói II' },
+  { email: 'test3@gmail.com', name: 'Huyền', tier: 'Gói III' },
+  { email: 'test4@gmail.com', name: 'Trâm', tier: 'Gói Người đỡ đầu' },
+  { email: 'test5@gmail.com', name: 'Thu Hương', tier: 'Gói V' },
+  { email: 'test6@gmail.com', name: 'Trần Hoài Nhân', tier: 'Gói VI' },
+  { email: 'test7@gmail.com', name: 'Phan Đình Khánh Dương', tier: 'Gói nhà tài trọ' },
+  { email: 'test8@gmail.com', name: '', tier: 'Gói ủng hộ không nhận quà' }
+];
+
+// <BACKERS:START>
+const backers = []; // Danh sách thật không đưa lên repo công khai.
+// <BACKERS:END>
+
+// 6 nền thiệp — mỗi template có logo + AVALOOK/DeeDee + QR đã in sẵn
+// Hoa văn giờ dùng CSS mask + currentColor nên tự động khớp màu chữ của theme
+const palette = [
+  { tpl:'card-bg-purple.jpg', theme:'dark'  , orn:'#F9EFE6' },  // tím    → chữ kem, hoa văn kem (5.5:1)
+  { tpl:'card-bg-navy.jpg',   theme:'dark'  , orn:'#F0D59E' },  // navy   → chữ kem, hoa văn vàng nhạt (9.7:1)
+  { tpl:'card-bg-pink.jpg',   theme:'light' , orn:'#332D4F' },  // hồng   → chữ navy, hoa văn navy (tương phản 5.6:1)
+  { tpl:'card-bg-orange.jpg', theme:'light' , orn:'#332D4F' },  // cam    → chữ navy, hoa văn navy (tương phản 4.4:1)
+  { tpl:'card-bg-gold.jpg',   theme:'light' , orn:'#332D4F' },  // vàng   → chữ navy, hoa văn navy (auto)
+  { tpl:'card-bg-beige.jpg',  theme:'light' , orn:'#332D4F' }   // kem    → chữ navy, hoa văn navy (auto)
+];
+
+// 5 ảnh phim bản mới (random mỗi lần)
+const arts = [
+  { key:'p01', pos:'50% 50%' },
+  { key:'p02', pos:'50% 50%' },
+  { key:'p03', pos:'50% 50%' },
+  { key:'p04', pos:'50% 50%' },
+  { key:'p05', pos:'50% 50%' },
+  { key:'p06', pos:'50% 50%' },
+  { key:'p07', pos:'50% 50%' },
+  { key:'p08', pos:'50% 50%' },
+  { key:'p09', pos:'50% 50%' },
+  { key:'p10', pos:'50% 50%' },
+  { key:'p11', pos:'50% 50%' },
+  { key:'p12', pos:'50% 50%' },
+  { key:'p13', pos:'50% 50%' },
+  { key:'p14', pos:'50% 50%' },
+  { key:'p15', pos:'50% 50%' },
+  { key:'p16', pos:'50% 50%' },
+  { key:'p17', pos:'50% 50%' },
+  { key:'p18', pos:'50% 50%' }
+];
+
+// 20 câu chúc từ file Danh_sach_nguoi_tham_gia_ung_ho (sheet "câu chúc")
+const wishes = [
+  'Cảm ơn bạn đã dành sự quan tâm và trở thành một người đồng hành đáng mến trên hành trình đưa Hoàng Thị Thế: Cõi trăng huyền truyện lên màn ảnh!',
+  'Nhờ có sự chung tay của bạn, hành trình làm phim Hoàng Thị Thế không còn là nỗ lực riêng của ekip, mà là giấc mơ được nhiều người cùng vun đắp.',
+  'Để cô Thế và gốc đa có thể bay lên trời, ngoài trí tưởng tượng của đội ngũ làm phim, còn cần những làn gió từ những người tin yêu dự án. Cảm ơn bạn!',
+  'Một bộ phim được làm nên từ hàng nghìn nét vẽ, vô vàn giờ lao động và cả những tấm lòng và sự tin tưởng của những người ủng hộ. Cảm ơn bạn đã góp sức!',
+  'Mỗi người đến với dự án bằng một cách khác nhau, nhưng đều góp phần viết nên hành trình đặc biệt này. Cảm ơn bạn đã cùng chúng mình kể câu chuyện Hoàng Thị Thế!',
+  'Cảm ơn bạn đã góp một nét vẽ của riêng mình vào bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện, góp phần đưa bộ phim thành hình!',
+  'Từ những ý tưởng đầu tiên đến khi bộ phim thành hình là cả một hành trình dài. Cảm ơn bạn đã góp sức!',
+  'Cảm ơn bạn đã tiếp thêm động lực để chúng mình theo đuổi giấc mơ làm phim hoạt hình Việt và đưa câu chuyện Hoàng Thị Thế lên màn ảnh!',
+  'Để một bộ phim thành hình cần rất nhiều bàn tay góp sức. Cảm ơn bạn đã trở thành một phần trong hành trình của Hoàng Thị Thế!',
+  'Mỗi nét vẽ đều cần rất nhiều tâm huyết và cả những người tin tưởng phía sau. Cảm ơn bạn đã dành tình cảm cho dự án!',
+  'Một bộ phim được tạo nên từ hàng nghìn nét vẽ, và hành trình ấy cũng bắt đầu từ những tấm lòng phía sau. Cảm ơn bạn đã góp một nét vẽ của riêng mình!',
+  'Từ cánh rừng Yên Thế đến ánh đèn Paris, hành trình của cô Thế đang dần hiện lên qua từng nét vẽ. Cảm ơn bạn đã cùng thắp sáng hành trình ấy!',
+  'Để những ký ức lịch sử được khoác lên một hình hài mới, chúng mình cần sự chung tay của nhiều người. Cảm ơn bạn đã góp sức!',
+  'Từ những nét phác thảo đầu tiên đến một bộ phim hoàn chỉnh là hành trình cần rất nhiều người chung sức. Cảm ơn bạn đã góp mặt!',
+  'Mỗi người đồng hành là một mảnh ghép làm nên bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện. Cảm ơn bạn đã giúp bức tranh ấy dần thành hình!',
+  'Mỗi khung hình là một phần của câu chuyện, mỗi sự ủng hộ là một phần của hành trình làm nên bộ phim. Cảm ơn bạn đã đồng hành!',
+  'Một bộ phim hoạt hình là sự kết hợp của trí tưởng tượng, nghệ thuật và rất nhiều tâm huyết. Sự đóng góp của bạn có ý nghĩa rất lớn với chúng mình!',
+  'Đằng sau mỗi khung hình là hàng nghìn nét vẽ và những giờ làm việc miệt mài. Cảm ơn bạn đã tiếp thêm động lực cho ekip!',
+  'Một câu chuyện lịch sử được kể bằng hoạt hình là cách để quá khứ được tiếp nối và truyền lại trong . Cảm ơn bạn đã góp phần tạo nên hành trình ấy!',
+  'Khi những nét vẽ cuối cùng hoàn thiện, chúng mình hy vọng bộ phim sẽ mang theo cả tình cảm và niềm tin mà bạn đã gửi gắm!'
+];
+
+// QR code (chỉ dùng nếu cần vẽ ở nơi khác — trên thiệp QR đã in sẵn trên template bg)
+const QR_SVG = '<svg viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1 1h7v1h-7z M11 1h2v1h-2z M15 1h1v1h-1z M19 1h2v1h-2z M23 1h7v1h-7z M1 2h1v1h-1z M7 2h1v1h-1z M9 2h2v1h-2z M12 2h3v1h-3z M19 2h2v1h-2z M23 2h1v1h-1z M29 2h1v1h-1z M1 3h1v1h-1z M3 3h3v1h-3z M7 3h1v1h-1z M10 3h3v1h-3z M16 3h1v1h-1z M20 3h1v1h-1z M23 3h1v1h-1z M25 3h3v1h-3z M29 3h1v1h-1z M1 4h1v1h-1z M3 4h3v1h-3z M7 4h1v1h-1z M10 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M17 4h1v1h-1z M19 4h1v1h-1z M23 4h1v1h-1z M25 4h3v1h-3z M29 4h1v1h-1z M1 5h1v1h-1z M3 5h3v1h-3z M7 5h1v1h-1z M9 5h1v1h-1z M11 5h1v1h-1z M14 5h1v1h-1z M17 5h1v1h-1z M20 5h1v1h-1z M23 5h1v1h-1z M25 5h3v1h-3z M29 5h1v1h-1z M1 6h1v1h-1z M7 6h1v1h-1z M10 6h2v1h-2z M15 6h7v1h-7z M23 6h1v1h-1z M29 6h1v1h-1z M1 7h7v1h-7z M9 7h1v1h-1z M11 7h1v1h-1z M13 7h1v1h-1z M15 7h1v1h-1z M17 7h1v1h-1z M19 7h1v1h-1z M21 7h1v1h-1z M23 7h7v1h-7z M11 8h2v1h-2z M16 8h1v1h-1z M18 8h1v1h-1z M20 8h1v1h-1z M1 9h1v1h-1z M3 9h1v1h-1z M5 9h1v1h-1z M7 9h1v1h-1z M10 9h1v1h-1z M13 9h1v1h-1z M17 9h2v1h-2z M21 9h1v1h-1z M25 9h1v1h-1z M28 9h1v1h-1z M8 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M14 10h1v1h-1z M16 10h2v1h-2z M21 10h3v1h-3z M26 10h1v1h-1z M29 10h1v1h-1z M4 11h1v1h-1z M7 11h1v1h-1z M9 11h1v1h-1z M11 11h1v1h-1z M13 11h1v1h-1z M15 11h3v1h-3z M19 11h1v1h-1z M23 11h3v1h-3z M27 11h3v1h-3z M2 12h4v1h-4z M8 12h4v1h-4z M13 12h3v1h-3z M17 12h2v1h-2z M21 12h1v1h-1z M23 12h3v1h-3z M28 12h1v1h-1z M2 13h1v1h-1z M4 13h7v1h-7z M12 13h1v1h-1z M15 13h2v1h-2z M18 13h1v1h-1z M20 13h4v1h-4z M26 13h1v1h-1z M28 13h2v1h-2z M1 14h1v1h-1z M4 14h1v1h-1z M9 14h1v1h-1z M15 14h2v1h-2z M21 14h3v1h-3z M26 14h1v1h-1z M29 14h1v1h-1z M1 15h1v1h-1z M3 15h6v1h-6z M10 15h1v1h-1z M12 15h3v1h-3z M19 15h1v1h-1z M21 15h2v1h-2z M24 15h3v1h-3z M28 15h2v1h-2z M6 16h1v1h-1z M8 16h2v1h-2z M11 16h3v1h-3z M16 16h1v1h-1z M18 16h3v1h-3z M23 16h1v1h-1z M25 16h2v1h-2z M28 16h1v1h-1z M1 17h1v1h-1z M5 17h1v1h-1z M7 17h1v1h-1z M13 17h1v1h-1z M17 17h2v1h-2z M20 17h2v1h-2z M23 17h1v1h-1z M26 17h1v1h-1z M28 17h2v1h-2z M4 18h1v1h-1z M6 18h1v1h-1z M13 18h2v1h-2z M16 18h4v1h-4z M21 18h3v1h-3z M26 18h2v1h-2z M29 18h1v1h-1z M1 19h1v1h-1z M3 19h1v1h-1z M5 19h5v1h-5z M11 19h2v1h-2z M15 19h3v1h-3z M22 19h1v1h-1z M24 19h1v1h-1z M28 19h2v1h-2z M2 20h2v1h-2z M5 20h2v1h-2z M8 20h2v1h-2z M12 20h4v1h-4z M17 20h2v1h-2z M21 20h3v1h-3z M25 20h2v1h-2z M28 20h1v1h-1z M1 21h1v1h-1z M3 21h1v1h-1z M5 21h3v1h-3z M10 21h2v1h-2z M15 21h2v1h-2z M18 21h1v1h-1z M20 21h6v1h-6z M9 22h2v1h-2z M12 22h1v1h-1z M15 22h2v1h-2z M20 22h2v1h-2z M25 22h1v1h-1z M27 22h3v1h-3z M1 23h7v1h-7z M13 23h2v1h-2z M19 23h3v1h-3z M23 23h1v1h-1z M25 23h2v1h-2z M28 23h2v1h-2z M1 24h1v1h-1z M7 24h1v1h-1z M10 24h2v1h-2z M13 24h1v1h-1z M16 24h1v1h-1z M18 24h1v1h-1z M20 24h2v1h-2z M25 24h2v1h-2z M1 25h1v1h-1z M3 25h3v1h-3z M7 25h1v1h-1z M9 25h3v1h-3z M13 25h1v1h-1z M17 25h2v1h-2z M21 25h5v1h-5z M28 25h1v1h-1z M1 26h1v1h-1z M3 26h3v1h-3z M7 26h1v1h-1z M10 26h3v1h-3z M14 26h1v1h-1z M16 26h3v1h-3z M24 26h2v1h-2z M27 26h1v1h-1z M1 27h1v1h-1z M3 27h3v1h-3z M7 27h1v1h-1z M9 27h2v1h-2z M12 27h1v1h-1z M14 27h1v1h-1z M16 27h2v1h-2z M21 27h1v1h-1z M24 27h3v1h-3z M29 27h1v1h-1z M1 28h1v1h-1z M7 28h1v1h-1z M11 28h2v1h-2z M17 28h5v1h-5z M23 28h1v1h-1z M25 28h1v1h-1z M28 28h1v1h-1z M1 29h7v1h-7z M9 29h1v1h-1z M11 29h1v1h-1z M14 29h4v1h-4z M19 29h3v1h-3z M23 29h1v1h-1z M25 29h1v1h-1z M28 29h2v1h-2z" fill="currentColor"/></svg>';
+
+// ============== TRẠNG THÁI & XỬ LÝ ==============
+
+// Mã băm email (SHA-256) để không lộ danh sách email thật trong mã nguồn trang.
+async function hashEmail(email){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('htt-gift|' + email));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+const stage = document.getElementById('stage');
+
+/* ===== Envelope drawn entirely in SVG (no bitmaps) ===== */
+const ENV_ICON = "M325.7 402.1L326.4 401.4L350.2 401.4L374.0 401.5L374.7 400.7C375.3 400.0 375.6 400.0 376.9 400.0C378.2 400.0 378.5 399.9 378.8 399.4C379.1 399.0 379.5 398.9 380.6 398.9C382.0 398.8 382.1 398.8 383.5 397.2C384.5 396.1 385.0 395.4 385.0 394.9C385.0 394.5 385.2 394.1 385.5 393.9C386.0 393.5 386.0 393.3 386.0 384.0C386.0 374.7 386.0 374.5 386.5 374.1C387.6 373.1 387.7 372.4 387.7 368.8C387.6 365.6 387.6 365.4 387.1 365.0C386.4 364.6 386.0 363.5 386.0 361.8C386.0 360.7 386.1 360.4 386.6 360.0C386.9 359.7 387.3 359.2 387.5 358.8C387.6 358.4 387.7 338.0 387.7 296.4L387.7 234.6L386.8 233.5C386.3 232.9 386.0 232.2 386.0 231.9C386.0 231.6 384.8 230.3 383.2 228.7L380.5 226.0L363.5 226.0C350.7 226.0 346.5 226.0 346.3 226.3C345.8 226.7 345.9 227.6 346.5 228.4C347.1 229.0 347.1 229.2 347.1 235.4C347.1 240.9 347.2 241.8 347.5 242.1C348.2 242.6 348.4 243.5 348.3 245.4C348.2 247.4 348.5 248.2 349.4 249.0C349.9 249.4 350.0 249.7 350.0 251.5C350.0 253.2 350.0 253.5 350.5 253.8C350.9 254.1 351.0 254.3 351.0 260.5L351.0 266.9L351.6 267.7C352.2 268.4 352.2 268.5 352.2 272.1C352.1 275.6 352.1 275.7 352.8 276.5C353.5 277.2 353.5 277.3 353.5 281.5L353.5 285.7L354.2 286.5C355.0 287.4 355.0 287.4 355.0 290.5C355.0 293.4 355.0 293.7 355.5 294.0C355.9 294.2 356.0 294.5 356.0 298.3C356.0 302.3 356.0 302.4 356.6 302.9C357.2 303.4 357.2 303.5 357.2 306.7C357.2 309.3 357.3 310.0 357.6 310.2C358.4 310.9 358.5 311.6 358.5 315.0L358.4 318.4L359.2 319.3L360.0 320.3L360.0 326.0C360.0 331.5 360.0 331.7 360.5 332.0C361.0 332.3 361.0 332.5 361.0 336.3C360.9 340.2 360.9 340.2 361.6 340.8L362.2 341.4L362.2 346.6C362.2 351.0 362.3 351.7 362.6 351.9C363.5 352.2 363.7 353.3 363.7 357.0C363.7 360.4 363.7 360.5 364.3 361.0C364.9 361.5 365.0 361.7 365.0 363.6C365.0 365.5 364.9 365.7 364.3 366.1C363.8 366.4 363.7 366.7 363.7 367.7C363.7 369.0 363.7 369.0 361.3 371.4L359.0 373.8L357.7 373.8C356.6 373.9 356.3 374.0 356.0 374.4C355.8 374.7 355.4 375.0 355.0 375.0C354.6 375.0 353.9 375.2 353.5 375.6C352.7 376.2 352.4 376.2 350.0 376.2C347.6 376.2 347.4 376.2 347.1 376.8L346.6 377.5L342.1 377.5L337.5 377.5L337.0 378.2L336.4 379.0L332.4 379.0C328.7 379.0 328.4 379.0 328.1 379.5C327.9 379.9 327.6 380.0 324.6 380.0C321.5 380.0 321.4 380.0 320.6 380.6C319.9 381.2 319.8 381.2 316.2 381.2C312.4 381.2 312.4 381.2 311.8 381.8C311.3 382.4 311.0 382.5 309.4 382.5C307.8 382.5 307.6 382.5 306.8 383.2L305.9 384.0L300.9 384.0C296.2 384.0 295.8 384.0 295.3 384.5C294.8 385.0 294.5 385.0 287.9 385.0L281.0 384.9L280.3 385.6C279.6 386.2 279.3 386.2 277.0 386.2C274.5 386.2 274.4 386.2 273.8 386.9C273.3 387.6 273.2 387.6 270.4 387.6C268.9 387.7 267.4 387.7 267.3 387.7C267.1 387.7 266.7 388.0 266.3 388.3C265.5 388.9 265.4 389.0 261.0 389.0C256.6 389.0 256.5 389.0 256.1 389.5C255.7 390.0 255.6 390.0 252.5 390.0C249.7 390.0 249.2 390.0 249.0 390.3C249.0 390.6 249.1 391.0 249.4 391.3C249.8 391.7 250.0 392.2 250.0 393.1L250.0 394.4L253.3 397.7C255.1 399.5 256.8 401.1 257.2 401.2C257.5 401.4 269.9 401.5 286.4 401.5C302.2 401.5 315.3 401.5 315.6 401.5C315.9 401.5 316.5 401.8 316.9 402.1L317.6 402.8L321.3 402.8C324.9 402.7 325.1 402.7 325.7 402.1ZM243.7 385.5C244.1 385.0 244.4 385.0 247.9 385.0C251.5 385.0 251.6 384.9 252.5 384.3C253.3 383.7 253.4 383.7 258.4 383.7L263.4 383.7L263.9 383.1C264.3 382.4 264.3 382.4 266.9 382.5L269.4 382.5L270.2 381.7L270.9 381.0L274.2 381.0C277.2 381.0 277.5 380.9 277.8 380.5C278.1 380.0 278.3 380.0 287.7 380.0L297.4 380.0L297.9 379.3C298.4 378.8 298.7 378.7 299.8 378.7C300.9 378.7 301.2 378.6 301.7 378.1C302.3 377.5 302.4 377.5 304.9 377.5C307.4 377.5 307.4 377.5 308.0 376.7L308.5 376.0L311.8 376.0C314.9 376.0 315.2 375.9 315.7 375.4C316.1 374.9 316.4 374.9 320.5 374.9C324.9 375.0 324.9 375.0 325.6 374.3C326.4 373.7 326.5 373.7 330.0 373.7L333.6 373.7L334.6 373.0L335.5 372.2L339.7 372.2C343.8 372.2 343.9 372.2 344.7 371.6C345.3 371.0 345.6 371.0 347.4 371.0C349.2 371.0 349.5 370.9 349.7 370.5C349.9 370.1 350.2 370.0 350.7 370.0C351.2 370.0 351.7 369.7 352.0 369.3C352.3 369.0 352.8 368.7 353.2 368.7C353.6 368.7 354.2 368.4 354.6 368.0C355.0 367.6 355.7 367.2 356.1 367.2C356.7 367.1 356.8 367.0 357.0 366.2C357.0 365.6 357.3 365.1 357.7 364.7C358.1 364.5 358.5 363.9 358.6 363.4C358.6 363.0 359.0 362.3 359.3 362.0C359.8 361.5 359.8 361.3 359.7 357.0C359.7 352.6 359.7 352.6 359.1 352.1C358.5 351.7 358.5 351.6 358.5 347.8L358.5 344.0L357.7 343.3L357.0 342.6L357.0 338.0C357.0 333.7 356.9 333.4 356.5 333.1C356.0 332.9 356.0 332.6 356.0 328.3C356.0 323.7 356.0 323.7 355.3 323.1L354.7 322.5L354.7 316.2L354.7 309.8L354.1 309.2C353.5 308.6 353.5 308.5 353.5 305.5L353.5 302.3L352.7 301.6C352.0 300.9 352.0 300.8 352.0 298.4C352.0 296.2 351.9 295.8 351.4 295.3C350.9 294.8 350.9 294.5 350.9 291.2C351.0 287.7 351.0 287.6 350.3 286.7C349.7 285.9 349.7 285.7 349.7 282.0C349.7 278.8 349.6 278.2 349.3 278.0C348.4 277.7 348.2 276.6 348.2 272.9L348.3 269.4L347.6 268.9L347.0 268.4L347.0 263.8C347.0 259.5 346.9 259.2 346.5 259.0C346.0 258.7 346.0 258.4 346.0 252.7L346.0 246.7L345.3 246.2C344.8 245.7 344.7 245.4 344.7 243.7C344.7 241.8 344.7 241.7 344.0 241.2L343.2 240.6L343.2 236.0L343.2 231.5L342.6 231.1L342.0 230.6L342.0 225.5C342.0 220.6 341.9 220.3 341.4 219.8C340.9 219.3 340.9 219.0 340.9 215.4C340.9 211.6 340.9 211.5 340.3 210.9C339.7 210.4 339.7 210.2 339.7 207.8C339.7 205.3 339.7 205.3 339.0 204.6C338.5 204.2 338.2 203.6 338.2 203.3C338.2 202.9 337.5 201.9 336.0 200.5C334.3 198.7 333.7 198.2 333.2 198.2C332.7 198.2 332.2 198.0 331.9 197.6C331.4 197.0 331.3 197.0 327.0 197.0C322.6 197.0 322.5 197.0 322.0 197.6C321.4 198.2 321.3 198.2 318.1 198.2C314.9 198.2 314.8 198.2 314.2 198.8L313.6 199.5L308.6 199.5L303.6 199.5L302.9 200.2L302.3 201.0L299.0 201.0C296.0 201.0 295.7 201.0 295.3 201.5C294.9 201.9 294.5 202.0 292.2 202.0C289.6 202.0 289.5 202.0 289.1 202.6L288.6 203.2L282.9 203.2L277.2 203.2L276.4 203.8C275.7 204.4 275.5 204.5 273.2 204.5C270.8 204.5 270.7 204.4 270.1 203.8L269.5 203.1L268.9 203.8C268.3 204.4 268.1 204.5 265.8 204.5C263.5 204.5 263.4 204.5 262.5 205.2C261.6 205.9 261.3 206.0 259.8 206.0C258.4 206.0 257.9 206.1 257.4 206.5C256.8 206.9 256.4 207.0 253.1 207.0C249.6 207.0 249.5 207.0 248.9 207.6C248.2 208.2 248.1 208.2 244.3 208.2L240.3 208.2L239.8 208.9C239.3 209.6 239.2 209.6 235.9 209.7C232.7 209.8 232.4 209.9 232.1 210.4C231.7 210.9 231.6 211.0 226.4 211.0C221.5 211.0 221.2 211.0 221.0 211.5C220.7 211.9 220.4 212.0 216.7 212.0C212.7 212.0 212.7 212.0 212.1 212.6C211.6 213.1 211.3 213.2 210.3 213.2C209.1 213.2 209.1 213.2 206.9 215.4C205.8 216.6 204.7 218.0 204.5 218.5C204.3 218.9 204.0 219.6 203.7 219.8C203.2 220.4 203.2 220.7 203.2 225.9L203.2 231.5L203.8 232.2C204.4 233.0 204.5 233.1 204.5 236.7L204.5 240.4L205.2 241.0L206.0 241.7L206.0 245.6C206.0 249.3 206.0 249.5 206.5 249.9C207.0 250.3 207.0 250.5 207.0 255.4C206.9 260.3 206.9 260.4 207.5 261.0C208.1 261.6 208.1 261.7 208.2 267.5L208.2 273.3L209.0 274.0L209.7 274.7L209.7 277.4C209.6 281.0 209.6 280.8 210.3 281.7C210.9 282.4 211.0 282.6 211.0 285.5C211.0 288.4 211.0 288.7 211.5 289.0C211.9 289.3 212.0 289.6 212.0 293.3C212.0 297.2 212.0 297.3 212.6 297.8C213.2 298.4 213.2 298.5 213.2 301.4C213.2 304.5 213.2 304.5 214.0 305.5L214.7 306.4L214.7 310.7C214.7 314.8 214.7 314.9 215.3 315.7C215.9 316.4 216.0 316.5 216.0 320.8C216.0 325.0 216.0 325.2 216.5 325.7C217.0 326.2 217.0 326.4 217.0 331.3L217.0 336.5L217.6 336.9C218.2 337.2 218.2 337.4 218.2 339.3C218.2 341.3 218.2 341.4 218.9 341.9L219.6 342.4L219.7 347.7C219.8 352.7 219.9 352.9 220.4 353.5C220.9 354.1 221.0 354.3 221.0 359.2L221.0 364.4L221.6 364.9C222.2 365.5 222.2 365.5 222.2 368.6C222.1 371.3 222.2 371.8 222.5 372.1C223.2 372.6 223.5 373.7 223.4 375.7C223.4 377.7 223.6 378.5 224.5 379.0C224.8 379.1 225.0 379.5 225.0 380.1C225.0 380.6 225.0 381.0 225.2 381.0C225.3 381.0 225.8 381.5 226.4 382.2C227.7 383.9 229.1 385.0 229.9 385.0C230.2 385.0 230.8 385.2 231.1 385.5C231.6 386.1 231.7 386.1 237.5 386.0C243.0 386.0 243.4 385.9 243.7 385.5ZM305.8 355.5C305.7 355.3 305.7 355.1 305.9 355.0C306.1 355.0 306.4 354.7 306.5 354.5C306.7 354.3 307.0 353.9 307.3 353.7C307.5 353.4 307.8 352.9 308.0 352.5C308.1 352.2 308.3 352.0 308.5 352.0C309.0 352.2 309.0 353.0 308.5 353.5C308.2 353.8 308.0 354.1 308.0 354.2C308.0 354.6 306.6 356.0 306.2 356.0C306.1 356.0 305.9 355.8 305.8 355.5ZM273.3 348.3C273.1 348.2 273.0 347.9 273.0 347.6C273.0 347.0 273.1 347.0 273.8 347.0C274.4 347.0 274.8 346.8 275.0 346.5C275.2 345.9 276.1 345.8 276.4 346.3C276.5 346.4 276.4 346.7 276.1 346.8C275.8 347.0 275.3 347.4 275.0 347.8C274.4 348.4 273.9 348.6 273.3 348.3ZM236.8 344.9C236.2 344.3 236.0 343.8 236.0 343.3C236.0 342.8 235.7 342.3 235.3 342.0C234.8 341.4 234.7 341.2 234.7 339.8C234.7 338.9 234.6 338.2 234.5 338.2C234.0 338.2 233.5 337.4 233.5 336.6C233.5 336.0 233.3 335.7 233.1 335.7C232.3 335.7 232.0 335.0 232.0 333.0C232.0 331.5 231.9 331.1 231.4 330.7C231.2 330.5 230.9 329.9 230.8 329.3C230.7 328.8 230.4 328.1 230.2 327.9C229.8 327.5 229.7 327.0 229.7 324.4C229.7 321.6 229.7 321.3 229.1 320.8L228.6 320.2L228.5 307.7C228.5 299.2 228.5 295.0 228.7 294.7C229.0 294.1 229.6 294.1 229.8 294.6C229.9 294.8 230.0 300.1 230.0 306.3C230.0 318.1 230.0 318.7 231.0 317.4C231.4 316.9 231.5 316.9 236.0 316.8C240.1 316.7 240.6 316.7 241.1 316.2C241.6 315.8 242.0 315.7 245.4 315.7C249.3 315.7 249.3 315.7 250.0 314.6C250.3 314.2 250.8 314.1 255.0 314.1C259.3 314.0 259.6 314.0 260.0 313.5C260.3 313.0 260.6 312.9 263.7 312.9C266.8 312.8 267.2 312.8 267.8 312.3C268.4 311.8 268.8 311.7 272.1 311.7C275.5 311.7 275.8 311.7 276.6 311.1C277.4 310.5 277.6 310.5 281.0 310.5C284.1 310.6 284.5 310.5 284.9 310.1C285.8 309.1 286.5 309.0 290.7 309.0C294.5 309.0 294.8 308.9 295.5 308.4C296.1 308.0 296.6 307.8 297.4 307.9C298.7 307.9 299.0 307.6 298.9 305.8L298.8 304.3L296.0 304.2C293.7 304.1 293.2 304.0 292.9 303.6C292.6 303.2 292.1 303.2 289.2 303.0C286.4 302.9 285.8 302.8 285.3 302.4C284.7 302.0 284.2 302.0 282.1 302.0C279.7 302.0 279.7 301.9 279.0 301.2L278.3 300.5L275.3 300.5C272.5 300.5 272.2 300.4 271.5 299.8C270.7 299.3 270.4 299.2 268.2 299.2C266.1 299.2 265.7 299.1 265.1 298.6C264.5 298.2 264.0 298.1 261.9 298.0C259.8 298.0 259.3 297.9 258.8 297.5C258.4 297.1 257.8 297.0 255.1 296.9C251.9 296.7 251.9 296.7 251.1 296.0L250.3 295.2L247.2 295.2C244.5 295.2 244.1 295.1 243.6 294.7C243.2 294.3 242.6 294.2 240.4 294.1C238.2 294.0 237.5 293.9 237.0 293.5C236.5 293.0 236.0 293.0 233.3 293.0C231.3 293.0 230.2 292.9 230.0 292.7C229.7 292.3 229.6 287.8 229.9 287.1C229.9 286.9 230.2 286.7 230.5 286.7C231.0 286.7 231.3 287.6 231.1 288.5C231.0 288.8 231.1 289.3 231.2 289.6C231.4 290.1 231.6 290.2 232.7 290.2C233.7 290.2 234.1 290.3 234.8 291.0C235.6 291.7 235.7 291.7 238.2 291.7C240.4 291.7 240.7 291.8 241.0 292.2C241.3 292.6 241.8 292.7 244.8 292.9C247.7 293.0 248.4 293.1 248.9 293.5C249.4 293.9 250.0 294.0 252.1 294.0C254.5 294.0 254.7 294.0 255.1 294.6C255.4 295.2 255.6 295.2 258.0 295.2C260.5 295.2 260.6 295.2 261.3 296.0C262.0 296.7 262.0 296.7 264.4 296.7C266.5 296.7 267.0 296.8 267.5 297.2C268.1 297.7 268.6 297.7 271.5 297.8C274.4 297.9 274.8 298.0 275.1 298.5C275.5 298.9 275.8 299.0 278.7 299.0L281.9 299.0L282.8 299.7C283.7 300.5 283.7 300.5 286.1 300.4C288.5 300.4 288.6 300.4 289.0 301.0C289.5 301.7 289.5 301.7 292.7 301.7C295.6 301.7 296.0 301.8 296.6 302.2C297.0 302.6 297.7 302.8 298.5 302.8C300.3 302.9 300.5 303.2 300.5 306.2C300.5 308.5 300.4 308.7 299.8 309.2L299.2 309.8L299.2 315.6L299.2 321.4L299.8 322.0C300.4 322.5 300.5 322.7 300.5 325.1C300.5 327.6 300.4 327.7 299.9 328.0C299.5 328.1 299.1 328.5 299.0 328.9C298.7 329.6 298.1 329.5 298.0 328.8C298.0 328.4 298.1 328.1 298.4 328.0C298.9 327.7 299.0 327.5 299.0 325.7C299.0 323.9 298.9 323.6 298.3 322.9C297.7 322.2 297.7 322.0 297.7 319.8C297.7 318.6 297.7 317.4 297.6 317.2C297.5 317.1 296.7 317.0 295.9 317.0C294.4 317.0 294.3 317.0 294.0 317.6C293.8 318.1 293.5 318.2 292.8 318.2C292.2 318.2 291.8 318.4 291.6 318.6C291.4 318.9 291.1 319.0 290.8 318.9C290.2 318.6 292.1 316.7 293.1 316.7C293.6 316.7 294.0 316.5 294.1 316.2C294.3 315.9 294.7 315.7 295.1 315.7C295.8 315.7 297.7 314.1 297.7 313.5C297.7 313.2 297.8 312.3 297.7 311.3C297.7 309.3 297.5 309.1 296.5 310.0C296.0 310.5 295.6 310.6 292.7 310.7C289.6 310.7 289.4 310.8 289.0 311.4C288.7 311.9 288.6 312.0 284.7 312.0C281.0 312.0 280.7 312.0 280.2 312.5C279.7 313.0 279.3 313.0 275.0 313.1C270.8 313.3 270.3 313.3 270.0 313.7C269.7 314.2 269.3 314.2 265.9 314.2L262.2 314.2L261.4 315.0L260.5 315.7L257.0 315.7C253.5 315.7 252.6 315.9 252.1 316.6C252.0 316.9 251.1 317.0 248.2 317.0C244.8 317.0 244.5 317.0 243.9 317.5C243.3 317.9 242.8 318.0 239.2 318.1C235.7 318.3 235.2 318.3 234.8 318.7C234.5 319.1 234.0 319.2 233.1 319.2C231.1 319.2 231.1 319.3 231.2 322.5C231.2 324.9 231.3 325.4 231.7 325.8C232.1 326.3 232.2 326.7 232.2 328.5C232.2 330.5 232.2 330.6 232.9 331.0L233.7 331.4L233.6 333.5L233.5 335.7L234.2 335.9C234.8 336.1 235.0 336.3 235.0 337.0C235.0 337.5 235.2 338.0 235.6 338.4C236.0 338.8 236.2 339.2 236.2 339.8C236.2 340.4 236.4 340.8 236.7 341.0C237.0 341.1 237.2 341.5 237.2 342.0C237.2 342.9 237.8 343.2 239.4 343.2C240.6 343.2 240.8 343.1 241.0 342.6C241.2 342.1 241.5 342.0 242.3 342.0C243.2 342.0 243.5 341.8 243.8 341.3C244.1 340.9 244.4 340.7 245.1 340.7C245.7 340.7 246.0 340.6 246.2 340.2C246.4 339.8 246.7 339.7 247.5 339.7C248.5 339.7 248.6 339.6 249.0 338.9C249.2 338.3 249.5 338.1 250.1 338.0C250.5 338.0 251.0 337.7 251.2 337.4C251.5 337.0 251.9 336.9 252.5 336.9C253.1 336.9 253.5 336.8 253.9 336.3C254.4 335.6 254.4 335.6 254.9 336.0C255.3 336.5 255.3 336.5 254.9 336.8C254.6 337.0 254.1 337.3 253.8 337.6C253.3 338.0 252.8 338.2 252.2 338.2C251.4 338.2 251.2 338.3 251.0 339.0C250.8 339.6 250.6 339.7 249.8 339.7C249.0 339.7 248.7 339.8 248.5 340.3C248.3 340.8 248.0 341.0 247.3 341.0C246.5 341.0 246.2 341.1 246.0 341.6C245.8 342.1 245.5 342.2 244.8 342.2C244.1 342.2 243.7 342.3 243.5 342.7C243.3 343.1 242.9 343.2 242.2 343.2C241.5 343.2 241.2 343.3 241.1 343.6C240.8 344.5 240.5 344.8 240.1 344.8C239.8 344.8 239.2 345.0 238.6 345.2L237.7 345.7L236.8 344.9ZM288.1 339.5C287.7 339.1 288.0 338.4 289.3 337.2C290.1 336.4 290.7 336.0 291.0 336.0C291.8 336.1 291.8 336.7 291.2 336.9C290.5 337.2 289.1 338.6 288.9 339.3C288.7 339.7 288.4 339.8 288.1 339.5ZM256.5 335.5C256.3 335.0 257.1 334.5 258.0 334.5C258.8 334.5 259.0 335.1 258.4 335.7C258.0 336.1 256.7 336.0 256.5 335.5ZM259.2 334.5C259.1 334.4 258.9 334.0 259.0 333.7C259.1 333.2 259.2 333.1 260.1 333.0C260.9 332.9 261.2 332.8 261.3 332.5C261.5 332.0 262.4 331.6 263.0 331.8C263.3 331.9 263.6 331.7 263.8 331.3C264.2 330.9 264.5 330.7 265.1 330.7C265.8 330.7 266.2 330.5 266.6 330.1C267.0 329.7 267.5 329.5 268.0 329.5C268.7 329.5 268.7 329.5 268.7 330.1C268.6 330.8 268.5 330.8 267.4 330.9C266.6 331.0 266.3 331.1 266.1 331.5C265.9 331.9 265.6 332.1 265.0 332.2C264.5 332.2 264.0 332.4 263.8 332.7C263.5 333.1 263.1 333.2 262.5 333.2C261.7 333.2 261.4 333.3 261.0 334.0C260.4 334.7 259.9 334.9 259.2 334.5ZM269.0 328.8C269.1 328.2 269.2 328.1 270.0 328.1C270.7 328.1 270.8 328.2 270.8 328.7C270.8 329.2 270.7 329.3 269.9 329.4C269.0 329.5 268.9 329.5 269.0 328.8ZM273.0 328.0C272.5 327.8 272.6 327.5 273.6 326.6C274.3 325.9 274.6 325.7 275.4 325.7C276.2 325.7 276.5 325.6 276.6 325.2C276.8 324.5 277.6 324.1 278.4 324.3C279.0 324.5 279.1 324.7 278.7 325.5C278.5 325.8 278.2 326.0 277.5 326.0C276.9 326.0 276.5 326.1 276.0 326.6C275.6 327.0 275.3 327.2 275.0 327.1C274.6 327.0 274.4 327.1 274.1 327.6C273.6 328.2 273.6 328.3 273.0 328.0ZM279.0 324.1C278.7 323.3 279.2 323.0 280.3 323.0C280.9 323.0 281.5 322.9 281.5 322.7C281.5 322.2 282.3 321.7 283.1 321.7C283.7 321.7 284.0 321.6 284.1 321.2C284.2 320.8 284.5 320.7 285.3 320.7C286.3 320.7 286.5 320.6 286.8 320.0C287.3 319.0 288.6 318.9 288.8 319.7C289.1 320.5 288.5 321.0 287.5 320.9C286.8 320.8 286.6 320.8 286.4 321.3C286.1 321.9 285.8 322.1 284.9 322.0C284.7 321.9 284.3 322.2 284.1 322.6C283.7 323.1 283.4 323.2 282.7 323.2C282.0 323.2 281.6 323.4 281.1 323.8C280.4 324.5 279.3 324.7 279.0 324.1ZM331.9 318.7C331.5 317.9 331.9 316.9 332.5 317.0C333.2 317.1 333.4 318.3 332.9 318.8C332.5 319.3 332.3 319.3 331.9 318.7ZM331.9 305.9C331.8 305.4 331.7 304.1 331.7 303.0C331.8 301.3 331.7 300.9 331.2 300.3C330.9 299.8 330.7 299.3 330.7 298.5C330.7 297.6 330.6 297.2 330.2 296.9C330.0 296.6 329.7 296.0 329.5 295.5C329.2 294.5 327.6 292.7 327.3 293.1C327.2 293.2 327.1 295.3 327.2 297.8C327.2 300.3 327.1 302.5 327.0 302.7C326.9 302.9 326.6 303.0 326.3 302.9C325.9 302.8 325.8 302.5 325.7 298.7L325.6 294.5L324.9 294.0C324.4 293.6 324.2 293.3 324.3 293.0C324.4 292.7 324.2 292.2 323.7 291.7C323.3 291.2 323.0 290.5 322.9 290.1C322.8 289.2 322.1 288.7 321.5 289.1C321.1 289.4 321.1 290.0 320.9 294.6C320.9 297.5 320.8 299.9 320.8 299.9C320.7 300.0 320.4 300.0 320.0 299.9L319.3 299.8L319.2 293.4C319.1 287.2 319.1 287.0 318.5 286.4C318.2 286.1 318.0 285.5 318.0 285.2C318.0 284.9 317.7 284.3 317.3 283.9C317.0 283.5 316.7 282.9 316.7 282.6C316.7 281.9 313.6 278.8 313.3 279.2C313.2 279.4 313.1 280.7 313.2 282.2C313.2 284.4 313.3 284.9 313.7 285.3C314.1 285.7 314.2 286.1 314.2 288.3C314.2 290.5 314.1 291.0 313.7 291.5C313.4 292.0 313.2 292.5 313.2 293.4C313.2 294.8 312.9 295.3 312.3 295.2C311.9 295.1 311.8 294.7 311.8 287.2L311.7 279.4L311.2 278.9C310.6 278.5 310.6 278.4 310.5 273.0C310.5 270.0 310.5 267.5 310.5 267.3C310.5 267.2 310.1 266.7 309.7 266.2L309.0 265.4L309.0 260.4C309.0 255.6 308.9 255.4 308.4 255.0C307.9 254.5 307.9 254.4 307.8 247.9C307.7 241.7 307.7 241.3 307.2 240.9C306.7 240.5 306.7 240.1 306.7 234.8L306.7 229.2L306.1 228.4C305.5 227.7 305.5 227.5 305.5 225.2C305.5 223.7 305.3 222.7 305.2 222.5C305.0 222.3 304.1 222.2 303.0 222.2C301.5 222.2 301.1 222.3 300.3 222.9C299.4 223.4 299.2 223.5 297.0 223.4C294.7 223.3 294.0 223.1 294.3 222.3C294.4 222.0 294.9 222.0 296.5 222.0C298.4 222.0 298.7 221.9 299.0 221.4C299.4 220.9 299.5 220.8 302.7 220.8C304.6 220.8 306.3 220.9 306.5 221.0C306.9 221.2 307.0 221.6 307.0 223.9C307.0 226.3 307.0 226.6 307.5 227.1C308.1 227.7 308.1 228.0 308.2 233.1C308.3 237.7 308.4 238.5 308.8 238.9C309.2 239.3 309.2 240.0 309.2 244.4L309.2 249.4L309.8 249.9C310.2 250.1 310.5 250.4 310.5 250.5C310.5 250.6 310.2 251.0 309.8 251.2C309.0 251.9 309.0 252.9 310.0 253.8L310.7 254.6L310.7 259.5L310.6 264.5L311.3 265.1L312.0 265.7L312.0 270.1L312.0 274.4L313.2 275.9C313.9 276.7 315.0 277.7 315.5 278.2C317.4 279.7 317.9 280.4 318.1 281.4C318.3 282.2 318.9 283.0 322.2 286.3C325.3 289.3 326.4 290.2 326.9 290.2C327.3 290.2 327.9 290.6 328.8 291.5C329.5 292.2 330.2 292.7 330.3 292.6C330.9 292.4 330.7 291.0 330.1 290.3C329.5 289.5 329.4 289.4 329.5 286.3L329.6 283.1L330.2 283.1C330.8 283.1 330.8 283.1 330.9 285.8C331.0 288.3 331.0 288.6 331.5 289.0C331.9 289.3 332.0 289.7 332.1 290.9C332.2 292.2 332.3 292.6 332.8 293.0L333.3 293.5L332.6 294.0C332.0 294.6 332.0 294.7 332.0 296.5C332.1 298.0 332.2 298.5 332.7 299.1C333.2 299.7 333.2 300.1 333.2 302.8C333.2 306.2 333.1 306.7 332.5 306.7C332.1 306.7 332.0 306.4 331.9 305.9ZM336.9 304.5C336.8 304.1 336.8 300.9 336.8 297.3C336.8 291.0 336.8 290.7 336.2 290.1C335.9 289.6 335.7 289.0 335.7 288.1C335.7 287.1 335.6 286.8 335.1 286.3C334.5 285.8 334.5 285.5 334.5 284.2C334.5 283.1 334.4 282.7 334.1 282.7C333.6 282.7 333.2 282.1 333.0 281.1C332.8 280.2 332.2 280.0 331.8 280.7C331.5 281.4 331.1 281.5 331.0 280.8C331.0 280.4 331.1 280.1 331.5 280.0C331.8 279.8 332.0 279.5 331.9 279.2C331.5 277.8 332.5 277.6 333.7 278.8C334.4 279.5 334.5 279.8 334.5 281.1C334.5 282.5 334.5 282.6 335.2 282.9C335.9 283.2 336.0 283.2 336.0 284.8C336.0 286.2 336.0 286.5 336.4 286.6C337.0 286.9 337.2 287.2 337.2 288.0C337.2 288.3 337.4 288.8 337.7 289.1C338.2 289.5 338.2 289.8 338.2 292.6C338.2 295.6 338.2 295.8 338.8 296.5C339.6 297.4 339.6 297.5 338.8 298.1C338.2 298.4 338.2 298.6 338.1 301.8C338.1 304.9 338.1 305.1 337.5 305.2C337.1 305.2 337.0 305.1 336.9 304.5ZM307.9 302.5C307.9 302.3 307.9 300.2 308.0 297.9C308.0 293.7 308.0 293.7 307.3 292.9C306.8 292.3 306.7 291.9 306.7 290.8C306.7 289.7 306.6 289.4 306.1 289.1C305.7 288.8 305.5 288.4 305.5 287.9C305.5 287.5 305.1 286.8 304.1 285.8C303.4 285.0 302.7 284.3 302.6 284.2C302.0 283.8 301.9 284.6 301.9 287.9C302.0 290.9 302.0 291.4 302.4 291.7C303.2 292.4 303.3 293.1 302.6 293.9C302.0 294.6 302.0 294.8 302.0 297.8C302.0 300.1 301.9 301.0 301.6 301.2C301.2 301.6 300.5 301.0 300.2 300.1C300.1 299.5 299.9 299.3 299.3 299.3C298.9 299.2 298.3 298.9 297.9 298.6C297.6 298.2 297.1 298.0 296.8 298.0C296.5 298.0 295.9 297.7 295.5 297.4C295.1 297.1 294.5 296.9 294.1 296.8C293.7 296.8 293.0 296.3 292.3 295.5C291.5 294.6 291.0 294.2 290.3 294.1C289.7 294.0 289.1 293.7 288.8 293.5C288.6 293.2 288.1 293.0 287.7 293.0C287.4 293.0 286.9 292.7 286.8 292.5C286.6 292.2 286.0 291.9 285.4 291.7C284.7 291.6 284.1 291.2 283.9 290.8C283.6 290.4 283.2 290.2 282.8 290.2C282.4 290.2 281.9 290.0 281.5 289.7C281.2 289.4 280.6 289.2 280.3 289.2C279.9 289.2 279.2 288.8 278.4 288.0C277.7 287.3 276.7 286.6 276.1 286.5C275.6 286.3 275.1 285.9 274.9 285.7C274.8 285.4 274.4 285.2 274.0 285.2C273.6 285.2 273.1 285.0 272.8 284.7C272.6 284.5 271.9 284.2 271.4 284.1C270.2 283.9 269.0 282.8 269.0 282.0C269.0 281.6 269.1 281.5 269.7 281.5C270.2 281.5 270.8 281.7 271.3 282.1C271.8 282.4 272.4 282.7 272.6 282.7C272.9 282.7 273.5 283.0 273.9 283.3C274.3 283.7 274.9 284.0 275.3 284.0C275.6 284.0 276.1 284.2 276.3 284.5C276.6 284.7 277.2 285.0 277.7 285.1C278.4 285.2 278.8 285.5 279.6 286.5C280.5 287.7 280.8 287.9 282.6 287.7C283.1 287.7 283.6 287.9 284.4 288.8C285.1 289.4 286.0 290.0 286.5 290.2C287.0 290.3 287.6 290.7 288.0 291.1C288.3 291.4 288.8 291.7 289.2 291.7C289.6 291.7 290.1 291.9 290.3 292.2C290.5 292.4 291.1 292.7 291.7 292.8C292.3 292.9 292.9 293.3 293.7 294.1C294.2 294.7 294.9 295.2 295.2 295.2C295.5 295.2 296.1 295.5 296.5 296.0C297.0 296.4 297.7 296.7 298.0 296.7C298.4 296.7 298.8 296.9 299.0 297.3C299.3 297.7 299.5 297.8 299.9 297.6C300.2 297.3 300.3 296.9 300.4 295.2C300.4 294.0 300.4 292.8 300.3 292.5C300.3 292.2 298.3 290.1 296.0 287.7C292.2 283.9 291.7 283.3 291.7 282.6C291.7 281.7 291.4 281.5 290.3 281.5C289.6 281.5 287.9 279.8 287.8 279.0C287.8 278.7 287.5 278.2 287.3 277.9C287.0 277.6 286.7 277.1 286.6 276.9C286.5 276.6 286.3 276.4 286.0 276.3C285.8 276.2 283.2 273.8 280.3 270.9C276.2 266.8 275.0 265.4 275.0 265.0C275.0 264.5 274.2 263.6 271.9 261.3C270.2 259.6 268.4 257.8 267.9 257.3C267.4 256.8 265.4 254.8 263.5 252.9C260.6 250.0 260.0 249.3 259.9 248.5C259.7 247.3 258.7 246.3 257.5 246.1C256.6 246.0 255.0 244.9 255.0 244.4C255.0 244.2 255.4 243.8 255.8 243.3C256.7 242.5 257.7 242.2 257.7 242.8C257.7 242.9 258.5 243.9 259.5 244.8C260.8 246.2 261.2 246.7 261.2 247.3C261.2 247.8 261.5 248.2 262.2 248.9C262.8 249.4 263.9 250.5 264.7 251.3C265.4 252.1 266.3 253.0 266.6 253.3C266.9 253.6 268.6 255.3 270.5 257.1C274.8 261.3 276.5 263.2 276.5 263.9C276.5 264.3 278.0 266.0 281.5 269.5C285.7 273.7 286.6 274.7 286.7 275.4C286.8 276.3 286.9 276.3 287.8 276.5C288.8 276.6 288.8 276.6 289.0 277.6C289.1 278.3 289.4 278.8 290.2 279.4C290.7 279.9 291.3 280.6 291.4 281.0C291.6 281.4 291.9 281.7 292.1 281.7C292.3 281.7 294.0 283.4 296.0 285.4C299.2 288.5 299.7 289.0 300.1 288.7C300.8 288.1 300.4 285.7 299.4 285.0C298.6 284.4 298.8 283.5 300.3 282.2C301.9 280.7 302.1 279.9 301.1 279.0C300.5 278.5 300.5 278.1 300.5 276.8C300.5 275.4 300.4 275.3 299.7 275.0C299.1 274.8 299.0 274.6 299.0 274.0C299.0 273.6 298.7 273.1 298.5 272.9C298.2 272.6 297.9 271.9 297.8 271.3C297.7 270.6 297.5 270.1 297.2 269.9C296.8 269.7 296.7 269.4 296.7 268.1C296.7 266.5 296.7 266.5 296.0 266.1C295.4 265.8 295.2 265.5 295.2 264.9C295.2 264.2 295.1 264.0 294.6 263.8C294.1 263.5 294.0 263.3 294.0 262.6C294.0 262.0 293.8 261.6 293.5 261.3C293.2 261.0 293.0 260.6 293.0 260.3C293.0 260.0 292.7 259.4 292.3 259.0C292.0 258.6 291.7 258.0 291.7 257.7C291.7 257.5 291.3 256.8 290.9 256.3C290.2 255.5 290.1 255.3 290.2 253.9C290.2 252.7 290.2 252.4 289.8 252.3C289.5 252.2 289.0 251.8 288.6 251.4C288.0 250.7 287.8 250.3 287.8 249.4C287.8 248.6 287.6 247.9 287.2 247.5C286.9 247.1 286.7 246.4 286.7 246.1C286.7 245.7 286.4 245.3 286.0 245.0C285.5 244.6 285.2 244.1 285.1 243.6C285.0 243.1 284.7 242.5 284.4 242.2C284.2 241.9 284.0 241.5 284.0 241.2C284.0 240.9 283.7 240.3 283.3 239.9C282.8 239.3 282.7 238.9 282.7 237.9C282.7 236.8 282.6 236.4 282.1 236.0C281.7 235.6 281.5 235.1 281.5 234.8C281.5 234.5 281.1 233.9 280.7 233.4C280.3 233.0 280.0 232.3 280.0 232.0C280.0 231.7 279.6 231.1 279.1 230.7C278.1 229.8 276.9 229.7 276.2 230.5C275.9 230.8 275.6 231.0 275.4 230.9C274.7 230.6 274.9 230.2 275.7 229.9C276.1 229.7 276.5 229.5 276.5 229.4C276.5 228.9 277.3 228.5 278.5 228.5C279.8 228.5 279.9 228.4 281.1 227.1C282.3 225.7 282.3 225.7 283.6 225.7C284.6 225.7 285.0 225.6 285.3 225.2C285.9 224.6 287.3 224.5 287.7 225.1C288.2 225.6 287.7 226.0 286.5 226.1C285.7 226.1 285.3 226.3 285.1 226.7C284.7 227.1 284.4 227.2 283.2 227.2C281.9 227.2 281.7 227.3 281.0 228.0L280.2 228.9L280.8 229.6C281.2 230.1 281.5 230.7 281.5 231.0C281.5 231.4 281.8 231.9 282.2 232.3C282.7 232.8 283.0 233.3 283.0 233.7C283.0 234.1 283.2 234.6 283.4 234.8C283.7 235.0 284.0 235.6 284.0 236.0C284.1 236.4 284.4 237.0 284.7 237.4C285.1 237.8 285.2 238.4 285.2 239.3C285.2 240.4 285.3 240.7 285.8 241.0C286.1 241.2 286.5 241.8 286.7 242.4C286.8 242.9 287.2 243.6 287.5 243.8C287.7 244.1 288.0 244.5 288.0 244.9C288.0 245.2 288.2 245.6 288.4 245.9C288.7 246.1 289.0 246.8 289.1 247.4C289.2 247.9 289.5 248.6 289.7 248.9C290.1 249.2 290.2 249.6 290.2 250.8C290.2 252.2 290.3 252.4 291.0 252.8C291.5 253.1 291.7 253.4 291.7 253.8C291.7 254.2 291.9 254.6 292.3 254.8C292.7 255.1 292.9 255.5 293.0 256.2C293.1 256.7 293.4 257.5 293.7 257.9C294.0 258.2 294.2 258.8 294.2 259.1C294.2 259.4 294.4 259.8 294.7 260.0C295.1 260.2 295.2 260.5 295.2 261.7C295.2 263.5 295.4 264.0 295.9 264.0C296.6 264.0 297.0 264.5 297.0 265.3C297.0 265.8 297.2 266.2 297.6 266.6C298.0 267.0 298.2 267.4 298.1 267.7C298.0 268.0 298.2 268.4 298.6 268.8C298.9 269.2 299.2 269.8 299.2 270.1C299.2 270.5 299.5 271.1 299.8 271.5C300.3 272.1 300.5 272.5 300.5 273.7C300.5 274.8 300.5 275.2 300.8 275.2C301.3 275.2 302.0 276.1 302.0 276.7C302.0 277.1 302.2 277.6 302.5 277.8C302.7 278.1 303.0 278.5 303.0 278.9C303.0 279.2 303.2 279.6 303.4 279.9C303.7 280.1 304.0 280.8 304.2 281.4C304.3 282.0 304.6 282.7 304.9 282.9C305.2 283.1 305.5 283.5 305.5 283.9C305.5 284.4 305.8 284.9 306.7 285.8L307.9 287.0L308.1 289.1C308.2 290.6 308.4 291.4 308.7 291.8C309.0 292.1 309.2 292.7 309.2 293.0C309.2 293.4 309.6 293.9 310.6 294.7L312.0 295.8L312.0 297.3C312.0 298.4 311.9 298.8 311.6 298.9C311.3 299.0 310.9 299.6 310.6 300.3C309.6 302.4 308.0 303.8 307.9 302.5ZM230.9 284.7C230.5 283.9 230.9 282.9 231.5 283.0C232.2 283.1 232.4 284.3 231.9 284.8C231.5 285.3 231.3 285.3 230.9 284.7ZM266.3 280.8C265.8 280.5 265.3 280.2 264.9 280.2C264.6 280.2 264.1 279.9 263.8 279.6C263.5 279.2 263.0 279.0 262.6 279.0C262.2 279.0 261.6 278.7 261.3 278.5C260.9 278.2 260.4 278.0 260.0 278.0C259.6 278.0 259.0 277.5 258.1 276.5C256.9 275.2 256.8 275.1 255.6 275.2C254.6 275.2 254.4 275.1 253.3 274.1C252.5 273.4 251.8 272.9 251.2 272.8C250.6 272.7 250.1 272.4 249.9 272.1C249.6 271.8 249.1 271.4 248.6 271.4C248.2 271.3 247.6 271.0 247.3 270.7C247.1 270.4 246.6 270.2 246.2 270.2C245.8 270.2 245.2 269.9 244.5 269.1C243.9 268.5 243.0 267.9 242.5 267.7C242.0 267.6 241.3 267.2 241.0 266.8C240.6 266.4 240.1 266.2 239.7 266.2C238.7 266.2 238.4 265.5 239.2 265.0C239.5 264.8 239.7 264.4 239.7 264.1C239.7 263.2 240.0 262.7 240.5 262.7C240.9 262.7 241.2 263.2 241.2 264.1C241.2 264.8 242.4 265.9 243.6 266.2C244.2 266.4 244.9 266.9 245.5 267.6C246.2 268.4 246.7 268.7 247.4 268.8C248.0 268.9 248.6 269.2 248.8 269.5C249.1 269.7 249.6 270.0 250.0 270.0C250.4 270.0 250.8 270.1 251.0 270.5C251.2 270.7 251.9 271.1 252.5 271.4C253.2 271.6 253.8 272.0 254.0 272.2C254.1 272.5 254.5 272.7 254.9 272.7C255.3 272.7 255.8 272.9 256.1 273.2C256.3 273.5 256.9 273.7 257.4 273.8C258.1 273.9 258.7 274.3 259.6 275.2C260.3 275.9 261.0 276.5 261.3 276.5C261.6 276.5 262.2 276.7 262.6 277.1C263.1 277.4 263.6 277.7 263.9 277.7C264.2 277.7 264.7 278.0 265.1 278.3C265.4 278.7 266.0 279.0 266.4 279.0C267.2 279.0 268.7 280.3 268.7 281.0C268.7 281.7 267.1 281.6 266.3 280.8ZM232.3 280.9C231.5 280.1 232.3 278.8 233.2 279.4C233.7 279.7 233.8 280.3 233.3 280.8C232.8 281.3 232.7 281.3 232.3 280.9ZM236.0 270.7C235.6 270.1 235.8 269.0 236.3 269.0C236.4 269.0 236.8 268.7 237.1 268.4C237.5 268.1 237.8 268.0 238.1 268.1C238.5 268.2 238.5 268.3 237.9 268.8C237.5 269.1 237.2 269.6 237.2 270.2C237.1 271.2 236.4 271.5 236.0 270.7ZM289.4 224.6C288.9 224.0 289.7 223.4 291.0 223.4C292.2 223.4 293.0 224.0 292.5 224.6C292.3 224.8 291.7 225.0 291.0 225.0C290.2 225.0 289.7 224.8 289.4 224.6Z";
+
+const _arcCtx=document.createElement('canvas').getContext('2d');
+/* place each glyph by hand along a clockwise arc (deg, 0=right, 90=down) — no textPath/textLength,
+   so it renders identically at every zoom level and in every browser */
+function arcText(str,cx,cy,r,a0,a1,font,attrs){
+  _arcCtx.font=font;
+  const ch=[...str], w=ch.map(c=>_arcCtx.measureText(c).width||1), tot=w.reduce((x,y)=>x+y,0);
+  let acc=0, out='';
+  ch.forEach((c,i)=>{
+    const mid=(acc+w[i]/2)/tot; acc+=w[i];
+    if(c===' ')return;
+    const th=(a0+(a1-a0)*mid)*Math.PI/180, x=cx+r*Math.cos(th), y=cy+r*Math.sin(th);
+    out+=`<text x="0" y="0" text-anchor="middle" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(th*180/Math.PI+90).toFixed(2)})" ${attrs}>${c}</text>`;
+  });
+  return out;
+}
+function envDefs(k){
+  return `
+  <filter id="grain${k}" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .28  0 0 0 -1.3 .78"/>
+  </filter>
+  <filter id="mottle${k}" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="3" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 1  0 0 0 .9 -.38"/>
+  </filter>
+  <filter id="flapShadow${k}" x="-10%" y="-10%" width="120%" height="140%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#241c38" flood-opacity=".55"/>
+  </filter>
+  <filter id="softUp${k}" x="-10%" y="-20%" width="120%" height="140%">
+    <feDropShadow dx="0" dy="-6" stdDeviation="10" flood-color="#241c38" flood-opacity=".35"/>
+  </filter>
+  <filter id="wobble${k}" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="stampInk${k}" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="sm"/>
+    <feComposite in="d" in2="sm" operator="in"/>
+  </filter>
+  <filter id="stickerShadow${k}" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1c1430" flood-opacity=".45"/>
+  </filter>`;
+}
+function envSticker(k){
+  // sticker artwork in its own 600x598 space, centred at (300,299)
+  const r=182, C=2*Math.PI*r, a=d=>d/360*C;      // text baseline circle, starts at 120deg
+  return `
+  <g filter="url(#stickerShadow${k})">
+    <circle cx="300" cy="299" r="296" fill="#F9EFE6" filter="url(#wobble${k})"/>
+  </g>
+  <circle cx="300" cy="299" r="258" fill="none" stroke="#EB9363" stroke-width="20" filter="url(#wobble${k})"/>
+  <circle cx="300" cy="299" r="268" fill="none" stroke="#EB9363" stroke-width="4" opacity=".55" filter="url(#wobble${k})"/>
+  ${arcText('MARIE BEATRICE DESTHAM',300,299,r,139,399,'700 54px "HTT Body"',`font-family="'HTT Body',sans-serif" font-weight="700" font-size="54" fill="#332D4F" stroke="#332D4F" stroke-width="2.5" stroke-linejoin="round"`)}
+  ${arcText('OUHT',300,299,r,61,115,'700 54px "HTT Body"',`font-family="'HTT Body',sans-serif" font-weight="700" font-size="54" fill="#332D4F" stroke="#332D4F" stroke-width="2.5" stroke-linejoin="round"`)}
+  <circle cx="${300+(r+20)*Math.cos(49.5*Math.PI/180)}" cy="${299+(r+20)*Math.sin(49.5*Math.PI/180)}" r="11" fill="#332D4F"/>
+  <circle cx="${300+(r+20)*Math.cos(128*Math.PI/180)}" cy="${299+(r+20)*Math.sin(128*Math.PI/180)}" r="11" fill="#332D4F"/>
+  <path d="${ENV_ICON}" fill="#EB9363" fill-rule="evenodd"/>`;
+}
+function envPostmark(k){
+  const r=158;
+  return `
+  <g filter="url(#stampInk${k})" fill="#332D4F" stroke="#332D4F">
+    <circle cx="0" cy="0" r="232" fill="none" stroke-width="10"/>
+    ${arcText('HERSTORY: THE A',0,0,r,197,367,'74px "HTT Sub"',`stroke="none" font-family="'HTT Sub',sans-serif" font-size="74"`)}
+    <text stroke="none" font-family="'HTT Sub',sans-serif" font-size="96" text-anchor="middle" x="0" y="-8">1901</text>
+    <text stroke="none" font-family="'HTT Sub',sans-serif" font-size="96" text-anchor="middle" x="0" y="92">1988</text>
+    <text stroke="none" font-family="'HTT Sub',sans-serif" font-size="78" text-anchor="middle" x="0" y="196">OUHT</text>
+  </g>`;
+}
+function envClosedSVG(k){
+  const W=1920,H=1216;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>${envDefs(k)}
+    <linearGradient id="cBody${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#857A9C"/><stop offset="1" stop-color="#776C8F"/></linearGradient>
+    <linearGradient id="cBottom${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C7194"/><stop offset="1" stop-color="#857A9C"/></linearGradient>
+    <linearGradient id="cFlap${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9186A7"/><stop offset=".75" stop-color="#887D9F"/><stop offset="1" stop-color="#7F7497"/></linearGradient>
+    <clipPath id="cClip${k}"><rect width="${W}" height="${H}" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#cClip${k})">
+    <rect width="${W}" height="${H}" fill="url(#cBody${k})"/>
+    <path d="M0 ${H} L${W*.395} ${H*.575} Q${W*.5} ${H*.53} ${W*.605} ${H*.575} L${W} ${H} Z" fill="url(#cBottom${k})"/>
+    <path d="M0 ${H} L${W*.395} ${H*.575}" stroke="#B3A9C6" stroke-width="3" opacity=".7"/>
+    <path d="M${W} ${H} L${W*.605} ${H*.575}" stroke="#3B3357" stroke-width="4" opacity=".55"/>
+    <path d="M0 ${H*.03} L${W*.40} ${H*.515} Q${W*.5} ${H*.64} ${W*.60} ${H*.515} L${W} ${H*.03} L${W} -40 L0 -40 Z"
+          fill="url(#cFlap${k})" filter="url(#flapShadow${k})"/>
+    <path d="M0 ${H*.03} L${W*.40} ${H*.515} Q${W*.5} ${H*.64} ${W*.60} ${H*.515} L${W} ${H*.03}"
+          fill="none" stroke="#3B3357" stroke-width="3" opacity=".45"/>
+    <rect width="${W}" height="${H}" filter="url(#mottle${k})" opacity=".35" style="mix-blend-mode:soft-light"/>
+    <rect width="${W}" height="${H}" filter="url(#grain${k})" opacity=".5"/>
+    <g transform="translate(1605 967) rotate(-6)" opacity=".5">${envPostmark(k)}</g>
+  </g>
+  <g transform="translate(${W*.499-300*.953} ${H*.584-299*.953}) scale(.953)"><image href="sticker.png" x="0" y="0" width="600" height="598" filter="url(#stickerShadow${k})"/></g>
+</svg>`;
+}
+function envOpenSVG(k){
+  const W=1800,H=1912, top=H*.39;
+  const shape=`M0 ${top} L${W*.44} ${H*.02} Q${W*.5} ${-H*.012} ${W*.56} ${H*.02} L${W} ${top} L${W} ${H} L0 ${H} Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>${envDefs(k)}
+    <linearGradient id="oFlap${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7D7294"/><stop offset="1" stop-color="#6F6588"/></linearGradient>
+    <linearGradient id="oIn${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E5578"/><stop offset=".25" stop-color="#6A6085"/><stop offset="1" stop-color="#71678B"/></linearGradient>
+    <linearGradient id="oSide${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#887D9F"/><stop offset="1" stop-color="#7E7396"/></linearGradient>
+    <linearGradient id="oSideR${k}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#9388A9"/><stop offset="1" stop-color="#83789A"/></linearGradient>
+    <linearGradient id="oPocket${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#958AAB"/><stop offset="1" stop-color="#83789B"/></linearGradient>
+    <clipPath id="oClip${k}"><path d="${shape}"/></clipPath>
+  </defs>
+  <g clip-path="url(#oClip${k})">
+    <path d="M0 ${top+2} L${W*.44} ${H*.02} Q${W*.5} ${-H*.012} ${W*.56} ${H*.02} L${W} ${top+2} Z" fill="url(#oFlap${k})"/>
+    <rect y="${top}" width="${W}" height="${H-top}" fill="url(#oIn${k})"/>
+    <rect y="${top}" width="${W}" height="26" fill="#2E2645" opacity=".28"/>
+    <path d="M0 ${H*.405} L${W*.425} ${H*.715} L0 ${H} Z" fill="url(#oSide${k})"/>
+    <path d="M${W} ${H*.405} L${W*.575} ${H*.715} L${W} ${H} Z" fill="url(#oSideR${k})"/>
+    <path d="M0 ${H*.405} L${W*.425} ${H*.715}" stroke="#3B3357" stroke-width="5" opacity=".7"/>
+    <path d="M${W} ${H*.405} L${W*.575} ${H*.715}" stroke="#3B3357" stroke-width="5" opacity=".7"/>
+    <path d="M0 ${H} L${W*.415} ${H*.718} Q${W*.5} ${H*.66} ${W*.585} ${H*.718} L${W} ${H} Z" fill="url(#oPocket${k})" filter="url(#softUp${k})"/>
+    <path d="M0 ${H} L${W*.415} ${H*.718}" stroke="#C1B8D2" stroke-width="3" opacity=".7"/>
+    <path d="M${W} ${H} L${W*.585} ${H*.718}" stroke="#3B3357" stroke-width="4" opacity=".5"/>
+    <rect width="${W}" height="${H}" filter="url(#mottle${k})" opacity=".35" style="mix-blend-mode:soft-light"/>
+    <rect width="${W}" height="${H}" filter="url(#grain${k})" opacity=".5"/>
+    <g transform="translate(${W*.80} ${H*.865}) rotate(-8) scale(.96)" opacity=".5">${envPostmark(k)}</g>
+  </g>
+</svg>`;
+}
+function renderEnvelopes(){
+  document.querySelectorAll('[data-env]').forEach((el,i)=>{
+    el.innerHTML = el.dataset.env==='closed' ? envClosedSVG('e'+i) : envOpenSVG('e'+i);
+  });
+}
+renderEnvelopes();
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 54px "HTT Body"'),document.fonts.load('74px "HTT Sub"')]).then(renderEnvelopes).catch(()=>{});
+
+const envClosed = document.getElementById('envClosed');
+const submitBtn = document.getElementById('submitBtn');
+const shareBtn = document.getElementById('shareBtn');
+const restartBtn = document.getElementById('restartBtn');
+const emailInput = document.getElementById('email');
+const inputWrap = document.getElementById('inputWrap');
+const emailErr = document.getElementById('emailErr');
+const tcard = document.getElementById('tcard');
+const devList = document.getElementById('devList');
+
+let state = 'closed';
+let waitTimer = null;
+
+function resetProgressFill(){
+  const fill = document.querySelector('.tape-progress .fill');
+  if (!fill) return null;
+  fill.style.transition = 'none';
+  fill.style.width = '0';
+  // Force reflow so the browser commits the reset before the next change
+  void fill.offsetWidth;
+  return fill;
+}
+
+function setState(s){
+  state = s;
+  stage.dataset.state = s;
+  if (s === 'wait'){
+    // Reset fill → force reflow → enable transition → animate to 100% over 5s
+    const fill = resetProgressFill();
+    if (fill){
+      fill.style.transition = 'width 5s linear';
+      fill.style.width = '100%';
+    }
+    clearTimeout(waitTimer);
+    waitTimer = setTimeout(()=>setState('card'), 5000);
+  } else {
+    // Any non-wait state: snap fill back to 0 with no animation
+    resetProgressFill();
+  }
+}
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// Current card data (used for sync between inline card, full-view modal, and PNG export)
+let currentCard = null;
+
+// Fit signature text to its band in both WIDTH and HEIGHT.
+// Uses canvas measureText with actualBoundingBox metrics for the Motherland font's real glyph extent.
+// Short names grow (up to vertical limit from ascender+descender).
+// Long names shrink (until the horizontal fit).
+// Final size = whichever dimension constrains first.
+const _mCanvas = document.createElement('canvas');
+const _mCtx = _mCanvas.getContext('2d');
+
+async function ensureSignatureFontLoaded(){
+  if (document.fonts && document.fonts.load){
+    try { await document.fonts.load('100px "HTT Sign"'); } catch(e){}
+  }
+}
+ensureSignatureFontLoaded();
+
+function fitSignatureFontSize(text, boxW, boxH){
+  if (!text) return boxH * 0.6;
+  const ref = 100;
+  _mCtx.font = `${ref}px "HTT Sign", cursive`;
+  const m = _mCtx.measureText(text);
+  const width = Math.max(m.width, 1);
+  // actualBoundingBox gives this text's real glyph extent; fontBoundingBox is font-level fallback
+  const ascent  = m.actualBoundingBoxAscent  ?? m.fontBoundingBoxAscent  ?? ref * 0.85;
+  const descent = m.actualBoundingBoxDescent ?? m.fontBoundingBoxDescent ?? ref * 0.35;
+  const height = ascent + descent;
+  // 4% safety margin so no glyph tail clips due to sub-pixel rendering
+  const scale = Math.min(boxW / width, boxH / height) * 0.96;
+  return ref * scale;
+}
+
+function fitCardSignature(cardEl){
+  const sigBand = cardEl.querySelector('.tcard-signature');
+  const sigSpan = sigBand.querySelector('.sig-text');
+  const boxW = sigBand.offsetWidth;
+  const boxH = sigBand.offsetHeight;
+  if (boxW === 0 || boxH === 0) return;
+  // Tên to gấp đôi "Cảm ơn backer": tên tối đa 4.5% cạnh thiệp, nhãn luôn = 1/2 cỡ tên
+  const W = cardEl.offsetWidth;
+  const fs = Math.min(fitSignatureFontSize(sigSpan.textContent || '', boxW, boxH), W * 0.042);
+  sigSpan.style.fontSize = fs + 'px';
+  const th = cardEl.querySelector('.tcard-thanks');
+  if (th) {
+    th.style.fontSize = (fs / 2) + 'px';
+    // "Cảm ơn backer" luôn cách mép trái của tên một khoảng cố định (9% cạnh thiệp) → cụm tên căn phải, nhãn bám theo tên
+    const nameLeft = sigBand.offsetLeft + sigSpan.offsetLeft;
+    th.style.left = ((nameLeft - W * 0.09) / W * 100) + '%';
+  }
+}
+
+function isAnonymous(name){
+  const n = (name||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  return !n || n === 'vo danh';
+}
+
+function applyCardData(cardEl, data){
+  cardEl.className = 'tcard ' + data.theme;
+  cardEl.style.backgroundImage = `url(${data.tpl})`;
+  const img = cardEl.querySelector('.tcard-img');
+  if (data.art){
+    img.src = 'art-' + data.art.key + '.jpg';
+    img.style.objectPosition = data.art.pos;
+    img.style.visibility = '';
+  } else {
+    img.removeAttribute('src');
+    img.style.visibility = 'hidden';
+  }
+  cardEl.querySelector('.tcard-wish').textContent = data.wish;
+  const sigBand = cardEl.querySelector('.tcard-signature');
+  const sigSpan = sigBand.querySelector('.sig-text');
+  const anon = isAnonymous(data.name);
+  cardEl.classList.toggle('anon', anon);
+  sigSpan.textContent = anon ? 'Cảm ơn bạn!' : data.name;
+  sigSpan.style.fontSize = '';  // reset to CSS default before refit
+  cardEl.querySelector('.tcard-tier .label').textContent = data.tier;
+  // Hoa văn SVG inline: tô trực tiếp theo theme (html2canvas/serialize không đọc được CSS currentColor)
+  const ornFill = data.orn || getComputedStyle(cardEl.querySelector('.tcard-tier .label')).color;
+  cardEl.querySelectorAll('.orn-p').forEach(p => p.setAttribute('fill', ornFill));
+  // Fit now if laid out; tcardFull (display:none until modal opens) is fit on open.
+  if (cardEl.offsetWidth > 0){
+    requestAnimationFrame(() => fitCardSignature(cardEl));
+  }
+}
+
+function buildCard(name, tier){
+  const pal  = pick(palette);
+  const art  = arts.length ? pick(arts) : null;
+  const wish = pick(wishes);
+  // Normalise tier: UPPERCASE + fix typo 'trọ' → 'trợ'
+  const tierTxt = 'GÓI ' + (tier || '').replace(/^Gói\s+/i, '').replace(/trọ$/i, 'trợ').toUpperCase();
+  currentCard = { name, tier: tierTxt, tpl: pal.tpl, theme: pal.theme, orn: pal.orn, art, wish };
+  applyCardData(tcard, currentCard);
+  applyCardData(document.getElementById('tcardFull'), currentCard);
+  console.log('[THIỆP CHO]', name, { template: pal.tpl, theme: pal.theme, art: art.key, wish, tier: tierTxt });
+}
+
+envClosed.addEventListener('click', ()=>{
+  if (state === 'closed'){
+    setState('email');
+    setTimeout(()=>emailInput && emailInput.focus(), 700);
+  }
+});
+
+function showErr(msg){
+  emailErr.textContent = msg;
+  emailErr.classList.add('show');
+  inputWrap.classList.remove('shake'); void inputWrap.offsetWidth; inputWrap.classList.add('shake');
+}
+function clearErr(){ emailErr.classList.remove('show'); }
+emailInput.addEventListener('input', clearErr);
+
+async function submit(){
+  if (state !== 'email') return;
+  const v = (emailInput.value||'').trim().toLowerCase();
+  if (!v || !v.includes('@') || !v.includes('.')){
+    showErr('Email không hợp lệ.');
+    emailInput.focus();
+    return;
+  }
+  let p = participants.find(x => x.email.toLowerCase() === v);   // danh sách test (giữ tới khi có lệnh xoá)
+  if (!p){
+    const hv = await hashEmail(v);                                  // danh sách thật: chỉ lưu mã băm email
+    const b = backers.find(x => x.h === hv);
+    if (b) p = { name: b.name, tier: b.tier };
+  }
+  if (!p){
+    showErr('Email này chưa có trong danh sách ủng hộ. Vui lòng kiểm tra lại hoặc dùng email bạn đã đăng ký.');
+    emailInput.focus();
+    return;
+  }
+  clearErr();
+  buildCard(p.name, p.tier);
+  setState('wait');
+}
+submitBtn.addEventListener('click', submit);
+emailInput.addEventListener('keydown', e=>{ if(e.key==='Enter'){e.preventDefault(); submit();} });
+
+restartBtn.addEventListener('click', ()=>{
+  clearTimeout(waitTimer);
+  emailInput.value = '';
+  clearErr();
+  setState('closed');  // setState handles the fill reset
+});
+
+// ============== XEM THIỆP ĐẦY ĐỦ + TẢI ẢNH ==============
+
+const fcModal = document.getElementById('fcModal');
+const tcardFull = document.getElementById('tcardFull');
+
+document.getElementById('viewFullBtn').addEventListener('click', ()=>{
+  if (!currentCard) return;
+  fcModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Fit signature now that tcardFull is visible
+  requestAnimationFrame(() => fitCardSignature(tcardFull));
+});
+document.getElementById('fcClose').addEventListener('click', ()=>{
+  fcModal.classList.remove('open');
+  document.body.style.overflow = '';
+});
+fcModal.addEventListener('click', (e)=>{
+  if (e.target === fcModal){ fcModal.classList.remove('open'); document.body.style.overflow = ''; }
+});
+
+// Claude Artifact downloads capability
+let downloadsApi = null;
+(async () => {
+  if (window.claude && window.claude.use) {
+    downloadsApi = await window.claude.use('downloads');
+    if (!downloadsApi) console.log('[downloads] unavailable in this viewer');
+  }
+})();
+
+async function exportCardAsPNG(){
+  if (!currentCard) return;
+  const btns = document.querySelectorAll('#downloadBtn,#fcDownload');
+  const origLabels = [];
+  btns.forEach(b => { origLabels.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo ảnh…'; });
+  try {
+    // Build a 1080×1080 card node inside #renderRoot
+    const root = document.getElementById('renderRoot');
+    root.innerHTML = '';
+    const render = tcardFull.cloneNode(true);
+    render.id = 'tcardRender';
+    // Đổi id trong SVG của bản clone để không trùng id với tcardFull (đang display:none → gradient/filter không resolve)
+    render.querySelectorAll('[id]').forEach(el => { const o = el.id; el.id = 'r' + o;
+      render.querySelectorAll('*').forEach(n => ['fill','filter','clip-path','stroke'].forEach(at => { if (n.getAttribute(at) === `url(#${o})`) n.setAttribute(at, `url(#r${o})`); })); });
+    // Set properties individually so inline backgroundImage (set by applyCardData) is preserved
+    // html2canvas không hỗ trợ object-fit:cover → ảnh bị kéo giãn. Tự cắt đúng tỉ lệ ô ảnh (cover + object-position) rồi gán lại.
+    root.appendChild(render);   // cần layout để đo kích thước ô ảnh
+    render.style.setProperty('--cs', '1080px');
+    Object.assign(render.style, { position: 'absolute', left: '0', top: '0', width: '1080px', height: '1080px', transform: 'none' });
+    await Promise.all([...render.querySelectorAll('.tcard-img')].map(async im => {
+      if (!im.complete) await new Promise(r => { im.onload = im.onerror = r; });
+      const box = im.parentElement, bw = box.offsetWidth, bh = box.offsetHeight;
+      const nw = im.naturalWidth, nh = im.naturalHeight; if (!bw || !bh || !nw || !nh) return;
+      const [px, py] = (im.style.objectPosition || '50% 50%').split(/\s+/).map(v => parseFloat(v) / 100);
+      const sc = Math.max(bw / nw, bh / nh), sw = bw / sc, sh = bh / sc;
+      const sx = (nw - sw) * (isNaN(px) ? .5 : px), sy = (nh - sh) * (isNaN(py) ? .5 : py);
+      const k = 2, cv = document.createElement('canvas'); cv.width = bw * k; cv.height = bh * k;
+      cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+      im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
+      im.src = cv.toDataURL('image/png');
+      await new Promise(r => { if (im.complete) r(); else im.onload = im.onerror = r; });
+    }));
+    // html2canvas đọc sai kích thước SVG inline → rasterize từng SVG sang PNG (data URI) rồi thay bằng <img> giữ nguyên class/vị trí
+    const svgs = [...render.querySelectorAll('svg.tcard-polbg, svg.tcard-polfx, svg.orn')];
+    await Promise.all(svgs.map(async svg => {
+      const vb = svg.viewBox.baseVal; const k = svg.classList.contains('orn') ? 1 : 2;
+      const W = Math.round(vb.width * k), H = Math.round(vb.height * k);
+      svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      const im0 = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      cv.getContext('2d').drawImage(im0, 0, 0, W, H);
+      const im = new Image(); im.src = cv.toDataURL('image/png');
+      im.className = svg.getAttribute('class'); im.alt = '';
+      svg.replaceWith(im);
+    }));
+    Object.assign(render.style, {
+      position: 'absolute', left: '0', top: '0', width: '1080px', height: '1080px',
+      transform: 'none', opacity: '1', borderRadius: '0', boxShadow: 'none'
+    });
+    render.style.setProperty('--cs', '1080px');
+    root.appendChild(render);
+    // Fit signature now that the render clone is laid out at 1080px
+    fitCardSignature(render);
+    // Wait for images + fonts
+    await document.fonts.ready;
+    const imgs = render.querySelectorAll('img');
+    await Promise.all([...imgs].map(im => im.complete ? Promise.resolve() : new Promise(res => { im.onload = im.onerror = res; })));
+    // html2canvas → 1080×1080
+    // windowWidth/Height khoá viewport html2canvas về đúng 1080 để % trong CSS tính đúng theo card
+    const canvas = await html2canvas(render, {
+      width: 1080, height: 1080,
+      windowWidth: 1080, windowHeight: 1080,
+      scrollX: 0, scrollY: 0,
+      x: 0, y: 0,
+      scale: 1, backgroundColor: null, useCORS: true, logging: false,
+      imageTimeout: 15000
+    });
+    root.innerHTML = '';
+    const safeName = (currentCard.name || 'thiep').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
+    const filename = `thiep-cam-on-${safeName}.png`;
+    // Get PNG blob
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 0.95));
+    // Save via Claude's downloads capability
+    if (downloadsApi) {
+      await downloadsApi.save({ filename, data: blob });
+    } else {
+      // Fallback (local test outside artifact viewer)
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    }
+  } catch (err) {
+    console.error('Export failed', err);
+    if (err && err.message && /denied|refused/i.test(err.message)){
+      alert('Bạn đã từ chối lưu file.');
+    } else {
+      alert('Không tạo được ảnh. Thử lại nhé.');
+    }
+  } finally {
+    btns.forEach((b, i) => { b.disabled = false; b.innerHTML = origLabels[i]; });
+  }
+}
+document.getElementById('downloadBtn').addEventListener('click', exportCardAsPNG);
+document.getElementById('fcDownload').addEventListener('click', exportCardAsPNG);
+
+// ============== DEV PANEL ==============
+
+// Dev panel: fill sample emails
+participants.forEach(p => {
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="em">${p.email}</span><span class="nm">${p.name || '(không tên)'} · ${p.tier||''}</span>`;
+  li.addEventListener('click', ()=>{
+    emailInput.value = p.email;
+    clearErr();
+    if (state === 'closed') envClosed.click();
+    setTimeout(()=>emailInput.focus(), state === 'closed' ? 700 : 0);
+  });
+  devList.appendChild(li);
+});
+
+// Dev panel collapse toggle
+const devPanel = document.getElementById('devPanel');
+const devToggle = document.getElementById('devToggle');
+document.getElementById('devHead').addEventListener('click', ()=>{
+  devPanel.classList.toggle('collapsed');
+  devToggle.textContent = devPanel.classList.contains('collapsed') ? '◂' : '▸';
+});
+
+// ============== CHIA SẺ + CAPTION TỰ ĐIỀN ==============
+const PROJECT_URL = 'https://comico.la/hoangthithe';
+const DEFAULT_CAPTION = 'Để một bộ phim hoạt hình Việt thành hình, ngoài những giấc mơ còn cần sự chung tay của cộng đồng. Mỗi sự ủng hộ là một nét vẽ góp nên Hoàng Thị Thế: Cõi trăng huyền truyện. Cùng tôi vẽ tiếp hành trình này tại đây nhé! ' + PROJECT_URL;
+const capModal = document.getElementById('capModal');
+const capText  = document.getElementById('capText');
+const capNote  = document.getElementById('capNote');
+const capStatus = document.getElementById('capStatus');
+const capGo    = document.getElementById('capGo');
+let capTarget = 'native';
+const CAP_LABEL = {native:'Chia sẻ', fb:'Đăng lên Facebook', th:'Đăng lên Threads', ig:'Đăng lên Instagram'};
+
+function openCaption(target){
+  capTarget = target;
+  capText.value = DEFAULT_CAPTION;          // luôn điền sẵn; người dùng có thể sửa
+  capNote.textContent = (target==='fb'||target==='ig') ? 'Bạn cần tải ảnh về vì Facebook và Instagram không đính kèm ảnh nhé.' : '';
+  capStatus.textContent = '';
+  capGo.textContent = CAP_LABEL[target] || 'Chia sẻ';
+  capModal.classList.add('open');
+  setTimeout(()=>capText.focus(), 50);
+}
+function closeCaption(){ capModal.classList.remove('open'); }
+async function copyCaption(){
+  try{ await navigator.clipboard.writeText(capText.value); return true; }
+  catch(e){ capText.select(); try{ return document.execCommand('copy'); }catch(_){ return false; } }
+}
+document.getElementById('capCancel').addEventListener('click', closeCaption);
+capModal.addEventListener('click', e=>{ if (e.target===capModal) closeCaption(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape' && capModal.classList.contains('open')) closeCaption(); });
+document.getElementById('capCopy').addEventListener('click', async ()=>{
+  capStatus.textContent = (await copyCaption()) ? 'Đã sao chép.' : 'Không sao chép được, hãy bôi đen và copy thủ công.';
+});
+capGo.addEventListener('click', async ()=>{
+  const text = capText.value.trim();
+  const enc = encodeURIComponent(text);
+  if (capTarget==='native' && navigator.share){
+    navigator.share({title:'Hoàng Thị Thế — Cõi Trăng Huyền Truyện', text, url: PROJECT_URL}).catch(()=>{});
+    closeCaption(); return;
+  }
+  const copied = await copyCaption();
+  if (capTarget==='th'){
+    window.open('https://www.threads.net/intent/post?text='+enc, '_blank', 'noopener,noreferrer,width=600,height=560');
+  } else if (capTarget==='fb'){
+    window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(PROJECT_URL)+'&quote='+enc, '_blank', 'noopener,noreferrer,width=600,height=560');
+  } else if (capTarget==='ig'){
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+  }
+  capStatus.textContent = copied ? 'Đã sao chép, bạn có thể dán vào bài đăng.' : '';
+  if (capTarget==='native') closeCaption();
+});
+
+function shareTo(where){ openCaption(where); }
+
+function fit(){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const useMobile = vw < 700 || (vw/vh < 1);
+  stage.classList.toggle('desktop', !useMobile);
+  stage.classList.toggle('mobile', useMobile);
+  // The stage stretches to the screen's shape: wider on wide desktops, taller on tall phones.
+  // Centre elements stay centred (--dx / --dy), photos spread into the extra room.
+  let w, h;
+  if (useMobile){ w = 390; h = Math.round(Math.min(960, Math.max(700, 390*vh/vw))); }
+  else          { h = 720; w = Math.round(Math.min(2048, Math.max(1280, 720*vw/vh))); }
+  stage.style.width = w + 'px';
+  stage.style.height = h + 'px';
+  stage.style.setProperty('--dx', (useMobile ? 0 : (w-1280)/2) + 'px');
+  const dy = useMobile ? h-844 : 0;
+  stage.style.setProperty('--dy', dy + 'px');
+  stage.style.setProperty('--dyc', (dy < 0 ? Math.max(dy, -148) : dy*0.5) + 'px');   // card never rises above ~92px, so it clears the CTA   // thank-you card block: follow short screens fully, tall ones halfway
+  const scale = Math.min(vw/w, vh/h);
+  stage.style.transform = `scale(${scale})`;
+  const bandTop = useMobile ? 650 + (h-844) : 560;
+  document.getElementById('bgBand').style.top = (vh/2 + (bandTop - h/2)*scale) + 'px';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
+fit();
+
+/* ===== Draggable photos: move anywhere; they always pass UNDER the CTA, envelope, progress bar (z-index) ===== */
+(function(){
+  const GUARD = ['.cta','#envClosed','.env-open','.email-card','.stepper','.tape-hint','.tape-progress','.share-row','.tcard-wrap','.footer'];
+  const PAD = 0;                       // breathing room around protected elements (stage px)
+  const stageScale = () => stage.getBoundingClientRect().width / stage.offsetWidth;
+  const sRect = el => {                // element rect in stage coordinates
+    const k = stageScale(), sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return {l:(r.left-sr.left)/k, t:(r.top-sr.top)/k, r:(r.right-sr.left)/k, b:(r.bottom-sr.top)/k};
+  };
+  const visible = el => { const cs = getComputedStyle(el); return cs.display!=='none' && cs.visibility!=='hidden' && parseFloat(cs.opacity)>0.15 && el.offsetWidth>0; };
+  const guards = () => GUARD.flatMap(q=>[...stage.querySelectorAll(q)]).filter(visible).map(sRect);
+  const overlap = (a,b) => Math.max(0,Math.min(a.r,b.r+PAD)-Math.max(a.l,b.l-PAD)) * Math.max(0,Math.min(a.b,b.b+PAD)-Math.max(a.t,b.t-PAD));
+  const W = () => stage.offsetWidth, H = () => stage.offsetHeight;
+  const getT = el => { const p=(el.style.translate||'').trim().split(/\s+/); return [parseFloat(p[0])||0, parseFloat(p[1])||0]; };
+  function cost(r, gs){
+    let c = 0; gs.forEach(g => c += overlap(r,g));
+    // keep at least ~60% of the photo on the page
+    const w = r.r-r.l, h = r.b-r.t, mx = w*.4, my = h*.4;
+    c += Math.max(0,-mx-r.l)*h + Math.max(0,r.r-W()-mx)*h + Math.max(0,-my-r.t)*w + Math.max(0,r.b-H()-my)*w;
+    return c;
+  }
+
+  stage.querySelectorAll('.pc').forEach(pc=>{
+    pc.style.zIndex = 3;
+    let drag = null;
+    pc.addEventListener('pointerdown', e=>{
+      if (state!=='closed' && state!=='email') return;
+      e.preventDefault();
+      pc.setPointerCapture(e.pointerId);
+      const [tx,ty] = getT(pc);
+      drag = {x:e.clientX, y:e.clientY, tx, ty, base:sRect(pc), gs:[], k:stageScale()};
+      drag.cost = cost(drag.base, drag.gs);
+      pc.classList.add('dragging');
+      pc.style.zIndex = 5;            // above other photos, still under envelope/CTA/progress
+    });
+    pc.addEventListener('pointermove', e=>{
+      if (!drag) return;
+      const want = {x:(e.clientX-drag.x)/drag.k, y:(e.clientY-drag.y)/drag.k};
+      const [nx,ny] = getT(pc); const cur = {x:nx-drag.tx, y:ny-drag.ty};
+      const at = d => ({l:drag.base.l+d.x, r:drag.base.r+d.x, t:drag.base.t+d.y, b:drag.base.b+d.y});
+      const curCost = cost(at(cur), drag.gs);
+      // try the full move, then slide along each axis, so the photo glides around obstacles
+      for (const c of [want, {x:want.x,y:cur.y}, {x:cur.x,y:want.y}]){
+        const cc = cost(at(c), drag.gs);
+        if (cc <= curCost + 0.5){ pc.style.translate = `${drag.tx+c.x}px ${drag.ty+c.y}px`; return; }
+      }
+    });
+    const end = e=>{
+      if (!drag) return;
+      // if the photo ended up (almost) completely hidden under the envelope etc., let it spring back
+      const r = sRect(pc), area = (r.r-r.l)*(r.b-r.t);
+      const hidden = guards().reduce((a,g)=>a+Math.max(0,Math.min(r.r,g.r)-Math.max(r.l,g.l))*Math.max(0,Math.min(r.b,g.b)-Math.max(r.t,g.t)),0);
+      if (hidden > area*0.85) pc.style.translate = `${drag.tx}px ${drag.ty}px`;
+      drag = null; pc.classList.remove('dragging');
+      pc.style.zIndex = 4;
+      stage.querySelectorAll('.pc').forEach(o=>{ if(o!==pc) o.style.zIndex = 3; });
+    };
+    pc.addEventListener('pointerup', end);
+    pc.addEventListener('pointercancel', end);
+  });
+  // photos return to their layout spot whenever the screen changes
+  const _setState = setState;
+  setState = function(s){ if (s!==state) stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'); return _setState(s); };
+  window.addEventListener('resize', ()=>stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'));
+})();
+</script>
+</body>
+</html>
