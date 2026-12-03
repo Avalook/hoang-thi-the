@@ -364,6 +364,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .cap-box textarea:focus{border-style:solid}
 .cap-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
 .cap-btn{border-radius:999px;padding:8px 16px;font:inherit;font-size:12.5px;cursor:pointer;border:1.5px solid #332D4F;background:transparent;color:#332D4F}
+.cap-actions[hidden]{display:none}
 .cap-btn.primary{background:#332D4F;color:#F0D59E}
 .cap-btn:hover{opacity:.88}
 .cap-field{position:relative}
@@ -498,7 +499,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
         </button>
       </div>
       <div class="share-cluster">
-        <button class="stamp-btn share-stamp" id="shareBtn" type="button" disabled aria-disabled="true">
+        <button class="stamp-btn share-stamp" id="shareBtn" type="button" disabled>
           <svg class="stamp" viewBox="0 0 136 46" preserveAspectRatio="none">
             <defs><mask id="shmask"><rect width="136" height="46" fill="#fff"/><g fill="#000">
               <circle cx="7" cy="0" r="3"/><circle cx="25" cy="0" r="3"/><circle cx="43" cy="0" r="3"/><circle cx="61" cy="0" r="3"/><circle cx="79" cy="0" r="3"/><circle cx="97" cy="0" r="3"/><circle cx="115" cy="0" r="3"/><circle cx="130" cy="0" r="3"/>
@@ -537,8 +538,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
   <div class="cap-box">
     <h3 id="capTitle">Chia sẻ bài viết</h3>
     <img class="cap-img" id="capImg" alt="Ảnh thiệp sẽ đăng">
-    <div class="cap-field"><span class="cap-tag">Nội dung đề xuất</span><textarea id="capText" spellcheck="false"></textarea></div>
+    <div class="cap-field"><span class="cap-tag">Nội dung đề xuất</span><textarea id="capText" maxlength="2200" spellcheck="false"></textarea></div>
     <div class="cap-note" id="capNote"></div>
+    <div class="cap-actions" id="capNetworks" hidden>
+      <button class="cap-btn" type="button" data-cap-network="fb">Facebook</button>
+      <button class="cap-btn" type="button" data-cap-network="ig">Instagram</button>
+      <button class="cap-btn" type="button" data-cap-network="th">Threads</button>
+    </div>
     <div class="cap-status" id="capStatus" aria-live="polite"></div>
     <div class="cap-actions">
       <button class="cap-btn" id="capCopyImg" type="button">Sao chép ảnh</button>
@@ -853,7 +859,9 @@ function setState(s){
     }
     clearTimeout(waitTimer);
     waitTimer = setTimeout(()=>setState('card'), 5000);
+    prepareCardShare();
   } else {
+    if (s === 'closed') shareBtn.disabled = true;
     // Any non-wait state: snap fill back to 0 with no animation
     resetProgressFill();
   }
@@ -1048,22 +1056,27 @@ let pngCache = null;
 function getCardPng(){
   const card = currentCard;
   if (!pngCache || pngCache.card !== card){
-    const entry = { card, promise: renderCardPng(card) };
-    entry.promise.catch(()=>{ if (pngCache === entry) pngCache = null; });
-    pngCache = entry;
+    const promise = renderCardPng(card);
+    pngCache = { card, promise, file: null };
+    promise.then(file => {
+      if (pngCache?.promise === promise) pngCache = { card, promise, file };
+    }, () => {
+      if (pngCache?.promise === promise) pngCache = null;
+    });
   }
   return pngCache.promise;
 }
 
+let renderId = 0;
 async function renderCardPng(card){
-    // Build a 1080×1080 card node inside #renderRoot
-    const root = document.getElementById('renderRoot');
-    root.innerHTML = '';
-    const render = tcardFull.cloneNode(true);
-    render.id = 'tcardRender';
+  const root = document.getElementById('renderRoot');
+  const render = tcardFull.cloneNode(true);
+  render.removeAttribute('id');
+  try {
     // Đổi id trong SVG của bản clone để không trùng id với tcardFull (đang display:none → gradient/filter không resolve)
-    render.querySelectorAll('[id]').forEach(el => { const o = el.id; el.id = 'r' + o;
-      render.querySelectorAll('*').forEach(n => ['fill','filter','clip-path','stroke'].forEach(at => { if (n.getAttribute(at) === `url(#${o})`) n.setAttribute(at, `url(#r${o})`); })); });
+    const prefix = `render-${++renderId}-`;
+    render.querySelectorAll('[id]').forEach(el => { const o = el.id; el.id = prefix + o;
+      render.querySelectorAll('*').forEach(n => ['fill','filter','clip-path','stroke'].forEach(at => { if (n.getAttribute(at) === `url(#${o})`) n.setAttribute(at, `url(#${prefix}${o})`); })); });
     // Set properties individually so inline backgroundImage (set by applyCardData) is preserved
     // html2canvas không hỗ trợ object-fit:cover → ảnh bị kéo giãn. Tự cắt đúng tỉ lệ ô ảnh (cover + object-position) rồi gán lại.
     root.appendChild(render);   // cần layout để đo kích thước ô ảnh
@@ -1102,7 +1115,6 @@ async function renderCardPng(card){
       transform: 'none', opacity: '1', borderRadius: '0', boxShadow: 'none'
     });
     render.style.setProperty('--cs', '1080px');
-    root.appendChild(render);
     // Fit signature now that the render clone is laid out at 1080px
     fitCardSignature(render);
     // Wait for images + fonts
@@ -1119,13 +1131,15 @@ async function renderCardPng(card){
       scale: 1, backgroundColor: null, useCORS: true, logging: false,
       imageTimeout: 15000
     });
-    root.innerHTML = '';
     const safeName = (card.name || 'thiep').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
     const filename = `thiep-cam-on-${safeName}.png`;
     // Get PNG blob
     const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 0.95));
     if (!blob) throw new Error('toBlob rỗng');
     return new File([blob], filename, { type: 'image/png' });
+  } finally {
+    render.remove();
+  }
 }
 
 async function saveCardFile(file){
@@ -1170,38 +1184,100 @@ const capModal = document.getElementById('capModal');
 const capText  = document.getElementById('capText');
 const capNote  = document.getElementById('capNote');
 const capStatus = document.getElementById('capStatus');
+const capNetworks = document.getElementById('capNetworks');
 const capGo    = document.getElementById('capGo');
 const capImg     = document.getElementById('capImg');
 const capCopyImg = document.getElementById('capCopyImg');
 let capTarget = 'fb';
 let capFile = null;
 const APP_NAME  = {fb:'Facebook', th:'Threads', ig:'Instagram'};
-const CAP_LABEL = {fb:'Đăng lên Facebook', th:'Đăng lên Threads', ig:'Đăng lên Instagram'};
+const CAP_LABEL = {fb:'Mở Facebook', th:'Mở Threads', ig:'Mở Instagram'};
+const hasCrossposter = () => document.documentElement.dataset.httCrossposter === '1';
+let crossposterBusy = false;
+
+function sendCardToCrossposter(platform, file, text){
+  return new Promise(resolve => {
+    const id = crypto.randomUUID();
+    const finish = ok => {
+      clearTimeout(timer);
+      window.removeEventListener('message', receive);
+      resolve(ok);
+    };
+    const receive = ({source, origin, data}) => {
+      if (source === window && origin === location.origin
+        && data?.type === 'HTT_SHARE_RESULT' && data.id === id) finish(data.ok === true);
+    };
+    const timer = setTimeout(() => finish(false), 150000);
+    window.addEventListener('message', receive);
+    window.postMessage({type:'HTT_SHARE_CARD', id, platform, file, text}, location.origin);
+  });
+}
 
 // Không nền tảng nào cho web tự gắn ảnh vào bài đăng qua đường link. Hai cách đi:
 // điện thoại → bảng chia sẻ của máy (gửi kèm file ảnh); máy tính → sao chép/tải ảnh rồi dán.
 const UA = navigator.userAgent;
 const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 const PASTE_KEY = /Mac/.test(UA) ? '⌘V' : 'Ctrl+V';
-const canShareFile = file => !!(navigator.canShare && navigator.canShare({ files: [file] }));
+const canShareFile = file => typeof navigator.share === 'function'
+  && navigator.canShare?.({ files: [file] });
+
+async function prepareCardShare(){
+  const card = currentCard;
+  shareBtn.disabled = true;
+  try {
+    await getCardPng();
+  } catch (error) {
+    console.error('Không chuẩn bị được ảnh chia sẻ', error);
+  } finally {
+    if (card === currentCard && (state === 'wait' || state === 'card')) {
+      shareBtn.disabled = false;
+    }
+  }
+}
+
+shareBtn.addEventListener('click', async () => {
+  if (state !== 'card' || !currentCard) return;
+  const card = currentCard;
+  const file = pngCache?.card === card ? pngCache.file : null;
+  if (hasCrossposter()) {
+    await openCaption(null);
+    return;
+  }
+  if (file && canShareFile(file)) {
+    shareBtn.disabled = true;
+    try {
+      await navigator.share({ files: [file], text: DEFAULT_CAPTION });
+      return;
+    } catch (error) {
+      // AbortError also occurs when there are no installed share targets.
+      if (error.name !== 'AbortError') console.warn('Không mở được bảng chia sẻ', error);
+    } finally {
+      if (card === currentCard && state === 'card') shareBtn.disabled = false;
+    }
+  }
+  if (card === currentCard && state === 'card') await openCaption(null);
+});
 
 function shareHint(target, file){
-  if (IS_PHONE){
-    return canShareFile(file)
-      ? `Bấm nút rồi chọn ${APP_NAME[target]}: ảnh thiệp được gửi kèm. Nội dung cũng được sao chép sẵn, nếu ô bài viết còn trống thì nhấn giữ và chọn Dán.`
-      : 'Trình duyệt này không gửi kèm ảnh được. Hãy nhấn giữ ảnh để lưu, hoặc mở trang bằng Safari / Chrome.';
+  if (!target) return hasCrossposter()
+    ? 'Chọn mạng xã hội để đưa ảnh và nội dung vào ô soạn bài.'
+    : 'Chọn mạng xã hội hoặc tải ảnh và sao chép nội dung.';
+  if (IS_PHONE && canShareFile(file)){
+    return `Chọn ${APP_NAME[target]} trong bảng chia sẻ. Nếu ô bài viết còn trống, bạn có thể sao chép nội dung ở đây rồi dán vào bài.`;
   }
   if (target === 'th') return `Threads mở ra với nội dung điền sẵn. Ảnh thiệp được sao chép, bạn chỉ cần dán (${PASTE_KEY}) vào bài.`;
   if (target === 'fb') return `Bấm nút, vào ô tạo bài trên Facebook và dán ảnh (${PASTE_KEY}). Sau đó quay lại đây bấm "Sao chép nội dung" rồi dán tiếp.`;
   return 'Ảnh thiệp được tải về máy, nội dung được sao chép. Trên Instagram bấm Tạo, chọn ảnh vừa tải rồi dán nội dung.';
 }
 
-async function openCaption(target){
+async function openCaption(target, text = DEFAULT_CAPTION){
   if (!currentCard) return;
   const card = currentCard;
   capTarget = target;
   capFile = null;
-  capText.value = DEFAULT_CAPTION;          // luôn điền sẵn; người dùng có thể sửa
+  capText.value = text;
+  capNetworks.hidden = Boolean(target);
+  capNetworks.querySelectorAll('button').forEach(button => { button.disabled = true; });
   capNote.textContent = capStatus.textContent = '';
   if (capImg.src) URL.revokeObjectURL(capImg.src);
   capImg.removeAttribute('src');
@@ -1215,12 +1291,13 @@ async function openCaption(target){
     capFile = file;
     capImg.src = URL.createObjectURL(file);
     capGo.disabled = capCopyImg.disabled = false;
+    capNetworks.querySelectorAll('button').forEach(button => { button.disabled = false; });
     capNote.textContent = shareHint(target, file);
   }catch(err){
     console.error('Export failed', err);
     capStatus.textContent = 'Không tạo được ảnh. Đóng rồi thử lại nhé.';
   }
-  capGo.textContent = CAP_LABEL[target];
+  if (card === currentCard && target === capTarget) capGo.textContent = CAP_LABEL[target] || 'Tải ảnh';
 }
 function closeCaption(){ capModal.classList.remove('open'); }
 async function copyCaption(){
@@ -1254,14 +1331,22 @@ capGo.addEventListener('click', async ()=>{
   if (!capFile) return;
   const text = capText.value.trim();
 
-  if (IS_PHONE){
-    if (canShareFile(capFile)){
-      copyCaption();                         // không await, để share() còn nằm trong cú bấm
-      navigator.share({ files: [capFile], text }).catch(err=>{
-        if (err.name !== 'AbortError') capStatus.textContent = 'Không mở được bảng chia sẻ. Hãy nhấn giữ ảnh để lưu.';
-      });
-    } else {
-      capStatus.textContent = (await copyCaption()) ? 'Đã sao chép nội dung.' : '';
+  if (!capTarget){
+    try {
+      await saveCardFile(capFile);
+    } catch (error) {
+      console.error('Không tải được ảnh thiệp', error);
+      capStatus.textContent = 'Không tải được ảnh. Bạn thử lại nhé.';
+    }
+    return;
+  }
+
+  if (IS_PHONE && canShareFile(capFile)){
+    try {
+      await navigator.share({ files: [capFile], text });
+    } catch (error) {
+      if (error.name !== 'AbortError') console.warn('Không mở được bảng chia sẻ', error);
+      await openCaption(null, text);
     }
     return;
   }
@@ -1282,7 +1367,38 @@ capGo.addEventListener('click', async ()=>{
     : 'https://www.facebook.com/');
 });
 
-function shareTo(where){ openCaption(where); }
+capNetworks.addEventListener('click', event => {
+  const button = event.target.closest('button[data-cap-network]');
+  if (button) shareTo(button.dataset.capNetwork, capText.value.trim());
+});
+
+async function shareTo(where, text = DEFAULT_CAPTION){
+  if (state !== 'card' || !Object.hasOwn(APP_NAME, where) || crossposterBusy) return;
+  const card = currentCard;
+  const file = pngCache?.card === card ? pngCache.file : null;
+  if (!hasCrossposter() || !file) {
+    await openCaption(where, text);
+    return;
+  }
+  if (where === 'th' && text.length > 500) {
+    await openCaption(null, text);
+    capStatus.textContent = 'Nội dung trên Threads tối đa 500 ký tự. Bạn rút gọn rồi thử lại nhé.';
+    return;
+  }
+  crossposterBusy = true;
+  try {
+    const pending = sendCardToCrossposter(where, file, text);
+    await openCaption(null, text);
+    capStatus.textContent = `Đang chuẩn bị bài trên ${APP_NAME[where]}…`;
+    const ok = await pending;
+    if (currentCard !== card || !capModal.classList.contains('open')) return;
+    capStatus.textContent = ok
+      ? `Đã chuyển ảnh và nội dung sang ${APP_NAME[where]}. Kiểm tra ảnh và nội dung trong ô soạn bài trước khi đăng.`
+      : `Chưa điền đủ bài trên ${APP_NAME[where]}. Bạn có thể sao chép nội dung và tải ảnh ở đây.`;
+  } finally {
+    crossposterBusy = false;
+  }
+}
 
 function fit(){
   const vw = window.innerWidth, vh = window.innerHeight;

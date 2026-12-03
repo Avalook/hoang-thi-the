@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Hoàng Thị Thế — Chia sẻ thiệp",
+  "version": "0.1.0",
+  "description": "Chuẩn bị ảnh thiệp và caption trong ô soạn bài Facebook, Instagram hoặc Threads.",
+  "minimum_chrome_version": "148",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://www.instagram.com/*",
+    "https://www.threads.com/*",
+    "https://threads.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://avalook.github.io/hoang-thi-the*", "http://127.0.0.1/*", "http://localhost/*"],
+    "js": ["scope.js", "bridge.js"]
+  }]
+}
