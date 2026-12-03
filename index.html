@@ -185,17 +185,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .mobile .email-err{font-size:9.5px;margin-top:6px;max-width:220px}
 .email-err.show{opacity:1}
 
-/* --- Test emails panel (fixed outside stage) --- */
-#devPanel{position:fixed;z-index:999;top:12px;left:12px;background:rgba(27,20,38,.9);color:var(--cream);border-radius:10px;padding:10px 12px;backdrop-filter:blur(8px);font-family:'HTT Body',sans-serif;font-size:11px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:260px;transition:transform .3s cubic-bezier(.3,0,.2,1)}
-#devPanel.collapsed{transform:translateX(-85%)}
-#devPanel .dev-head{font-family:'HTT Head',sans-serif;letter-spacing:.06em;margin-bottom:6px;opacity:.85;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-#devPanel .dev-head .toggle{opacity:.6;font-size:11px}
-#devPanel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
-#devPanel li{cursor:pointer;padding:3px 6px;border-radius:4px;transition:background .15s;display:flex;flex-direction:column;gap:0}
-#devPanel li:hover{background:rgba(255,255,255,.12)}
-#devPanel li .em{font-size:10.5px;opacity:.95}
-#devPanel li .nm{font-size:9.5px;opacity:.55}
-#devPanel .dev-foot{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2);font-size:9.5px;opacity:.7;line-height:1.4}
 
 .submit-wrap{margin-top:16px}
 .mobile .submit-wrap{margin-top:10px}
@@ -381,19 +370,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .cap-tag{position:absolute;top:-9px;left:12px;background:#332D4F;color:#F0D59E;font-size:10.5px;letter-spacing:.02em;padding:2px 9px;border-radius:999px;z-index:1}
 .cap-box textarea{padding-top:16px}
 .cap-status{font-size:11.5px;color:#332D4F;min-height:14px;margin-top:2px}
-.cap-note{font-size:11.5px;color:#726787;margin-top:8px;min-height:15px}
+.cap-note{font-size:11.5px;color:#726787;margin-top:8px;min-height:15px;line-height:1.5}
+.cap-box{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.cap-img{display:block;width:min(220px,60%);aspect-ratio:1;margin:0 auto 18px;border-radius:8px;background:#F9EFE6;box-shadow:0 4px 14px rgba(51,45,79,.25)}
+.cap-img:not([src]){box-shadow:none;border:1.5px dotted #332D4F}
+.cap-btn:disabled{opacity:.45;cursor:wait}
 </style>
 </head>
 <body>
-
-<!-- Dev panel outside stage (fixed to viewport) -->
-<div id="devPanel">
-  <div class="dev-head" id="devHead"><span>✦ TEST MODE — email mẫu</span><span class="toggle" id="devToggle">▸</span></div>
-  <div id="devBody">
-    <ul id="devList"></ul>
-    <div class="dev-foot">Random: màu nền · ảnh phim · câu chúc</div>
-  </div>
-</div>
 
 <div id="bgBand"></div>
 <div id="viewport">
@@ -431,7 +415,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
         <div class="sub">Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.</div>
         <div class="input-wrap" id="inputWrap">
           <svg viewBox="0 0 20 14" width="18" height="13"><rect x="1" y="1" width="18" height="12" rx="1.5" fill="none" stroke="#726787" stroke-width="1.6"/><path d="M2 2.5 L10 8.5 L18 2.5" fill="none" stroke="#726787" stroke-width="1.6"/></svg>
-          <input id="email" type="email" placeholder="test1@gmail.com" autocomplete="email">
+          <input id="email" type="email" placeholder="email@cuaban.com" autocomplete="email">
         </div>
         <div class="email-err" id="emailErr"></div>
         <div class="submit-wrap">
@@ -552,11 +536,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 <div class="cap-modal" id="capModal" role="dialog" aria-modal="true" aria-labelledby="capTitle">
   <div class="cap-box">
     <h3 id="capTitle">Chia sẻ bài viết</h3>
+    <img class="cap-img" id="capImg" alt="Ảnh thiệp sẽ đăng">
     <div class="cap-field"><span class="cap-tag">Nội dung đề xuất</span><textarea id="capText" spellcheck="false"></textarea></div>
     <div class="cap-note" id="capNote"></div>
     <div class="cap-status" id="capStatus" aria-live="polite"></div>
     <div class="cap-actions">
-      <button class="cap-btn" id="capCopy" type="button">Sao chép trích dẫn</button>
+      <button class="cap-btn" id="capCopyImg" type="button">Sao chép ảnh</button>
+      <button class="cap-btn" id="capCopy" type="button">Sao chép nội dung</button>
       <button class="cap-btn" id="capCancel" type="button">Đóng</button>
       <button class="cap-btn primary" id="capGo" type="button">Chia sẻ</button>
     </div>
@@ -612,22 +598,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 <script>
 // ============== DỮ LIỆU ==============
 
-// Danh sách người ủng hộ (từ file test_danh_sach_nguoi_ung_ho.xlsx)
-// Khi gắn backend, thay mảng này bằng fetch từ database/sheet.
-const participants = [
-  { email: 'test1@gmail.com', name: 'Ngọc Ly', tier: 'Gói I' },
-  { email: 'test2@gmail.com', name: 'Vũ', tier: 'Gói II' },
-  { email: 'test3@gmail.com', name: 'Huyền', tier: 'Gói III' },
-  { email: 'test4@gmail.com', name: 'Trâm', tier: 'Gói Người đỡ đầu' },
-  { email: 'test5@gmail.com', name: 'Thu Hương', tier: 'Gói V' },
-  { email: 'test6@gmail.com', name: 'Trần Hoài Nhân', tier: 'Gói VI' },
-  { email: 'test7@gmail.com', name: 'Phan Đình Khánh Dương', tier: 'Gói nhà tài trọ' },
-  { email: 'test8@gmail.com', name: '', tier: 'Gói ủng hộ không nhận quà' }
-];
-
-// <BACKERS:START>
-const backers = []; // Danh sách thật không đưa lên repo công khai.
-// <BACKERS:END>
+// Danh sách người ủng hộ nằm trong Google Sheet, web chỉ hỏi từng email một qua apps-script.gs.
+// Đây là URL ứng dụng web (/exec) đã triển khai; link Sheet không được đưa vào mã trang.
+const LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbxOFHw3FCB0GlPufsW2f9OMJ-97V9VadFlBzSoq8wqrA1ecLUPop_h_7-Ea4thOPmH6XQ/exec';
 
 // 6 nền thiệp — mỗi template có logo + AVALOOK/DeeDee + QR đã in sẵn
 // Hoa văn giờ dùng CSS mask + currentColor nên tự động khớp màu chữ của theme
@@ -691,10 +664,20 @@ const QR_SVG = '<svg viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><pat
 
 // ============== TRẠNG THÁI & XỬ LÝ ==============
 
-// Mã băm email (SHA-256) để không lộ danh sách email thật trong mã nguồn trang.
-async function hashEmail(email){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('htt-gift|' + email));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+// Cùng một email luôn ra cùng một thiệp; người mới thêm vào sheet tự có tổ hợp ngẫu nhiên riêng.
+async function cardSeed(email){
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('htt-gift|' + email)));
+}
+const pickBy = (arr, seed, at) => arr[((seed[at] << 8) | seed[at + 1]) % arr.length];
+
+// Trả {name, tier}, hoặc null nếu email không có trong sheet. Ném lỗi khi không hỏi được.
+async function lookupBacker(email){
+  if (!LOOKUP_URL) throw new Error('Chưa điền LOOKUP_URL');
+  // Body gửi dạng text/plain (mặc định) để Apps Script nhận được mà không cần preflight CORS.
+  const res = await fetch(LOOKUP_URL, { method: 'POST', body: JSON.stringify({ email }), signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  return data.found ? { name: data.name, tier: data.tier } : null;
 }
 
 const stage = document.getElementById('stage');
@@ -844,7 +827,6 @@ const emailInput = document.getElementById('email');
 const inputWrap = document.getElementById('inputWrap');
 const emailErr = document.getElementById('emailErr');
 const tcard = document.getElementById('tcard');
-const devList = document.getElementById('devList');
 
 let state = 'closed';
 let waitTimer = null;
@@ -877,7 +859,6 @@ function setState(s){
   }
 }
 
-function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
 // Current card data (used for sync between inline card, full-view modal, and PNG export)
 let currentCard = null;
@@ -965,16 +946,15 @@ function applyCardData(cardEl, data){
   }
 }
 
-function buildCard(name, tier){
-  const pal  = pick(palette);
-  const art  = arts.length ? pick(arts) : null;
-  const wish = pick(wishes);
+function buildCard(name, tier, seed){
+  const pal  = pickBy(palette, seed, 0);
+  const art  = pickBy(arts, seed, 2);
+  const wish = pickBy(wishes, seed, 4);
   // Normalise tier: UPPERCASE + fix typo 'trọ' → 'trợ'
   const tierTxt = 'GÓI ' + (tier || '').replace(/^Gói\s+/i, '').replace(/trọ$/i, 'trợ').toUpperCase();
   currentCard = { name, tier: tierTxt, tpl: pal.tpl, theme: pal.theme, orn: pal.orn, art, wish };
   applyCardData(tcard, currentCard);
   applyCardData(document.getElementById('tcardFull'), currentCard);
-  console.log('[THIỆP CHO]', name, { template: pal.tpl, theme: pal.theme, art: art.key, wish, tier: tierTxt });
 }
 
 envClosed.addEventListener('click', ()=>{
@@ -992,27 +972,36 @@ function showErr(msg){
 function clearErr(){ emailErr.classList.remove('show'); }
 emailInput.addEventListener('input', clearErr);
 
+let looking = false;
 async function submit(){
-  if (state !== 'email') return;
+  if (state !== 'email' || looking) return;
   const v = (emailInput.value||'').trim().toLowerCase();
   if (!v || !v.includes('@') || !v.includes('.')){
     showErr('Email không hợp lệ.');
     emailInput.focus();
     return;
   }
-  let p = participants.find(x => x.email.toLowerCase() === v);   // danh sách test (giữ tới khi có lệnh xoá)
-  if (!p){
-    const hv = await hashEmail(v);                                  // danh sách thật: chỉ lưu mã băm email
-    const b = backers.find(x => x.h === hv);
-    if (b) p = { name: b.name, tier: b.tier };
+  clearErr();
+  const label = submitBtn.querySelector('.label');
+  looking = true; submitBtn.disabled = true; label.textContent = 'ĐANG TÌM…';
+  let p, seed;
+  try{
+    [p, seed] = await Promise.all([lookupBacker(v), cardSeed(v)]);
+  }catch(err){
+    console.error('Lookup failed', err);
+    showErr('Chưa kết nối được danh sách ủng hộ. Vui lòng thử lại sau ít phút.');
+    return;
+  }finally{
+    looking = false; submitBtn.disabled = false; label.textContent = 'NHẬN THIỆP';
   }
+  // Người dùng đã đổi email hoặc rời bước này trong lúc chờ thì bỏ kết quả.
+  if (state !== 'email' || (emailInput.value||'').trim().toLowerCase() !== v) return;
   if (!p){
     showErr('Email này chưa có trong danh sách ủng hộ. Vui lòng kiểm tra lại hoặc dùng email bạn đã đăng ký.');
     emailInput.focus();
     return;
   }
-  clearErr();
-  buildCard(p.name, p.tier);
+  buildCard(p.name, p.tier, seed);
   setState('wait');
 }
 submitBtn.addEventListener('click', submit);
@@ -1054,12 +1043,19 @@ let downloadsApi = null;
   }
 })();
 
-async function exportCardAsPNG(){
-  if (!currentCard) return;
-  const btns = document.querySelectorAll('#downloadBtn,#fcDownload');
-  const origLabels = [];
-  btns.forEach(b => { origLabels.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo ảnh…'; });
-  try {
+// Ảnh thiệp PNG của lượt hiện tại: dựng một lần, dùng chung cho tải về và chia sẻ.
+let pngCache = null;
+function getCardPng(){
+  const card = currentCard;
+  if (!pngCache || pngCache.card !== card){
+    const entry = { card, promise: renderCardPng(card) };
+    entry.promise.catch(()=>{ if (pngCache === entry) pngCache = null; });
+    pngCache = entry;
+  }
+  return pngCache.promise;
+}
+
+async function renderCardPng(card){
     // Build a 1080×1080 card node inside #renderRoot
     const root = document.getElementById('renderRoot');
     root.innerHTML = '';
@@ -1124,21 +1120,35 @@ async function exportCardAsPNG(){
       imageTimeout: 15000
     });
     root.innerHTML = '';
-    const safeName = (currentCard.name || 'thiep').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
+    const safeName = (card.name || 'thiep').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
     const filename = `thiep-cam-on-${safeName}.png`;
     // Get PNG blob
     const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 0.95));
-    // Save via Claude's downloads capability
-    if (downloadsApi) {
-      await downloadsApi.save({ filename, data: blob });
-    } else {
-      // Fallback (local test outside artifact viewer)
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(()=>URL.revokeObjectURL(url), 1000);
-    }
+    if (!blob) throw new Error('toBlob rỗng');
+    return new File([blob], filename, { type: 'image/png' });
+}
+
+async function saveCardFile(file){
+  // Save via Claude's downloads capability
+  if (downloadsApi) {
+    await downloadsApi.save({ filename: file.name, data: file });
+  } else {
+    // Fallback (local test outside artifact viewer)
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+}
+
+async function exportCardAsPNG(){
+  if (!currentCard) return;
+  const btns = document.querySelectorAll('#downloadBtn,#fcDownload');
+  const origLabels = [];
+  btns.forEach(b => { origLabels.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo ảnh…'; });
+  try {
+    await saveCardFile(await getCardPng());
   } catch (err) {
     console.error('Export failed', err);
     if (err && err.message && /denied|refused/i.test(err.message)){
@@ -1153,29 +1163,6 @@ async function exportCardAsPNG(){
 document.getElementById('downloadBtn').addEventListener('click', exportCardAsPNG);
 document.getElementById('fcDownload').addEventListener('click', exportCardAsPNG);
 
-// ============== DEV PANEL ==============
-
-// Dev panel: fill sample emails
-participants.forEach(p => {
-  const li = document.createElement('li');
-  li.innerHTML = `<span class="em">${p.email}</span><span class="nm">${p.name || '(không tên)'} · ${p.tier||''}</span>`;
-  li.addEventListener('click', ()=>{
-    emailInput.value = p.email;
-    clearErr();
-    if (state === 'closed') envClosed.click();
-    setTimeout(()=>emailInput.focus(), state === 'closed' ? 700 : 0);
-  });
-  devList.appendChild(li);
-});
-
-// Dev panel collapse toggle
-const devPanel = document.getElementById('devPanel');
-const devToggle = document.getElementById('devToggle');
-document.getElementById('devHead').addEventListener('click', ()=>{
-  devPanel.classList.toggle('collapsed');
-  devToggle.textContent = devPanel.classList.contains('collapsed') ? '◂' : '▸';
-});
-
 // ============== CHIA SẺ + CAPTION TỰ ĐIỀN ==============
 const PROJECT_URL = 'https://comico.la/hoangthithe';
 const DEFAULT_CAPTION = 'Để một bộ phim hoạt hình Việt thành hình, ngoài những giấc mơ còn cần sự chung tay của cộng đồng. Mỗi sự ủng hộ là một nét vẽ góp nên Hoàng Thị Thế: Cõi trăng huyền truyện. Cùng tôi vẽ tiếp hành trình này tại đây nhé! ' + PROJECT_URL;
@@ -1184,46 +1171,115 @@ const capText  = document.getElementById('capText');
 const capNote  = document.getElementById('capNote');
 const capStatus = document.getElementById('capStatus');
 const capGo    = document.getElementById('capGo');
-let capTarget = 'native';
-const CAP_LABEL = {native:'Chia sẻ', fb:'Đăng lên Facebook', th:'Đăng lên Threads', ig:'Đăng lên Instagram'};
+const capImg     = document.getElementById('capImg');
+const capCopyImg = document.getElementById('capCopyImg');
+let capTarget = 'fb';
+let capFile = null;
+const APP_NAME  = {fb:'Facebook', th:'Threads', ig:'Instagram'};
+const CAP_LABEL = {fb:'Đăng lên Facebook', th:'Đăng lên Threads', ig:'Đăng lên Instagram'};
 
-function openCaption(target){
+// Không nền tảng nào cho web tự gắn ảnh vào bài đăng qua đường link. Hai cách đi:
+// điện thoại → bảng chia sẻ của máy (gửi kèm file ảnh); máy tính → sao chép/tải ảnh rồi dán.
+const UA = navigator.userAgent;
+const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const PASTE_KEY = /Mac/.test(UA) ? '⌘V' : 'Ctrl+V';
+const canShareFile = file => !!(navigator.canShare && navigator.canShare({ files: [file] }));
+
+function shareHint(target, file){
+  if (IS_PHONE){
+    return canShareFile(file)
+      ? `Bấm nút rồi chọn ${APP_NAME[target]}: ảnh thiệp được gửi kèm. Nội dung cũng được sao chép sẵn, nếu ô bài viết còn trống thì nhấn giữ và chọn Dán.`
+      : 'Trình duyệt này không gửi kèm ảnh được. Hãy nhấn giữ ảnh để lưu, hoặc mở trang bằng Safari / Chrome.';
+  }
+  if (target === 'th') return `Threads mở ra với nội dung điền sẵn. Ảnh thiệp được sao chép, bạn chỉ cần dán (${PASTE_KEY}) vào bài.`;
+  if (target === 'fb') return `Bấm nút, vào ô tạo bài trên Facebook và dán ảnh (${PASTE_KEY}). Sau đó quay lại đây bấm "Sao chép nội dung" rồi dán tiếp.`;
+  return 'Ảnh thiệp được tải về máy, nội dung được sao chép. Trên Instagram bấm Tạo, chọn ảnh vừa tải rồi dán nội dung.';
+}
+
+async function openCaption(target){
+  if (!currentCard) return;
+  const card = currentCard;
   capTarget = target;
+  capFile = null;
   capText.value = DEFAULT_CAPTION;          // luôn điền sẵn; người dùng có thể sửa
-  capNote.textContent = (target==='fb'||target==='ig') ? 'Bạn cần tải ảnh về vì Facebook và Instagram không đính kèm ảnh nhé.' : '';
-  capStatus.textContent = '';
-  capGo.textContent = CAP_LABEL[target] || 'Chia sẻ';
+  capNote.textContent = capStatus.textContent = '';
+  if (capImg.src) URL.revokeObjectURL(capImg.src);
+  capImg.removeAttribute('src');
+  capGo.disabled = capCopyImg.disabled = true;
+  capGo.textContent = 'Đang tạo ảnh…';
   capModal.classList.add('open');
-  setTimeout(()=>capText.focus(), 50);
+  // Dựng ảnh TRƯỚC khi người dùng bấm: navigator.share() phải chạy ngay trong cú bấm.
+  try{
+    const file = await getCardPng();
+    if (card !== currentCard || target !== capTarget || capFile) return;
+    capFile = file;
+    capImg.src = URL.createObjectURL(file);
+    capGo.disabled = capCopyImg.disabled = false;
+    capNote.textContent = shareHint(target, file);
+  }catch(err){
+    console.error('Export failed', err);
+    capStatus.textContent = 'Không tạo được ảnh. Đóng rồi thử lại nhé.';
+  }
+  capGo.textContent = CAP_LABEL[target];
 }
 function closeCaption(){ capModal.classList.remove('open'); }
 async function copyCaption(){
-  try{ await navigator.clipboard.writeText(capText.value); return true; }
+  try{ await navigator.clipboard.writeText(capText.value.trim()); return true; }
   catch(e){ capText.select(); try{ return document.execCommand('copy'); }catch(_){ return false; } }
+}
+async function copyImage(){
+  try{ await navigator.clipboard.write([new ClipboardItem({ 'image/png': capFile })]); return true; }
+  catch(e){ console.warn('Không sao chép được ảnh', e); return false; }
+}
+function openApp(url){
+  const w = window.open(url, '_blank');
+  if (w){ w.opener = null; return; }
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Bấm vào đây để mở.';
+  capStatus.appendChild(a);
 }
 document.getElementById('capCancel').addEventListener('click', closeCaption);
 capModal.addEventListener('click', e=>{ if (e.target===capModal) closeCaption(); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && capModal.classList.contains('open')) closeCaption(); });
 document.getElementById('capCopy').addEventListener('click', async ()=>{
-  capStatus.textContent = (await copyCaption()) ? 'Đã sao chép.' : 'Không sao chép được, hãy bôi đen và copy thủ công.';
+  capStatus.textContent = (await copyCaption()) ? 'Đã sao chép nội dung.' : 'Không sao chép được, hãy bôi đen và copy thủ công.';
+});
+capCopyImg.addEventListener('click', async ()=>{
+  if (!capFile) return;
+  if (await copyImage()){ capStatus.textContent = 'Đã sao chép ảnh.'; return; }
+  await saveCardFile(capFile).catch(()=>{});
+  capStatus.textContent = 'Không sao chép được ảnh nên đã tải về máy.';
 });
 capGo.addEventListener('click', async ()=>{
+  if (!capFile) return;
   const text = capText.value.trim();
-  const enc = encodeURIComponent(text);
-  if (capTarget==='native' && navigator.share){
-    navigator.share({title:'Hoàng Thị Thế — Cõi Trăng Huyền Truyện', text, url: PROJECT_URL}).catch(()=>{});
-    closeCaption(); return;
+
+  if (IS_PHONE){
+    if (canShareFile(capFile)){
+      copyCaption();                         // không await, để share() còn nằm trong cú bấm
+      navigator.share({ files: [capFile], text }).catch(err=>{
+        if (err.name !== 'AbortError') capStatus.textContent = 'Không mở được bảng chia sẻ. Hãy nhấn giữ ảnh để lưu.';
+      });
+    } else {
+      capStatus.textContent = (await copyCaption()) ? 'Đã sao chép nội dung.' : '';
+    }
+    return;
   }
-  const copied = await copyCaption();
-  if (capTarget==='th'){
-    window.open('https://www.threads.net/intent/post?text='+enc, '_blank', 'noopener,noreferrer,width=600,height=560');
-  } else if (capTarget==='fb'){
-    window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(PROJECT_URL)+'&quote='+enc, '_blank', 'noopener,noreferrer,width=600,height=560');
-  } else if (capTarget==='ig'){
-    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+
+  if (capTarget === 'ig'){
+    await saveCardFile(capFile).catch(()=>{});
+    const ok = await copyCaption();
+    capStatus.textContent = ok ? 'Đã tải ảnh và sao chép nội dung.' : 'Đã tải ảnh. Hãy copy nội dung thủ công.';
+    openApp('https://www.instagram.com/');
+    return;
   }
-  capStatus.textContent = copied ? 'Đã sao chép, bạn có thể dán vào bài đăng.' : '';
-  if (capTarget==='native') closeCaption();
+
+  const copied = await copyImage();
+  if (!copied) await saveCardFile(capFile).catch(()=>{});
+  capStatus.textContent = copied ? `Đã sao chép ảnh, dán bằng ${PASTE_KEY}.` : 'Không sao chép được ảnh nên đã tải về máy, hãy kéo ảnh vào bài.';
+  openApp(capTarget === 'th'
+    ? 'https://www.threads.com/intent/post?text=' + encodeURIComponent(text)
+    : 'https://www.facebook.com/');
 });
 
 function shareTo(where){ openCaption(where); }
