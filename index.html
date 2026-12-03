@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hoàng Thị Thế — Cõi Trăng Huyền Truyện</title>
 <meta name="description" content="Thiệp cảm ơn gửi riêng cho những người đã đồng hành cùng Hoàng Thị Thế — Cõi Trăng Huyền Truyện.">
-<meta property="og:title" content="Thiệp cảm ơn — Hoàng Thị Thế">
-<meta property="og:description" content="Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.">
+<meta property="og:title" content="Hoàng Thị Thế — Cõi Trăng Huyền Truyện">
+<meta property="og:description" content="Mỗi sự ủng hộ là một nét vẽ góp nên bộ phim hoạt hình Việt Hoàng Thị Thế — Cõi Trăng Huyền Truyện. Cùng vẽ tiếp hành trình này.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://avalook.github.io/hoang-thi-the/">
+<meta property="og:image" content="https://avalook.github.io/hoang-thi-the/art-woman-sunset.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="788">
+<meta property="og:image:alt" content="Tranh minh họa Hoàng Thị Thế trong ánh hoàng hôn">
 <style>
 @font-face{font-family:'HTT Body';src:url(font-lexend.ttf) format('truetype');font-display:swap}
 @font-face{font-family:'HTT Head';src:url(font-stampa.otf) format('opentype');font-display:swap}
@@ -547,7 +552,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
     </div>
     <div class="cap-status" id="capStatus" aria-live="polite"></div>
     <div class="cap-actions">
-      <button class="cap-btn" id="capCopyImg" type="button">Sao chép ảnh</button>
+      <button class="cap-btn" id="capDownload" type="button">Tải ảnh</button>
       <button class="cap-btn" id="capCopy" type="button">Sao chép nội dung</button>
       <button class="cap-btn" id="capCancel" type="button">Đóng</button>
       <button class="cap-btn primary" id="capGo" type="button">Chia sẻ</button>
@@ -1187,11 +1192,11 @@ const capStatus = document.getElementById('capStatus');
 const capNetworks = document.getElementById('capNetworks');
 const capGo    = document.getElementById('capGo');
 const capImg     = document.getElementById('capImg');
-const capCopyImg = document.getElementById('capCopyImg');
-let capTarget = 'fb';
+const capDownload = document.getElementById('capDownload');
+let capTarget = null;
 let capFile = null;
 const APP_NAME  = {fb:'Facebook', th:'Threads', ig:'Instagram'};
-const CAP_LABEL = {fb:'Mở Facebook', th:'Mở Threads', ig:'Mở Instagram'};
+const CARD_SHARE_URL = document.querySelector('meta[property="og:url"]').content;
 const hasCrossposter = () => document.documentElement.dataset.httCrossposter === '1';
 let crossposterBusy = false;
 
@@ -1213,11 +1218,18 @@ function sendCardToCrossposter(platform, file, text){
   });
 }
 
-// Không nền tảng nào cho web tự gắn ảnh vào bài đăng qua đường link. Hai cách đi:
-// điện thoại → bảng chia sẻ của máy (gửi kèm file ảnh); máy tính → sao chép/tải ảnh rồi dán.
-const UA = navigator.userAgent;
-const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
-const PASTE_KEY = /Mac/.test(UA) ? '⌘V' : 'Ctrl+V';
+function shareDialogUrl(target, text){
+  if (target === 'fb') {
+    const url = new URL('https://www.facebook.com/sharer/sharer.php');
+    url.searchParams.set('u', CARD_SHARE_URL);
+    return url.href;
+  }
+  const url = new URL('https://www.threads.com/intent/post');
+  url.searchParams.set('text', text);
+  url.searchParams.set('url', CARD_SHARE_URL);
+  return url.href;
+}
+
 const canShareFile = file => typeof navigator.share === 'function'
   && navigator.canShare?.({ files: [file] });
 
@@ -1235,39 +1247,15 @@ async function prepareCardShare(){
   }
 }
 
-shareBtn.addEventListener('click', async () => {
-  if (state !== 'card' || !currentCard) return;
-  const card = currentCard;
-  const file = pngCache?.card === card ? pngCache.file : null;
-  if (hasCrossposter()) {
-    await openCaption(null);
-    return;
-  }
-  if (file && canShareFile(file)) {
-    shareBtn.disabled = true;
-    try {
-      await navigator.share({ files: [file], text: DEFAULT_CAPTION });
-      return;
-    } catch (error) {
-      // AbortError also occurs when there are no installed share targets.
-      if (error.name !== 'AbortError') console.warn('Không mở được bảng chia sẻ', error);
-    } finally {
-      if (card === currentCard && state === 'card') shareBtn.disabled = false;
-    }
-  }
-  if (card === currentCard && state === 'card') await openCaption(null);
+shareBtn.addEventListener('click', () => {
+  if (state === 'card' && currentCard) openCaption(null);
 });
 
 function shareHint(target, file){
-  if (!target) return hasCrossposter()
-    ? 'Chọn mạng xã hội để đưa ảnh và nội dung vào ô soạn bài.'
-    : 'Chọn mạng xã hội hoặc tải ảnh và sao chép nội dung.';
-  if (IS_PHONE && canShareFile(file)){
-    return `Chọn ${APP_NAME[target]} trong bảng chia sẻ. Nếu ô bài viết còn trống, bạn có thể sao chép nội dung ở đây rồi dán vào bài.`;
-  }
-  if (target === 'th') return `Threads mở ra với nội dung điền sẵn. Ảnh thiệp được sao chép, bạn chỉ cần dán (${PASTE_KEY}) vào bài.`;
-  if (target === 'fb') return `Bấm nút, vào ô tạo bài trên Facebook và dán ảnh (${PASTE_KEY}). Sau đó quay lại đây bấm "Sao chép nội dung" rồi dán tiếp.`;
-  return 'Ảnh thiệp được tải về máy, nội dung được sao chép. Trên Instagram bấm Tạo, chọn ảnh vừa tải rồi dán nội dung.';
+  if (target === 'ig') return canShareFile(file)
+    ? 'Chia sẻ ảnh rồi chọn Instagram. Bạn có thể sao chép nội dung ở đây để dán vào bài.'
+    : 'Tải ảnh, sao chép nội dung rồi chọn Tạo bài viết trong Instagram.';
+  return 'Chọn Facebook, Instagram hoặc Threads để chia sẻ.';
 }
 
 async function openCaption(target, text = DEFAULT_CAPTION){
@@ -1281,7 +1269,9 @@ async function openCaption(target, text = DEFAULT_CAPTION){
   capNote.textContent = capStatus.textContent = '';
   if (capImg.src) URL.revokeObjectURL(capImg.src);
   capImg.removeAttribute('src');
-  capGo.disabled = capCopyImg.disabled = true;
+  capGo.hidden = target !== 'ig';
+  delete capGo.dataset.manual;
+  capGo.disabled = capDownload.disabled = true;
   capGo.textContent = 'Đang tạo ảnh…';
   capModal.classList.add('open');
   // Dựng ảnh TRƯỚC khi người dùng bấm: navigator.share() phải chạy ngay trong cú bấm.
@@ -1290,30 +1280,28 @@ async function openCaption(target, text = DEFAULT_CAPTION){
     if (card !== currentCard || target !== capTarget || capFile) return;
     capFile = file;
     capImg.src = URL.createObjectURL(file);
-    capGo.disabled = capCopyImg.disabled = false;
+    capGo.disabled = capDownload.disabled = false;
+    capGo.textContent = canShareFile(file) ? 'Chia sẻ ảnh' : 'Mở Instagram';
     capNetworks.querySelectorAll('button').forEach(button => { button.disabled = false; });
     capNote.textContent = shareHint(target, file);
   }catch(err){
     console.error('Export failed', err);
     capStatus.textContent = 'Không tạo được ảnh. Đóng rồi thử lại nhé.';
   }
-  if (card === currentCard && target === capTarget) capGo.textContent = CAP_LABEL[target] || 'Tải ảnh';
 }
 function closeCaption(){ capModal.classList.remove('open'); }
 async function copyCaption(){
   try{ await navigator.clipboard.writeText(capText.value.trim()); return true; }
   catch(e){ capText.select(); try{ return document.execCommand('copy'); }catch(_){ return false; } }
 }
-async function copyImage(){
-  try{ await navigator.clipboard.write([new ClipboardItem({ 'image/png': capFile })]); return true; }
-  catch(e){ console.warn('Không sao chép được ảnh', e); return false; }
-}
-function openApp(url){
-  const w = window.open(url, '_blank');
-  if (w){ w.opener = null; return; }
-  const a = document.createElement('a');
-  a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Bấm vào đây để mở.';
-  capStatus.appendChild(a);
+function openApp(url, label){
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = label;
+  capStatus.append(' ', link);
+  link.click();
 }
 document.getElementById('capCancel').addEventListener('click', closeCaption);
 capModal.addEventListener('click', e=>{ if (e.target===capModal) closeCaption(); });
@@ -1321,50 +1309,32 @@ document.addEventListener('keydown', e=>{ if (e.key==='Escape' && capModal.class
 document.getElementById('capCopy').addEventListener('click', async ()=>{
   capStatus.textContent = (await copyCaption()) ? 'Đã sao chép nội dung.' : 'Không sao chép được, hãy bôi đen và copy thủ công.';
 });
-capCopyImg.addEventListener('click', async ()=>{
+capDownload.addEventListener('click', async () => {
   if (!capFile) return;
-  if (await copyImage()){ capStatus.textContent = 'Đã sao chép ảnh.'; return; }
-  await saveCardFile(capFile).catch(()=>{});
-  capStatus.textContent = 'Không sao chép được ảnh nên đã tải về máy.';
-});
-capGo.addEventListener('click', async ()=>{
-  if (!capFile) return;
-  const text = capText.value.trim();
-
-  if (!capTarget){
-    try {
-      await saveCardFile(capFile);
-    } catch (error) {
-      console.error('Không tải được ảnh thiệp', error);
-      capStatus.textContent = 'Không tải được ảnh. Bạn thử lại nhé.';
-    }
-    return;
+  try {
+    await saveCardFile(capFile);
+  } catch (error) {
+    console.error('Không tải được ảnh thiệp', error);
+    capStatus.textContent = 'Không tải được ảnh. Bạn thử lại nhé.';
   }
+});
+capGo.addEventListener('click', async () => {
+  if (!capFile || capTarget !== 'ig') return;
 
-  if (IS_PHONE && canShareFile(capFile)){
+  if (!capGo.dataset.manual && canShareFile(capFile)) {
     try {
-      await navigator.share({ files: [capFile], text });
+      await navigator.share({ files: [capFile], text: capText.value.trim() });
+      return;
     } catch (error) {
       if (error.name !== 'AbortError') console.warn('Không mở được bảng chia sẻ', error);
-      await openCaption(null, text);
+      capStatus.textContent = 'Bạn có thể tải ảnh, sao chép nội dung rồi mở Instagram.';
+      capGo.textContent = 'Mở Instagram';
+      capGo.dataset.manual = 'true';
+      return;
     }
-    return;
   }
-
-  if (capTarget === 'ig'){
-    await saveCardFile(capFile).catch(()=>{});
-    const ok = await copyCaption();
-    capStatus.textContent = ok ? 'Đã tải ảnh và sao chép nội dung.' : 'Đã tải ảnh. Hãy copy nội dung thủ công.';
-    openApp('https://www.instagram.com/');
-    return;
-  }
-
-  const copied = await copyImage();
-  if (!copied) await saveCardFile(capFile).catch(()=>{});
-  capStatus.textContent = copied ? `Đã sao chép ảnh, dán bằng ${PASTE_KEY}.` : 'Không sao chép được ảnh nên đã tải về máy, hãy kéo ảnh vào bài.';
-  openApp(capTarget === 'th'
-    ? 'https://www.threads.com/intent/post?text=' + encodeURIComponent(text)
-    : 'https://www.facebook.com/');
+  capStatus.textContent = 'Trên Instagram, chọn Tạo bài viết rồi thêm ảnh và nội dung đã chuẩn bị.';
+  openApp('https://www.instagram.com/', 'Mở Instagram');
 });
 
 capNetworks.addEventListener('click', event => {
@@ -1376,13 +1346,21 @@ async function shareTo(where, text = DEFAULT_CAPTION){
   if (state !== 'card' || !Object.hasOwn(APP_NAME, where) || crossposterBusy) return;
   const card = currentCard;
   const file = pngCache?.card === card ? pngCache.file : null;
-  if (!hasCrossposter() || !file) {
-    await openCaption(where, text);
-    return;
-  }
   if (where === 'th' && text.length > 500) {
     await openCaption(null, text);
     capStatus.textContent = 'Nội dung trên Threads tối đa 500 ký tự. Bạn rút gọn rồi thử lại nhé.';
+    return;
+  }
+  if (!hasCrossposter() || !file) {
+    if (where === 'ig') {
+      await openCaption(where, text);
+      return;
+    }
+    if (!capModal.classList.contains('open')) openCaption(null, text);
+    capStatus.textContent = where === 'fb'
+      ? 'Facebook dùng ảnh giới thiệu chung của dự án.'
+      : 'Threads điền nội dung và link dự án. Bạn có thể tải ảnh nếu muốn thêm ảnh thiệp.';
+    openApp(shareDialogUrl(where, text), 'Mở ' + APP_NAME[where]);
     return;
   }
   crossposterBusy = true;
@@ -1490,6 +1468,12 @@ fit();
   setState = function(s){ if (s!==state) stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'); return _setState(s); };
   window.addEventListener('resize', ()=>stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'));
 })();
+
+// The acceptance preview uses a fictional card and does not look up a donor.
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  buildCard('Thiệp dùng thử', 'Ủng hộ', new Uint8Array(6));
+  setState('wait');
+}
 </script>
 </body>
 </html>
