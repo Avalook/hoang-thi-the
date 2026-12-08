@@ -44,7 +44,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 #stage.no-anim,#stage.no-anim *{transition:none!important}
 #stage{position:relative;transform-origin:center center;overflow:hidden;border:0;background:var(--paper) center/cover}
 #stage.desktop{width:1280px;height:720px;border-radius:0;background-image:url(paper-desk.jpg)}
-#stage.mobile{width:390px;height:844px;border-radius:0;background-image:url(paper-mob.jpg)}
+#stage.mobile{width:390px;height:844px;border-radius:0;background:none;overflow:visible}
+/* Điện thoại: màn hình thấp thì khung 390px bị thu nhỏ theo chiều cao và hở hai bên; để nền giấy phủ kín cả màn hình và ảnh tràn ra mép, không còn viền thừa */
+html.m,html.m body{background:#EFE1CC url(paper-mob.jpg) center/cover}
 
 /* --- Silk band --- */
 .silk-band{position:absolute;left:0;right:0;background:url(silk.jpg) center/cover var(--gold);box-shadow:inset 0 3px 6px rgba(80,55,15,.18);z-index:0}
@@ -481,10 +483,10 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .fc-btn:disabled{opacity:.5;cursor:wait}
 
 /* --- Restart --- */
-.restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:opacity .4s .7s;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:none;visibility:hidden;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .desktop .restart{left:44px;bottom:1px}   /* same row as the copyright, same side margin as the corner logo */
 .mobile .restart{left:50%;transform:translateX(-50%);bottom:42px}   /* centred just above the copyright */
-[data-state="card"] .restart,[data-state="email"] .restart{opacity:.85;pointer-events:auto}
+[data-state="card"] .restart,[data-state="email"] .restart{opacity:.85;pointer-events:auto;visibility:visible;transition:opacity .4s .7s}
 .restart:hover{opacity:1;background:var(--cream)}
 
 /* Hint pulse on initial envelope */
@@ -1809,6 +1811,7 @@ function fit(){
   const useMobile = vw < 700 || (vw/vh < 1);
   stage.classList.toggle('desktop', !useMobile);
   stage.classList.toggle('mobile', useMobile);
+  document.documentElement.classList.toggle('m', useMobile);
   // The stage stretches to the screen's shape: wider on wide desktops, taller on tall phones.
   // Centre elements stay centred (--dx / --dy), photos spread into the extra room.
   let w, h;
