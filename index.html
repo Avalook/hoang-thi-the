@@ -493,6 +493,16 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .mobile[data-state="closed"] .env-closed{animation:hintPulse 2.2s ease-in-out infinite}
 .desktop[data-state="closed"] .env-closed:hover,.mobile[data-state="closed"] .env-closed:hover{animation:none;transform:translateY(-6px)}
 
+/* hint: touch & move the photo */
+.drag-hint{position:absolute;z-index:2;font-family:'HTT Sub',sans-serif;color:var(--navy);white-space:nowrap;display:flex;align-items:flex-start;gap:3px;pointer-events:none;transition:opacity .4s;user-select:none}
+.drag-hint span{font-size:9.5px;line-height:1.1;transform:rotate(-3deg);opacity:.85}
+.drag-hint svg{width:30px;height:26px;margin-top:5px;overflow:visible;opacity:.8}
+.desktop .drag-hint{left:1008px;top:205px;margin-left:calc(var(--dx) * 1.55)}
+.mobile .drag-hint{left:262px;top:150px;margin-top:calc(var(--dy) * .25)}
+.mobile .drag-hint span{font-size:8.5px}
+.mobile .drag-hint svg{width:24px;height:22px}
+.drag-hint.used,[data-state="email"] .drag-hint,[data-state="wait"] .drag-hint,[data-state="card"] .drag-hint{opacity:0}
+
 /* ===== Responsive stage: keep the middle centred, spread photos into extra width/height ===== */
 #stage{--dx:0px;--dy:0px;--dyc:0px}
 .desktop .logo,.desktop .env-closed,.desktop .env-open,.desktop .env-pocket,.desktop .email-card,
@@ -638,6 +648,8 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
       <div class="tcard-wish">Cảm ơn bạn đã đồng hành cùng Cõi Trăng Huyền Truyện.</div>
     </div>
 
+    <div class="drag-hint" id="dragHint"><span data-i18n="dragHint">chạm và di chuyển tấm ảnh</span><svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3 C 14 2, 24 8, 25 20"/><path d="M19 15 L25 21 L29 13"/></svg></div>
+
     <!-- Tape hint -->
     <div class="tape tape-hint" data-i18n="tapHint">chạm vào phong bì để mở thư</div>
 
@@ -778,7 +790,7 @@ const I18N = {
     // Font tiêu đề vẽ chữ "i" thường thành "İ" có chấm → viết hoa sẵn chữ EMAIL
     cta: 'ỦNG HỘ DỰ ÁN TẠI', emailTitle: 'EMAIL của bạn là gì?',
     emailSub: 'Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.',
-    submit: 'NHẬN THIỆP', searching: 'ĐANG TÌM…', tapHint: 'chạm vào phong bì để mở thư', printing: 'đang in thiệp của bạn…',
+    submit: 'NHẬN THIỆP', searching: 'ĐANG TÌM…', tapHint: 'chạm vào phong bì để mở thư', dragHint: 'chạm và di chuyển tấm ảnh', printing: 'đang in thiệp của bạn…',
     step1: 'MỞ THƯ', step2: 'NHẬP EMAIL', step3: 'NHẬN THIỆP',
     viewFull: 'Xem thiệp đầy đủ', downloadHQ: 'Tải ảnh chất lượng cao', downloadImg: 'Tải ảnh', video: 'Tải video',
     share: 'CHIA SẺ', restart: 'Trở lại trang chủ', close: 'Đóng',
@@ -801,7 +813,7 @@ const I18N = {
   en: {
     cta: 'SUPPORT THE PROJECT', emailTitle: 'WHAT’S YOUR EMAIL?',
     emailSub: 'Enter the email you used on Comicola to open your thank-you card.',
-    submit: 'GET MY CARD', searching: 'SEARCHING…', tapHint: 'tap the envelope to open it', printing: 'printing your card…',
+    submit: 'GET MY CARD', searching: 'SEARCHING…', tapHint: 'tap the envelope to open it', dragHint: 'touch and move the photo', printing: 'printing your card…',
     step1: 'OPEN', step2: 'ENTER EMAIL', step3: 'GET YOUR THANK-YOU CARD',
     viewFull: 'View full card', downloadHQ: 'Download HD image', downloadImg: 'Download image', video: 'Download video',
     share: 'SHARE', restart: 'Back to Homepage', close: 'Close',
@@ -1834,6 +1846,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('
       drag = {x:e.clientX, y:e.clientY, tx, ty, base:sRect(pc), gs:[], k:stageScale()};
       drag.cost = cost(drag.base, drag.gs);
       pc.classList.add('dragging');
+      const dh=document.getElementById('dragHint'); if(dh) dh.classList.add('used');
       pc.style.zIndex = 5;            // above other photos, still under envelope/CTA/progress
     });
     pc.addEventListener('pointermove', e=>{
