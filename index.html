@@ -484,7 +484,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:opacity .4s .7s;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .desktop .restart{left:44px;bottom:1px}   /* same row as the copyright, same side margin as the corner logo */
 .mobile .restart{left:50%;transform:translateX(-50%);bottom:34px}   /* centred just above the copyright */
-[data-state="card"] .restart{opacity:.85;pointer-events:auto}
+[data-state="card"] .restart,[data-state="email"] .restart{opacity:.85;pointer-events:auto}
 .restart:hover{opacity:1;background:var(--cream)}
 
 /* Hint pulse on initial envelope */
