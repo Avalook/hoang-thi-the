@@ -1401,12 +1401,16 @@ function pickBy(arr, hex, off){ return arr[parseInt(hex.slice(off, off+8), 16) %
 
 // assign (từ danh sách backer): nền / ảnh / câu chúc đã được chia đều sẵn khi nhập danh sách.
 // Không có assign (hoặc món đó không còn) thì chọn theo mã băm email như trước.
-function buildCard(name, tier, seedHex, assign){
+// Câu chúc riêng cho từng email (ghi đè câu chia sẵn). Khoá: email viết thường.
+const WISH_OVERRIDE = {
+  'phungnhathuy@gmail.com': 'Khi những nét vẽ cuối cùng hoàn thiện, chúng mình hy vọng bộ phim sẽ mang theo cả tình cảm và niềm tin mà bạn đã gửi gắm.'
+};
+function buildCard(name, tier, seedHex, assign, wishOverride){
   const hx   = seedHex || Array.from({length:64}, ()=>Math.floor(Math.random()*16).toString(16)).join('');
   const a    = assign || {};
   const pal  = palette.find(x => x.tpl === a.pal) || pickBy(palette, hx, 0);
   const art  = arts.length ? (arts.find(x => x.key === a.art) || pickBy(arts, hx, 8)) : null;
-  const wish = (typeof a.w === 'number' && wishes[a.w]) ? wishes[a.w] : pickBy(wishes, hx, 16);
+  const wish = wishOverride || ((typeof a.w === 'number' && wishes[a.w]) ? wishes[a.w] : pickBy(wishes, hx, 16));
   // Normalise tier: UPPERCASE + fix typo 'trọ' → 'trợ'
   const tierTxt = 'GÓI ' + (tier || '').replace(/^Gói\s+/i, '').replace(/trọ$/i, 'trợ').toUpperCase();
   currentCard = { name, tier: tierTxt, tpl: pal.tpl, theme: pal.theme, orn: pal.orn, art, wish, fxStars: makeStars(hx, tierLevel(tierTxt)) };
@@ -1470,7 +1474,7 @@ async function submit(){
   }
   clearErr();
   if (FORCE_TIER) p = { ...p, tier: FORCE_TIER };
-  buildCard(p.name, p.tier, await hashEmail(v + '|card|' + CARD_SEED), CARD_SEED ? null : p.assign);
+  buildCard(p.name, p.tier, await hashEmail(v + '|card|' + CARD_SEED), CARD_SEED ? null : p.assign, WISH_OVERRIDE[v]);
   setState('wait');
 }
 submitBtn.addEventListener('click', submit);
