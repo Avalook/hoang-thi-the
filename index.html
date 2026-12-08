@@ -503,6 +503,17 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .mobile .drag-hint svg{width:30px;height:18px;margin:2px 0 0 110px;transform:rotate(25deg)}
 .drag-hint.used,[data-state="email"] .drag-hint,[data-state="wait"] .drag-hint,[data-state="card"] .drag-hint{opacity:0}
 
+/* hint: tilt the card to see the foil effect (tier III+) */
+.tilt-hint{position:absolute;z-index:6;font-family:'HTT Sub',sans-serif;color:var(--navy);display:flex;flex-direction:column;pointer-events:none;opacity:0;transition:opacity .5s .6s;user-select:none}
+.tilt-hint span{font-size:14px;line-height:1.2;white-space:normal}
+.tilt-hint svg{width:42px;height:25px;overflow:visible;opacity:.85}
+[data-state="card"] .tilt-hint.on{opacity:1}
+.desktop .tilt-hint{left:calc(34px + var(--dx));top:296px;width:176px;align-items:flex-end}
+.desktop .tilt-hint span{text-align:right}
+.desktop .tilt-hint svg{margin:6px 8px 0 0;transform:rotate(-8deg)}
+.mobile .tilt-hint{left:34px;right:34px;top:176px;margin-top:calc(var(--dyc) * .5);align-items:flex-start}
+.mobile .tilt-hint svg{margin:4px 0 0 150px;transform:rotate(78deg)}
+
 /* ===== Responsive stage: keep the middle centred, spread photos into extra width/height ===== */
 #stage{--dx:0px;--dy:0px;--dyc:0px}
 .desktop .logo,.desktop .env-closed,.desktop .env-open,.desktop .env-pocket,.desktop .email-card,
@@ -650,6 +661,8 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 
     <div class="drag-hint" id="dragHint"><span data-i18n="dragHint">chạm và di chuyển tấm ảnh</span><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C16 -1 33 2 32 20 C31 38 27 50 46 48 C62 46 70 38 64 29 C58 21 49 28 53 38 C57 47 70 50 84 47"/><path d="M80 34 L98 47 L82 58 C86 49 85 41 80 34 Z" fill="currentColor" stroke-width="2"/><path d="M84 40 L90 46 M82 46 L88 50 M86 37 L92 44" stroke="#F5EFE2" stroke-width="1.4"/></svg></div>
 
+    <div class="tilt-hint" id="tiltHint"><span id="tiltHintTxt" data-i18n="tiltHint">Di chuyển chuột trái phải để thấy hiệu ứng</span><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C16 -1 33 2 32 20 C31 38 27 50 46 48 C62 46 70 38 64 29 C58 21 49 28 53 38 C57 47 70 50 84 47"/><path d="M80 34 L98 47 L82 58 C86 49 85 41 80 34 Z" fill="currentColor" stroke-width="2"/><path d="M84 40 L90 46 M82 46 L88 50 M86 37 L92 44" stroke="#F5EFE2" stroke-width="1.4"/></svg></div>
+
     <!-- Tape hint -->
     <div class="tape tape-hint" data-i18n="tapHint">chạm vào phong bì để mở thư</div>
 
@@ -790,7 +803,7 @@ const I18N = {
     // Font tiêu đề vẽ chữ "i" thường thành "İ" có chấm → viết hoa sẵn chữ EMAIL
     cta: 'ỦNG HỘ DỰ ÁN TẠI', emailTitle: 'EMAIL của bạn là gì?',
     emailSub: 'Nhập email đăng ký trên Comicola để mở tấm thiệp tri ân của bạn.',
-    submit: 'NHẬN THIỆP', searching: 'ĐANG TÌM…', tapHint: 'chạm vào phong bì để mở thư', dragHint: 'chạm và di chuyển tấm ảnh', printing: 'đang in thiệp của bạn…',
+    submit: 'NHẬN THIỆP', searching: 'ĐANG TÌM…', tapHint: 'chạm vào phong bì để mở thư', dragHint: 'chạm và di chuyển tấm ảnh', tiltHint: 'Di chuyển chuột trái phải để thấy hiệu ứng', tiltHintTouch: 'Chạm và kéo trái phải để thấy hiệu ứng', printing: 'đang in thiệp của bạn…',
     step1: 'MỞ THƯ', step2: 'NHẬP EMAIL', step3: 'NHẬN THIỆP',
     viewFull: 'Xem thiệp đầy đủ', downloadHQ: 'Tải ảnh chất lượng cao', downloadImg: 'Tải ảnh', video: 'Tải video',
     share: 'CHIA SẺ', restart: 'Trở lại trang chủ', close: 'Đóng',
@@ -813,7 +826,7 @@ const I18N = {
   en: {
     cta: 'SUPPORT THE PROJECT', emailTitle: 'WHAT’S YOUR EMAIL?',
     emailSub: 'Enter the email you used on Comicola to open your thank-you card.',
-    submit: 'GET MY CARD', searching: 'SEARCHING…', tapHint: 'tap the envelope to open it', dragHint: 'touch and move the photo', printing: 'printing your card…',
+    submit: 'GET MY CARD', searching: 'SEARCHING…', tapHint: 'tap the envelope to open it', dragHint: 'touch and move the photo', tiltHint: 'Move your mouse left and right to see the effect', tiltHintTouch: 'Touch and drag left and right to see the effect', printing: 'printing your card…',
     step1: 'OPEN', step2: 'ENTER EMAIL', step3: 'GET YOUR THANK-YOU CARD',
     viewFull: 'View full card', downloadHQ: 'Download HD image', downloadImg: 'Download image', video: 'Download video',
     share: 'SHARE', restart: 'Back to Homepage', close: 'Close',
@@ -1279,6 +1292,14 @@ function applyFx(cardEl, data){
   const TC = { 1: { dark:'#aeb8cd', light:'#3f4960' }, 2: { dark:'#f2c85a', light:'#6e4a05' }, 3: { dark:'#ece2f0', light:'#6f5f86' } };
   if (lvl) cardEl.style.setProperty('--tc', TC[lvl][data.theme === 'dark' ? 'dark' : 'light']); else cardEl.style.removeProperty('--tc');
   applyOrnMetal(cardEl, lvl, data.theme);
+  if (cardEl.id === 'tcard'){
+    const th = document.getElementById('tiltHint'), tt = document.getElementById('tiltHintTxt');
+    if (th && tt){
+      const touch = window.matchMedia && matchMedia('(hover:none)').matches;
+      tt.dataset.i18n = touch ? 'tiltHintTouch' : 'tiltHint'; tt.textContent = t(tt.dataset.i18n);
+      th.classList.toggle('on', !!lvl);
+    }
+  }
   if (cardEl.id === 'tcard') document.querySelectorAll('#videoBtn,#fcVideo').forEach(b => { b.style.display = lvl ? '' : 'none'; });
   if (!lvl){ cardEl.removeAttribute('data-fx'); return; }
   cardEl.dataset.fx = lvl;
