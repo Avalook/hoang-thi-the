@@ -496,11 +496,11 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 /* hint: touch & move the photo */
 .drag-hint{position:absolute;z-index:6;font-family:'HTT Sub',sans-serif;color:var(--navy);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;transition:opacity .25s;user-select:none}
 .drag-hint span{font-size:19px;line-height:1.1;transform:rotate(-3deg);opacity:.9}
-.drag-hint svg{width:112px;height:67px;margin:0 0 0 84px;overflow:visible;opacity:.85}
+.drag-hint svg{width:84px;height:50px;margin:17px 0 0 112px;overflow:visible;opacity:.85}
 .desktop .drag-hint{left:1004px;top:150px;margin-left:calc(var(--dx) * 1.55)}
 .mobile .drag-hint{left:112px;top:136px;margin-top:calc(var(--dy) * .25);flex-direction:row;align-items:flex-start}
 .mobile .drag-hint span{font-size:15px;white-space:normal;width:118px;text-align:right;margin-top:2px}
-.mobile .drag-hint svg{width:74px;height:45px;margin:10px 0 0 4px}
+.mobile .drag-hint svg{width:56px;height:34px;margin:16px 0 0 4px}
 .drag-hint.used,[data-state="email"] .drag-hint,[data-state="wait"] .drag-hint,[data-state="card"] .drag-hint{opacity:0}
 
 /* ===== Responsive stage: keep the middle centred, spread photos into extra width/height ===== */
