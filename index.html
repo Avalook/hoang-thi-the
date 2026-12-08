@@ -54,7 +54,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 /* --- Footer --- */
 .footer{position:absolute;left:0;right:0;z-index:12;pointer-events:none;letter-spacing:.04em;opacity:.8;transition:top .6s;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--navy);font-family:'HTT Body',sans-serif}
 .desktop .footer{top:694px;height:26px}
-.mobile .footer{top:812px;height:28px}
+.mobile .footer{top:812px;height:28px;justify-content:flex-end;padding-right:12px}
 
 /* --- CTA stamp (top right) --- */
 .cta{position:absolute;top:31px;z-index:8;text-decoration:none;filter:drop-shadow(0 6px 7px rgba(51,45,79,.3));transform:rotate(3deg);cursor:pointer;transition:transform .3s;background:transparent;border:none;padding:0}
@@ -1819,13 +1819,13 @@ function fit(){
   stage.style.transform = `scale(${scale})`;
   const bandTop = useMobile ? 650 + (h-844) : 560;
   document.getElementById('bgBand').style.top = (vh/2 + (bandTop - h/2)*scale) + 'px';
-  // Nút VI/EN: máy tính để góc trái (CSS). Điện thoại thì góc trái là logo nhỏ sau khi mở thư,
-  // nên đặt sát bên trái tem "Ủng hộ dự án", cùng hàng với tem.
+  // Nút VI/EN: máy tính để góc trái (CSS). Điện thoại thì đặt ở chân trang, bên trái, cùng hàng với dòng bản quyền
+  // (dòng bản quyền được đẩy sang phải, xem .mobile .footer).
   const sw = document.getElementById('langSwitch');
   if (useMobile){
-    const c = document.querySelector('.cta').getBoundingClientRect();
-    sw.style.left = Math.max(8, Math.round(c.left - 10 - sw.offsetWidth)) + 'px';
-    sw.style.top = Math.round((c.top + c.bottom - sw.offsetHeight) / 2) + 'px';
+    const f = document.querySelector('.footer').getBoundingClientRect();
+    sw.style.left = '12px';
+    sw.style.top = Math.round((f.top + f.bottom - sw.offsetHeight) / 2) + 'px';
   } else { sw.style.left = sw.style.top = ''; }
 }
 window.addEventListener('resize', fit);
