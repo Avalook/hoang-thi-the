@@ -54,7 +54,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 /* --- Footer --- */
 .footer{position:absolute;left:0;right:0;z-index:12;pointer-events:none;letter-spacing:.04em;opacity:.8;transition:top .6s;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--navy);font-family:'HTT Body',sans-serif}
 .desktop .footer{top:694px;height:26px}
-.mobile .footer{top:812px;height:28px;justify-content:flex-end;padding-right:12px}
+.mobile .footer{top:818px;height:20px;justify-content:flex-end;padding-right:14px;font-size:10px}
 
 /* --- CTA stamp (top right) --- */
 .cta{position:absolute;top:31px;z-index:8;text-decoration:none;filter:drop-shadow(0 6px 7px rgba(51,45,79,.3));transform:rotate(3deg);cursor:pointer;transition:transform .3s;background:transparent;border:none;padding:0}
@@ -483,7 +483,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 /* --- Restart --- */
 .restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:opacity .4s .7s;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .desktop .restart{left:44px;bottom:1px}   /* same row as the copyright, same side margin as the corner logo */
-.mobile .restart{left:50%;transform:translateX(-50%);bottom:34px}   /* centred just above the copyright */
+.mobile .restart{left:50%;transform:translateX(-50%);bottom:48px}   /* centred just above the copyright */
 [data-state="card"] .restart,[data-state="email"] .restart{opacity:.85;pointer-events:auto}
 .restart:hover{opacity:1;background:var(--cream)}
 
@@ -1826,9 +1826,10 @@ function fit(){
   const sw = document.getElementById('langSwitch');
   if (useMobile){
     const f = document.querySelector('.footer').getBoundingClientRect();
-    sw.style.left = '12px';
+    sw.style.left = '14px';
+    sw.style.transform = 'scale(.78)'; sw.style.transformOrigin = 'left center';
     sw.style.top = Math.round((f.top + f.bottom - sw.offsetHeight) / 2) + 'px';
-  } else { sw.style.left = sw.style.top = ''; }
+  } else { sw.style.left = sw.style.top = sw.style.transform = sw.style.transformOrigin = ''; }
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);
