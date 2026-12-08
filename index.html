@@ -1546,13 +1546,14 @@ async function exportCardAsVideo(){
   try {
     const lvl = tierLevel(currentCard.tier), theme = currentCard.theme;
     const [base, mask] = [await renderCardCanvas(false), await renderCardCanvas(true)];
-    const N = 720, F = document.createElement('canvas'); F.width = F.height = N;
+    // Khung 1080 như ảnh PNG (trước là 720 → thiệp chỉ còn ~576px nên mờ)
+    const N = 1080, F = document.createElement('canvas'); F.width = F.height = N;
     const S = document.createElement('canvas'); S.width = S.height = N;
     const fctx = F.getContext('2d'), sctx = S.getContext('2d');
     const out = document.createElement('canvas'); out.width = out.height = N;
-    const octx = out.getContext('2d');
+    const octx = out.getContext('2d'); octx.imageSmoothingQuality = 'high';
     const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
-    const rec = new MediaRecorder(out.captureStream(30), Object.assign({ videoBitsPerSecond: 5000000 }, mime ? { mimeType: mime } : {}));
+    const rec = new MediaRecorder(out.captureStream(30), Object.assign({ videoBitsPerSecond: 12000000 }, mime ? { mimeType: mime } : {}));
     const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     const done = new Promise(res => { rec.onstop = res; });
     const HOLD = .5, SWAY = 4.5, TOTAL = HOLD + SWAY + .4, D = 2200, SIZE = N * .8;   // thiệp chiếm 80% khung, chừa viền để nghiêng
@@ -1567,7 +1568,7 @@ async function exportCardAsVideo(){
       bg.addColorStop(0, theme === 'dark' ? '#2b2740' : '#efe6d6'); bg.addColorStop(1, theme === 'dark' ? '#0f0d18' : '#c9bda6');
       octx.fillStyle = bg; octx.fillRect(0, 0, N, N);
       const th = tx * .36, c = Math.cos(th), sn = Math.sin(th), step = 3, half = N / 2;
-      octx.save(); octx.shadowColor = 'rgba(0,0,0,.45)'; octx.shadowBlur = 28; octx.shadowOffsetY = 14;
+      octx.save(); octx.shadowColor = 'rgba(0,0,0,.45)'; octx.shadowBlur = N * .039; octx.shadowOffsetY = N * .019;
       octx.fillStyle = '#000'; octx.fillRect(half - SIZE / 2 * c * .98, half - SIZE / 2 * .97, SIZE * c * .98, SIZE * .97); octx.restore();
       for (let x = 0; x < N; x += step){
         const u = (x + step / 2 - half) / N * SIZE, u2 = (x + step - half) / N * SIZE, u1 = (x - half) / N * SIZE;
