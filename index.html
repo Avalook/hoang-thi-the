@@ -861,7 +861,9 @@ async function lookupBacker(email){
   const res = await fetch(LOOKUP_URL, { method: 'POST', body: JSON.stringify({ email }), signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
-  return data.found ? { name: data.name, tier: data.tier } : null;
+  // pal / art / w: thiệp đã chia trong sheet (3 cột Nền thiệp / Ảnh thiệp / Lời chúc số). Thiếu phần nào thì
+  // buildCard tự chọn phần đó theo mã băm email như trước.
+  return data.found ? { name: data.name, tier: data.tier, assign: { pal: data.pal, art: data.art, w: data.w } } : null;
 }
 
 // 6 nền thiệp — mỗi template có logo + AVALOOK/DeeDee + QR đã in sẵn
