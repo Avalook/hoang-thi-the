@@ -265,6 +265,126 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 .tcard-tier .label{font-family:'HTT Head',sans-serif;letter-spacing:.08em;white-space:nowrap;line-height:1;position:relative;z-index:2;
   font-size:calc(var(--cs) * 0.019)}
 
+
+/* ===== Hiệu ứng gói cao: data-fx=1 bạc kim (Gói III 1,5tr) · 2 vàng (Gói IV 5tr / Người đỡ đầu) · 3 hologram (Gói V 30tr, VI 100tr) ===== */
+.tcard[data-fx] .tcard-tier{top:76.0%}
+.tcard[data-fx] .tcard-wish{top:81.5%}
+.tcard[data-fx] .tcard-tier .label{position:relative;overflow:hidden;padding:.3em 1.45em;border-radius:999px;color:#2b2540;background-size:100% 100%;font-size:calc(var(--cs)*.0225)}
+.tcard[data-fx="1"] .tcard-tier .label{background-image:linear-gradient(105deg,#f2f5fa 0%,#c3cad6 22%,#fbfcfe 45%,#aab3c2 68%,#e8ecf3 100%)}
+.tcard[data-fx="2"] .tcard-tier .label{background-image:linear-gradient(105deg,#fff0b3 0%,#e7bd54 24%,#fff3c0 46%,#cf9a2e 70%,#f6d77c 100%)}
+.tcard[data-fx="3"] .tcard-tier .label{background-image:linear-gradient(105deg,#ffd1ec 0%,#c8d6ff 18%,#b8f3e4 36%,#fff2b5 54%,#ffcfe0 72%,#d3c8ff 88%,#ffd1ec 100%);background-size:200% 100%;animation:fxHolo 7s linear infinite}
+/* nền tối: viền sáng + quầng sáng · nền sáng: viền navy mảnh + bóng đổ để tách khỏi nền */
+.tcard.dark[data-fx="1"] .tcard-tier .label{box-shadow:0 0 0 calc(var(--cs)*.0022) rgba(255,255,255,.85),0 0 calc(var(--cs)*.03) rgba(214,226,255,.75)}
+.tcard.dark[data-fx="2"] .tcard-tier .label{box-shadow:0 0 0 calc(var(--cs)*.0022) rgba(255,236,170,.95),0 0 calc(var(--cs)*.03) rgba(255,206,90,.8)}
+.tcard.dark[data-fx="3"] .tcard-tier .label{box-shadow:0 0 0 calc(var(--cs)*.0022) rgba(255,255,255,.9),0 0 calc(var(--cs)*.03) rgba(190,170,255,.85)}
+.tcard.light[data-fx] .tcard-tier .label{box-shadow:0 0 0 calc(var(--cs)*.0026) rgba(51,45,79,.62),0 calc(var(--cs)*.004) calc(var(--cs)*.012) rgba(51,45,79,.32)}
+.tcard[data-fx="1"].dark{box-shadow:0 0 0 calc(var(--cs)*.004) rgba(230,238,255,.85),0 0 calc(var(--cs)*.06) rgba(190,205,255,.65),0 22px 36px rgba(30,20,40,.4)}
+.tcard[data-fx="1"].light{box-shadow:0 0 0 calc(var(--cs)*.004) rgba(120,132,160,.9),0 0 calc(var(--cs)*.05) rgba(150,165,200,.6),0 22px 36px rgba(30,20,40,.4)}
+.tcard[data-fx="2"]{box-shadow:0 0 0 calc(var(--cs)*.004) rgba(236,186,70,.95),0 0 calc(var(--cs)*.07) rgba(255,200,80,.7),0 22px 36px rgba(30,20,40,.4)}
+.tcard[data-fx="3"]{box-shadow:0 0 0 calc(var(--cs)*.004) rgba(255,255,255,.9),calc(var(--cs)*-.03) 0 calc(var(--cs)*.06) rgba(255,205,235,.5),calc(var(--cs)*.03) 0 calc(var(--cs)*.06) rgba(200,230,255,.5),0 22px 36px rgba(30,20,40,.4)}
+.tcard[data-fx] .tcard-tier .label::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);animation:fxLabelSheen 3.6s ease-in-out 1.6s infinite}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}
+.fx-burst{position:absolute;left:-20%;top:-14%;width:140%;height:140%;border-radius:50%;opacity:0;transform:scale(.2)}
+.tcard[data-fx="1"] .fx-burst{background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(214,226,255,.55) 38%,transparent 66%)}
+.tcard[data-fx="2"] .fx-burst{background:radial-gradient(circle,rgba(255,244,196,.98) 0%,rgba(255,206,92,.6) 38%,transparent 66%)}
+.tcard[data-fx="3"] .fx-burst{background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,215,238,.45) 30%,rgba(205,230,255,.38) 52%,transparent 68%)}
+[data-state="card"] #tcard .fx-burst{animation:fxBurst 1.8s ease-out .6s 1 both}
+.fx-sweep{position:absolute;top:-10%;bottom:-10%;width:42%;left:-60%;transform:skewX(-18deg);animation:fxSweep 6.5s ease-in-out 1.2s infinite}
+.tcard[data-fx="1"] .fx-sweep{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}
+.tcard[data-fx="2"] .fx-sweep{background:linear-gradient(90deg,transparent,rgba(255,232,150,.7),transparent)}
+.tcard[data-fx="3"] .fx-sweep{background:linear-gradient(90deg,transparent,rgba(255,150,220,.5),rgba(150,200,255,.6),rgba(160,255,220,.5),transparent)}
+.fx-star{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);opacity:0;animation:fxTw 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.fx-star b{display:block;width:100%;height:100%;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.tcard.dark[data-fx="1"] .fx-star{filter:drop-shadow(0 0 3px #cfe0ff)}
+.tcard.light[data-fx="1"] .fx-star{filter:drop-shadow(0 0 2px rgba(255,255,255,.9))}
+.tcard[data-fx="2"] .fx-star{filter:drop-shadow(0 0 3px #ffd36b)}
+.tcard[data-fx="3"] .fx-star{filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+.tcard.dark[data-fx="1"] .fx-star b{background:#f4f7ff}
+.tcard.light[data-fx="1"] .fx-star b{background:#7f8ba6}
+.tcard.dark[data-fx="2"] .fx-star b{background:#ffe9a0}
+.tcard.light[data-fx="2"] .fx-star b{background:#d9a21f}
+.tcard.dark[data-fx="3"] .fx-star b{background:linear-gradient(135deg,#ff8fe0,#8fb8ff,#7ff0cc)}
+.tcard.light[data-fx="3"] .fx-star b{background:linear-gradient(135deg,#ff5fcf,#5f95ff,#33d6a8)}
+.exporting .fx-layer,.exporting .label::after{display:none}
+.exporting.tcard{transform:none!important}
+.exporting .label{animation:none!important}
+@keyframes fxBurst{0%{opacity:0;transform:scale(.2)}22%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes fxSweep{0%{left:-60%}22%,100%{left:125%}}
+@keyframes fxTw{0%,100%{opacity:0;transform:scale(.25) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes fxHolo{to{background-position:200% 0}}
+@keyframes fxLabelSheen{0%{left:-60%}35%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.fx-sweep,.fx-burst,.tcard[data-fx] .tcard-tier .label::after{animation:none}.fx-star{animation:none;opacity:.85}}
+
+
+/* Gói III bạc kim: bỏ khung, chữ màu bạc kim (giữ font) */
+.tcard[data-fx="1"] .tcard-tier .label{background:none;box-shadow:none!important;padding:0;border-radius:0;overflow:visible}
+.tcard[data-fx="1"] .tcard-tier .label::after{display:none}
+.tcard.dark[data-fx="1"] .tcard-tier .label{color:#dfe5f1;background-image:linear-gradient(120deg,#c9d1e2 0%,#ffffff 22%,#9aa5bb 42%,#f4f7fc 60%,#aeb7ca 80%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(calc(var(--cs)*-.0008) calc(var(--cs)*-.0008) 0 rgba(255,255,255,.75)) drop-shadow(calc(var(--cs)*.0012) calc(var(--cs)*.0014) 0 rgba(8,8,40,.7)) drop-shadow(0 0 calc(var(--cs)*.007) rgba(200,215,255,.8))}
+.tcard.light[data-fx="1"] .tcard-tier .label{color:#6d788f;background-image:linear-gradient(120deg,#7d889e 0%,#c3cbdb 22%,#566179 42%,#aab3c6 60%,#4a546b 80%,#8f9ab0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(calc(var(--cs)*-.0008) calc(var(--cs)*-.0008) 0 rgba(255,255,255,.9)) drop-shadow(calc(var(--cs)*.0012) calc(var(--cs)*.0014) 0 rgba(30,35,60,.55))}
+/* ảnh tải về: html2canvas không hỗ trợ clip chữ → dùng màu bạc đặc + bóng */
+.exporting.tcard[data-fx="1"] .tcard-tier .label{background:none!important;-webkit-text-fill-color:currentColor;filter:none}
+.exporting.tcard.dark[data-fx="1"] .tcard-tier .label{color:#e6ebf5;text-shadow:-1px -1px 0 #fff,1px 2px 0 rgba(8,8,40,.7),0 0 10px rgba(200,215,255,.8)}
+.exporting.tcard.light[data-fx="1"] .tcard-tier .label{color:#566179;text-shadow:-1px -1px 0 rgba(255,255,255,.9),1px 2px 0 rgba(30,35,60,.55)}
+
+
+/* Gói IV vàng / Gói V-VI hologram: bỏ khung, chữ có chất liệu (giữ font) */
+.tcard[data-fx="2"] .tcard-tier .label,.tcard[data-fx="3"] .tcard-tier .label{background:none;box-shadow:none!important;padding:0;border-radius:0;overflow:visible}
+.tcard[data-fx="2"] .tcard-tier .label::after,.tcard[data-fx="3"] .tcard-tier .label::after{display:none}
+.tcard[data-fx="2"] .tcard-tier .label{color:#e7bd54;background-image:linear-gradient(120deg,#e7bd54 0%,#fff3c0 22%,#b8861f 42%,#ffe9a0 60%,#c9972a 80%,#fff3c0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(calc(var(--cs)*-.0008) calc(var(--cs)*-.0008) 0 rgba(255,255,255,.75)) drop-shadow(calc(var(--cs)*.0012) calc(var(--cs)*.0014) 0 rgba(8,8,40,.7)) drop-shadow(0 0 calc(var(--cs)*.007) rgba(255,205,90,.7))}
+.tcard.light[data-fx="2"] .tcard-tier .label{background-image:linear-gradient(120deg,#a8780f 0%,#e6b93c 22%,#6e4a05 42%,#d9a21f 60%,#7a5206 80%,#c08d1a 100%);filter:drop-shadow(calc(var(--cs)*-.0008) calc(var(--cs)*-.0008) 0 rgba(255,255,255,.9)) drop-shadow(calc(var(--cs)*.0012) calc(var(--cs)*.0014) 0 rgba(60,35,0,.6))}
+.tcard[data-fx="3"] .tcard-tier .label{color:#d9c8ff;background-image:linear-gradient(100deg,#ff9be0,#9bbcff,#8ff0d0,#fff0a0,#ff9be0,#9bbcff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxHolo 5s linear infinite;filter:drop-shadow(0 0 calc(var(--cs)*.006) rgba(255,255,255,.7))}
+.tcard.light[data-fx="3"] .tcard-tier .label{background-image:linear-gradient(100deg,#ff4fc0,#4f86ff,#22c79a,#e0a800,#ff4fc0,#4f86ff);filter:drop-shadow(0 calc(var(--cs)*.0018) 0 rgba(255,255,255,.85))}
+.exporting.tcard[data-fx="2"] .tcard-tier .label,.exporting.tcard[data-fx="3"] .tcard-tier .label{background:none!important;-webkit-text-fill-color:currentColor;filter:none;animation:none}
+.exporting.tcard.dark[data-fx="2"] .tcard-tier .label{color:#f1cb62;text-shadow:-1px -1px 0 #fff3c0,1px 2px 0 rgba(40,20,0,.7),0 0 10px rgba(255,205,90,.8)}
+.exporting.tcard.light[data-fx="2"] .tcard-tier .label{color:#8a5f0a;text-shadow:-1px -1px 0 rgba(255,245,200,.9),1px 2px 0 rgba(60,35,0,.6)}
+.exporting.tcard.dark[data-fx="3"] .tcard-tier .label{color:#e4d4ff;text-shadow:-2px 0 0 rgba(255,130,220,.85),2px 0 0 rgba(110,200,255,.85),0 0 10px rgba(255,255,255,.8)}
+.exporting.tcard.light[data-fx="3"] .tcard-tier .label{color:#6a4fd0;text-shadow:-2px 0 0 rgba(255,79,192,.7),2px 0 0 rgba(34,199,154,.7),0 2px 0 rgba(255,255,255,.8)}
+
+
+/* ===== Nghiêng thiệp + ánh nhũ chạy theo góc nhìn (--tx,--ty ∈ [-1,1] do JS cập nhật) ===== */
+.tcard[data-fx].live{transition:opacity .7s,transform .12s linear,left .6s,top .6s}
+[data-state="card"] #tcard[data-fx].live{transform:perspective(1100px) rotate(-1.5deg) rotateY(calc(var(--tx,0)*12deg)) rotateX(calc(var(--ty,0)*-8deg))}
+#tcardFull[data-fx]{transform:perspective(1400px) rotateY(calc(var(--tx,0)*10deg)) rotateX(calc(var(--ty,0)*-6deg))!important;transition:transform .12s linear}
+.tcard[data-fx] .tcard-tier .label{background-size:320% 100%;background-position:calc(50% + var(--tx,0)*55%) 50%;animation:none!important}
+.tcard[data-fx] .fx-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
+  background:radial-gradient(circle at calc(50% + var(--tx,0)*45%) calc(50% + var(--ty,0)*45%),rgba(255,255,255,.85),transparent 48%)}
+
+
+/* ===== Ép nhũ theo góc nhìn: nhìn thẳng = chữ bình thường, nghiêng mới có ánh kim (--tx,--ty ∈[-1,1], --k = độ nghiêng 0..1 do JS cập nhật) ===== */
+.tcard.tcard.tcard.tcard[data-fx] .tcard-tier .label{color:var(--tc,#332D4F);box-shadow:none!important;text-shadow:none;padding:.45em .15em .2em;margin:-.45em -.15em -.2em;border-radius:0;overflow:visible;animation:none!important;
+  background-image:var(--shine),var(--base,linear-gradient(var(--tc,#332D4F),var(--tc,#332D4F)));background-size:320% 100%,100% 100%;background-repeat:no-repeat;
+  background-position:calc(50% - var(--tx,0)*30%) 50%,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 calc(var(--cs)*.006) rgba(255,255,255,calc(var(--k,0)*.55)))}
+.tcard.tcard.tcard.tcard.light[data-fx] .tcard-tier .label{filter:drop-shadow(0 calc(var(--cs)*.0013) 0 rgba(255,255,255,.75)) drop-shadow(0 0 calc(var(--cs)*.004) rgba(255,255,255,.55))}
+.tcard.tcard.tcard.tcard.dark[data-fx] .tcard-tier .label{filter:drop-shadow(0 calc(var(--cs)*.0013) 0 rgba(0,0,30,.55)) drop-shadow(0 0 calc(var(--cs)*.006) rgba(255,255,255,calc(var(--k,0)*.55)))}
+.tcard.tcard.tcard.tcard[data-fx] .tcard-tier .label::after{display:none}
+.tcard[data-fx="1"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(70,82,110,calc(var(--k,0)*1)) 44%,rgba(255,255,255,var(--k,0)) 49%,rgba(255,255,255,var(--k,0)) 51%,rgba(70,82,110,calc(var(--k,0)*1)) 56%,rgba(255,255,255,0) 62%)}
+.tcard[data-fx="2"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 34%,rgba(255,206,80,calc(var(--k,0)*.95)) 44%,rgba(255,250,215,var(--k,0)) 50%,rgba(214,150,20,calc(var(--k,0)*.95)) 56%,rgba(255,255,255,0) 66%)}
+.tcard[data-fx="3"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,201,230,calc(var(--k,0)*.95)) 40%,rgba(191,224,255,calc(var(--k,0)*.95)) 46%,rgba(255,255,255,var(--k,0)) 50%,rgba(200,245,228,calc(var(--k,0)*.95)) 54%,rgba(255,240,196,calc(var(--k,0)*.95)) 60%,rgba(255,255,255,0) 70%)}
+.tcard.light[data-fx="3"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(192,57,159,calc(var(--k,0)*.85)) 40%,rgba(59,111,224,calc(var(--k,0)*.85)) 46%,rgba(255,255,255,calc(var(--k,0)*.8)) 50%,rgba(14,143,108,calc(var(--k,0)*.85)) 54%,rgba(168,122,0,calc(var(--k,0)*.85)) 60%,rgba(255,255,255,0) 70%)}
+.tcard[data-fx] .fx-glare{display:none}
+.tcard.tcard.tcard.tcard.tcard[data-fx="1"] .tcard-tier .label{filter:drop-shadow(0 calc(var(--cs)*.0012) 0 rgba(0,0,30,.5))}
+.tcard.tcard.tcard.tcard.tcard.light[data-fx="1"] .tcard-tier .label{filter:drop-shadow(0 calc(var(--cs)*.0012) 0 rgba(255,255,255,.8))}
+.tcard[data-fx]{touch-action:none;cursor:grab}
+
+/* màu nền (nhìn thẳng) của chữ gói, đồng bộ theo chất liệu: III bạc · IV vàng · V/VI hologram */
+.tcard.light[data-fx="1"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(20,28,50,calc(var(--k,0)*1)) 44%,rgba(255,255,255,var(--k,0)) 49%,rgba(255,255,255,var(--k,0)) 51%,rgba(20,28,50,calc(var(--k,0)*1)) 56%,rgba(255,255,255,0) 62%)}
+.tcard.light[data-fx="2"]{--shine:linear-gradient(105deg,rgba(255,255,255,0) 34%,rgba(214,150,20,calc(var(--k,0)*.9)) 44%,rgba(255,236,160,calc(var(--k,0)*.75)) 50%,rgba(150,98,6,calc(var(--k,0)*.9)) 56%,rgba(255,255,255,0) 66%)}
+
+/* ảnh tải về: nhìn thẳng = chữ bình thường */
+.exporting.tcard.tcard.tcard.tcard[data-fx] .tcard-tier .label{background:none!important;-webkit-text-fill-color:currentColor;color:var(--tc,#332D4F);filter:none;text-shadow:none}
+
+
+/* Tắt bôi đen / copy khi thao tác (vẫn cho nhập ở ô email và sửa caption) */
+html,body,#stage,.tcard,.tcard *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text}
+.tcard img,.pc img{-webkit-user-drag:none;user-drag:none}
+
+/* mặt nạ cho video: chỉ giữ chữ gói + hoa văn, màu trắng */
+.mask-mode{background:none!important;border:0!important;box-shadow:none!important}
+.mask-mode *{visibility:hidden!important}
+.mask-mode .tcard-tier,.mask-mode .tcard-tier *{visibility:visible!important}
+.mask-mode .tcard-tier .label{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;filter:none!important;text-shadow:none!important}
 /* --- Wish block (Canva X:86.2 Y:854 W:917.1 H:77) --- */
 .tcard.anon .tcard-thanks{display:none}
 .tcard-wish{position:absolute;left:7.98%;top:80.6%;width:84.92%;height:7.13%;
@@ -530,6 +650,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
           <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 2v9M4 7l4 4 4-4M2 13h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Tải ảnh chất lượng cao
         </button>
+        <button class="action-btn" id="videoBtn" type="button" style="display:none">
+          <svg viewBox="0 0 16 16" width="13" height="13"><rect x="1.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 7l4-2.2v6.4L10.5 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Tải video
+        </button>
       </div>
       <div class="share-cluster">
         <button class="stamp-btn share-stamp" id="shareBtn" type="button" disabled aria-disabled="true">
@@ -619,6 +743,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
       <svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 2v9M4 7l4 4 4-4M2 13h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Tải ảnh
     </button>
+    <button class="fc-btn primary" id="fcVideo" type="button" style="display:none">
+      <svg viewBox="0 0 16 16" width="15" height="15"><rect x="1.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 7l4-2.2v6.4L10.5 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      Tải video
+    </button>
     <button class="fc-btn" id="fcClose" type="button">Đóng</button>
   </div>
 </div>
@@ -639,7 +767,6 @@ const participants = [
 // <BACKERS:START>
 const backers = [{"h":"851d0437dc79960f0c996a502eeb0b432620c05a774152309167a9fbd85cd058","name":"Nguyễn Hồng Dung","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p53","w":16},{"h":"0aa843e2100e37004e4d47f2dee516972de12722a84436538fa3dda12b0f5e8b","name":"Phạm Gia Nghi","tier":"Gói III","pal":"card-bg-pink.jpg","art":"p46","w":13},{"h":"d243bf0f2d4bdec6450ec122133b335f280db8f57e231683f7534208c05dc324","name":"Minh Ha Nguyen","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p30","w":18},{"h":"bc3a8c7bbea1c45288d8e876510693da39754c76d33aafa4613f93574f9f8658","name":"Nguyễn Tiến Sơn","tier":"Gói II","pal":"card-bg-beige.jpg","art":"p21","w":3},{"h":"afdf57f09cc00e5f29858e96747743b757dc78025c1fefc10639fbbb94e1dea1","name":"Thái Hà Hoàng","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p44","w":1},{"h":"091a872e65bd559f36a5e288eefc0b5186ca1ddd04b086b7235fcb0d85b6581f","name":"Trần Bảo Châu","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p05","w":15},{"h":"f072cfca8fd5d140ba0fff894337abff03c44bf957117b3261af1715547685b0","name":"Nguyen Tran Kien","tier":"Gói III","pal":"card-bg-orange.jpg","art":"p40","w":0},{"h":"822d44bb693d2480f0aaefd99894ff1788a7c472fb4e16ddef7f314f3a09dbf5","name":"Thịnh Quản","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p43","w":2},{"h":"5141caab70c3949085dd68b727c3648a339f72140873fbed612c93ff4770af73","name":"Nguyên An","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p02","w":9},{"h":"9d4db2090e625d39c32d58af0973fd50aa1286ed58be2cdeec8fed4a5d6e28fb","name":"Trần Hạnh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p34","w":12},{"h":"c887595fed0e28373af7208c068acf2f679a6a0e484bf9af8f00376cce4f8f83","name":"Mỹ Kim","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p27","w":5},{"h":"cbd1ea82288e2b91b46a731dfadf8dbb3741055d71f76fc50a3f1d536ed7eaee","name":"Trần Nguyên","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p17","w":19},{"h":"4a9116d69eb8de7550e99f55e4f374db38900d9e3b88cb45b1ecbf4d3b6e10b8","name":"NGUYEN QUYNH NGA","tier":"Gói Người đỡ đầu","pal":"card-bg-orange.jpg","art":"p54","w":10},{"h":"5d722d168cb3593b8f0659c7a70a8742041bc8c545aedf0fbaab2eebb855910e","name":"Nguyễn Thùy Dương","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p48","w":14},{"h":"1dfba2eef8a18ad00e0087e6af35f15a59d1ba5d7e96aa6afcad1df73ea0d38c","name":"Hoang Nam Phương","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p19","w":8},{"h":"5c7fb8800983a82bdcfc99f46e770000d71ee801b934982ec3d64dfae3722294","name":"Trang Nguyễn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p16","w":4},{"h":"7df046bf100c5f7c48183ccbe33821f13cf296a01e6b1d9b41a3f1ecdbc4ab0f","name":"Châu Nguyễn Ngọc Minh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p24","w":7},{"h":"29fd7f8a417ced2b292913a94e5c6751264b62a34a22e8d4b731ec1f8ef2b46d","name":"Phan Cường","tier":"Gói III","pal":"card-bg-navy.jpg","art":"p39","w":11},{"h":"442f765c0234a7d1ff7e36f3f0b62123874302c7c0fbee7a61231cbeb671de66","name":"Dang Loi","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p10","w":6},{"h":"32f601a826cc2cce4a87c055e1c12980cf75e3275edbd6337066ac76f99014d3","name":"Andrieux Loïc","tier":"Gói Người đỡ đầu","pal":"card-bg-pink.jpg","art":"p45","w":17},{"h":"b74904e907594c8a67cef9c4c59199b6a77107578b3ca66b0daaeebf937ca33f","name":"Hoang Dung","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p52","w":19},{"h":"75cf3e69d32cb7e9affe3bd93e3ea9bdf5fa83c495d787f57419bf607d4e8558","name":"Chung Quỳnh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p03","w":1},{"h":"686d11f86bbeded73f0afab3e2a158c8893e471ed8c88994224cc29db9fe4e92","name":"Chổm Chúa","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p31","w":0},{"h":"4c3c6981a1103c93d279fbe71725ff4965714dfe291e576567c8b2f9358d256f","name":"Khoa Các Nguyễn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p08","w":10},{"h":"752a7b55c63af15aefa769320ad556c070d8fe2fc44b8b02fe1e0ca1efbd6fe5","name":"Nguyễn Anh","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p12","w":12},{"h":"02241ca0e5beed85076b1725e5967b8c754a4188ba62929e15e921325b62710c","name":"Hà Minh","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p14","w":4},{"h":"41ab952a7681eac9e14398b7b89e98663a4dd6d87275a9028985cd5a30a46420","name":"Nguyễn Quốc Bảo","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p23","w":11},{"h":"b74722a4164b3fe6242c086c0ce00c701c819afbdd6aacf72069bff06a97d904","name":"Nhu Tra","tier":"Gói I","pal":"card-bg-beige.jpg","art":"p29","w":9},{"h":"3caa4f80c59173bbc1e27a50f2ebdffa89195e878a3fab421df7f5a1da8be171","name":"Nguyễn Thu Hiền","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p22","w":7},{"h":"38ad0de26d590c26f3a7d612007fe7c5b48063806887801dfce7b2fc23c3de8e","name":"Nguyễn Nghi","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p04","w":15},{"h":"b72204e09afd66ec673ce989b16e4b8faa15e2c6583f242b9f1cda898cf944d0","name":"Huỳnh Nguyên","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p28","w":5},{"h":"2d33d58e897c653f1cd45c41f77f2f3ee7c64af54a6c3547d97558dc644e7c11","name":"Nguyễn Thành Vinh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p25","w":3},{"h":"4175f0d4f8be2e8a53acc82df8b64cfad49065a051e6161266a8b46371c5aacc","name":"Nguyễn Minh Châu","tier":"Gói Người đỡ đầu","pal":"card-bg-purple.jpg","art":"p51","w":2},{"h":"55d9670f3d929ee72d9f0cf6e7fd9dacd8f3d0e1066a30486bdfd239a103c25a","name":"Vu Anh Hoang","tier":"Gói III","pal":"card-bg-beige.jpg","art":"p20","w":18},{"h":"a99136c2994fecc69c0ca377da4cdc9bd90ca90a7e3bf4f5b92ed0ce7d8aa6ca","name":"Thân Nhân","tier":"Gói II","pal":"card-bg-gold.jpg","art":"p36","w":14},{"h":"8159162b5e937fbe37884eff60f6f282e1ac1d4a9c56249c39ff17909d451e7c","name":"Ánh Tuyết Phạm Nữ","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p55","w":17},{"h":"2e1b27189ab1ad409abf5edc76b2c8b97b736111d9f48432099d9b328dac726c","name":"Đỗ Lệ Mẫn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p15","w":13},{"h":"c2bfe023d4ead746a805c34f77ebf7b52b595cb67aef57f80d4ea5c6dcd83f30","name":"La Bubu","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p07","w":6},{"h":"7cb4ffc873115581b65b34d8337769a16d0cdfc4604b9f99192d6697a500f52d","name":"Hoàng Hà","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p42","w":8},{"h":"c4dc7d0e2ec32e6b7090b94346f517635b010657b1b73f4ab381423c86e86eb2","name":"Ngo My","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p11","w":16},{"h":"dd4b251bf91cf98f1aa700dc13a2d7f43f272d42651ede6e0038079eca7418de","name":"Kiều Nghị","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p38","w":4},{"h":"6e89f1eec5a05b92d19918e3f7fc580d862848666368d5a57f1037da25f29c11","name":"Lưu Thành Đạt","tier":"Gói III","pal":"card-bg-navy.jpg","art":"p37","w":10},{"h":"fae32997f7f8f0346d975d480f9e83a14209c9791c1f9dd644e1cec3b95530b7","name":"Nguyễn Lâm","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p01","w":2},{"h":"29b3d05477d199099744fbbca73c4367539744ea27f9abe9b6464a1b3ba3f9e0","name":"Nguyen Judy","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p32","w":18},{"h":"aa6c515d5b920f1b5eb24a9b96597d517e51a462c42df7805d855f4774d56f20","name":"Luong Nghia","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p09","w":19},{"h":"7c2b966e58d8b1ae86c3a4497cba4375c83f365dc0e14e66ac8c6e0eb7d11e47","name":"nguyen lan","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p06","w":12},{"h":"d1986688195cc534079070ede237b94fad325f7df0865ab149363817d3bb9b44","name":"Bằng Bùi","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p33","w":17},{"h":"b3c397c8a788f731020daaed2e46f20aff917ce143b2a12c935e35ed2b9a1fa6","name":"Lý Nga","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p50","w":13},{"h":"911a46e4ee1384723c9cc3512095227e836d7c6c8debf9f1d052cb1cc97920db","name":"Bùi Ngọc Ánh","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p13","w":0},{"h":"ae277648841d5045261aad96c26f732d87ea45efde769294b30dfaa2b268210c","name":"Tran Loc","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p41","w":11},{"h":"2651834acef29d0bb48d205492187b4b6595a620e57ceea0a7b2d8616fbc9f7d","name":"Nguyen CN. Vy","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p26","w":1},{"h":"5460ffa9f0c3cb4c195af8ea60f8dd09ffcd0e45d7faa203e37d9ba719687086","name":"Nguyễn Thu phương","tier":"Gói I","pal":"card-bg-beige.jpg","art":"p49","w":7},{"h":"e975466e8020e01426b90f2af03134d2984a58123e3b7291ae991b9f5643c82f","name":"Nguyễn Trà","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p18","w":8},{"h":"54d53361a4b9519bad5fde9336e31aa379568e8590653c9970aa1ba572905eb2","name":"Trần Thị Ngát","tier":"Gói III","pal":"card-bg-navy.jpg","art":"p35","w":14},{"h":"1d4d14f71d7e3abd2737786ed73a5229875bb59db389bf2810641643814a1823","name":"Trần Tuấn","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p47","w":9},{"h":"81171998f216bc36f2314649debddcf39b1dcd25d57f9e273a901ac4e00548d0","name":"Truong Thuý","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p34","w":15},{"h":"0567dfb47fe62e34af01b3aa141c6a118a057ceb85959abb3993d3475d41913f","name":"Dương Nguyễn","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p40","w":6},{"h":"a997003843076727a22d269ed39fec65d46afe2b9759ca31b8fdd4ee7cfebbac","name":"Trần Ngọc Hạ Quyên","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p39","w":16},{"h":"0c164d33f73dd0d8265aaf72e6305edccb20dbb1354e2bc4206b453a17b64742","name":"Nguyễn Đỗ Quyên","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p52","w":5},{"h":"2761a3d1b659fe79f1a70bfa12100ad0911529fbe725c490fd4dc373fb50512b","name":"Nguyen Dinnnnn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p05","w":3},{"h":"1f2f8a1a658401db851e969541bafab9a05ee29491d3fbaa626cd7b26409a3e7","name":"Lữ Vân Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p01","w":10},{"h":"2538d7f00bded02672c6e7e653b0958638469abd77a834eebd5ba5e6de3414ba","name":"Nguyễn Linh","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p04","w":18},{"h":"9f1f3a4a7dd99fc2fd764d7b859e57496e599266c710cfc270a6734ee85190cd","name":"Phạm Thanh Thủy","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p38","w":19},{"h":"2d19bd6a841542e785333608c507bfe23234c5aedf2f1c2dbff2297a86764055","name":"anh thi nguyen","tier":"Gói I","pal":"card-bg-beige.jpg","art":"p51","w":1},{"h":"f8b4c856106ad5aabbbba67c2859c665e13c8d9e850a176cf75904ce68a15c61","name":"An Linh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p19","w":7},{"h":"19f5278f34d4971101ac4ef08aa7f455c3e7323d8775b9033959854e4df8dd00","name":"Lê Linh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p45","w":15},{"h":"0154f522bca9e58243c77406703d67fa7023a007ed9d17d0579b18c21c98bae8","name":"Nguyễn Hiền","tier":"Gói II","pal":"card-bg-orange.jpg","art":"p11","w":12},{"h":"d29ad03285ed02b7c4ca44c52cb575370280ac0968069d0a56f61064051a5cee","name":"trần minh tú","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p47","w":2},{"h":"52048cd6ffc9ac882a8884a015953682a51813613e5bbc3f5a354cf8c4a314af","name":"Nguyên Hà","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p16","w":16},{"h":"62ff80428ba35367d53a5c35e7a4ee9aeb2a6ed9786bcc19be3706a622d29f37","name":"Mai Hân","tier":"Gói I","pal":"card-bg-beige.jpg","art":"p55","w":14},{"h":"4f979e80eb7af5da833f045ac779d7dc381cf39af9eb681e8ddc513656c496cc","name":"Do Ngoc","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p03","w":17},{"h":"5f82e2ed4839584d43f636dbd22568b2cdb3a7249307652ebf9d33739e1e0e8d","name":"Hoang Trang","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p41","w":4},{"h":"607adcfc9e9f20f3914d9e2ae4109a4d22c930c6c4a758e8caa2cea279aafeb6","name":"Thân thị phương thanh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p25","w":5},{"h":"7158ec24c87172ce61c04964cc8d385f9df145f4a94a61cd60e5e6c7d5158563","name":"Seng Minh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p30","w":9},{"h":"918d83d5522f36f1fedd7a045302bb2907b0c5bf82d6124163e579bf1923b68c","name":"Đỗ Diệp","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p22","w":11},{"h":"af29f7bbe8e59eb0ee98d663f1b284792184a2f5ce121a84761297680bb83dd1","name":"Minh Anh Lê","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p07","w":8},{"h":"60897cd63571f7dca7d52ec739fefea5e21c610a760348994b291dff35282798","name":"Lê An","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p28","w":13},{"h":"19e33aa50ebd9fe91667e548202d90a8449757a6d5913fa681473ec407e249b2","name":"Nguyễn Diệp Sương","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p17","w":0},{"h":"cb5f140926af776180f3fd15f495810ed0a64c8e968adbc83f45983cfbe32de3","name":"Ct Ly","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p37","w":3},{"h":"095aee269adee291dc61d5181277d4ad43cfa8584bc4b41723f7d0ca362e73c9","name":"Hà Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p49","w":6},{"h":"7fb6c27bb126be0205086ecccfa5114a18d547f0cc7ad9e9f1ea69c80adab2e4","name":"Cao Lệ Thu","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p53","w":7},{"h":"4fb5471e01f6aa3f08e1aa8e1234749c422fd7f331bb1c1bf091fb5b13aff6fb","name":"Quách Hiếu Toàn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p31","w":5},{"h":"e98da57dca28ea7386ae94e1534c0eac09df918f0f1e23ec50f2d1738e06b764","name":"Hà Cường","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p23","w":4},{"h":"8944176296d33b51c10bcadfaf5c9f443b3fce1bb4f2858aff802f2eda908564","name":"Hồ Tâm","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p21","w":18},{"h":"64b51e079c86745739d3516ff1f5cdccb406288285d30f162e06415d72bb7e6e","name":"Phan Gia Phúc","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p13","w":12},{"h":"e2aac545b4518baa156b6561ea42e88a52a29fa8666a827fb713b25431cb8464","name":"Thùy Trâm","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p50","w":2},{"h":"eba9d6fe0725629b782376fc79095cc8d34c6e3cfebd6908e404e3aea5bf6b69","name":"Nguyễn Lan Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p08","w":17},{"h":"c17ab25cc04ce5e37adefe1e12aa02b9ebeb2f271280c9fc9567f64aaa7355c6","name":"Lê Trung Kiên","tier":"Gói II","pal":"card-bg-beige.jpg","art":"p18","w":11},{"h":"acccafe494bf0be04674ceea6813512eacd06f14185859356798353d410590fa","name":"Tường Lê Trịnh","tier":"Gói II","pal":"card-bg-gold.jpg","art":"p10","w":1},{"h":"dae6797f0697a9c2b3e1bc3551fceaa54f3b9311458f7a9cdbeede104fc06567","name":"Phùng Thuỳ Dương","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p15","w":19},{"h":"eb62c2dc5f0d085c4315d7d7f597ed46b5b1a4cbead578f0b28cc9afb94a121a","name":"Vu Chau","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p42","w":10},{"h":"9ef7f7dd60001b4ff47888bc70d7404a8561ea06be79238dc1fce19abf27738d","name":"Hoang Truc Linh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p43","w":13},{"h":"bdc6749499c0d3717ba936e950ecb16ad2dc519d1a8a6533ec6ed77565930a3e","name":"Nguyễn Việt","tier":"Gói II","pal":"card-bg-purple.jpg","art":"p35","w":15},{"h":"76baaf66bb50646f195c632f13785849c877dce3f71be372f55494253a77b98c","name":"Phạm Minh Hà","tier":"Gói II","pal":"card-bg-beige.jpg","art":"p33","w":9},{"h":"f921ffcff21036e2eb97e5725fcc18d9768a0fbe2fabba053e7930bc4a301651","name":"Vi Tú Giang","tier":"Gói III","pal":"card-bg-gold.jpg","art":"p36","w":16},{"h":"58a1d19be2382e6854f84a52d6368a0a96ab04096b6284292775eab1fe457601","name":"Tôn Hân","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p14","w":0},{"h":"de94f0a3a00d14c486d1b320cc93d0fd8fd3827148c1af0fc54fe34a26840342","name":"Lê An","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p27","w":14},{"h":"0b2cb53e0eb5ecd0ebf0e4aac46fbe674266da9304bd95d8766b6869f64c7a9b","name":"PHAM VINH ANH","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p46","w":8},{"h":"e4ecb7917d8ec23e031d987acc0c5524757bbc80811706d8d6baafac4230a408","name":"dang quynh","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p06","w":3},{"h":"1f7756b73b40535c7d62838b8527d61c7de136ebdb6a138bd43b872cc13449d5","name":"Lê Yến","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p09","w":6},{"h":"e4dad19d3f5ffba01b61dac2dade2ba7c503b0dc9dd2fda5908f1a3b8b3c61ff","name":"Trương Khánh Linh","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p02","w":10},{"h":"b30e69bc6f8f9b6c720734280cbafc0fc26d6d588c8baa9e373b0b326f419938","name":"Đào Nhàn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p26","w":7},{"h":"9eecc9a5bb5a4b1c9364d0b72857ac24afdd56ab4327c8c64841fb894ce4587d","name":"Hang Luong","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p54","w":11},{"h":"36d229e2612418a3b09f94bab2dcc6c5eaeb207620457d25f96a84ed4b8a7606","name":"Vu Linh Nhat","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p48","w":15},{"h":"416452655af94a5f5a7d6f2299c16431964f11b23d7fc198eeb915f6bbff8530","name":"Nguyen Ha Minh Anh","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p44","w":18},{"h":"373d9685e4bce1739fcd41345efeb8799042215fda06a145e30b5fda7b881e3b","name":"Mã Quân","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p24","w":9},{"h":"2911c47b84cc1e26e7073c5d4c225f0ddc61b723ee3fd575de4f8b334442ef9d","name":"Hoàng Lộc","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p12","w":1},{"h":"4232c94dee29c05701ef67b25991262d5cfc2fb2e7c2249d1050954856490f31","name":"Le Phuong Anh","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p29","w":12},{"h":"1518c74f04b03c99c44328236bb1c74e0597736c541b3e2158a70bae7ad89ce4","name":"Le Lam","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p32","w":17},{"h":"485a7cb1d46b71769cca2d81f4dc6c4b4c5176ec68843f96a476ca4e9b469696","name":"Ha Tuyen","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p20","w":4},{"h":"5b089cda65c1a1010bf3936b3c695ab297d17fe8be9d394e41502ac8a0897888","name":"tran LG","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p47","w":5},{"h":"50674f47216b81f619d098c0410e9876be8b09e01c891f00d2aaba788c72f451","name":"Nguyen Cam Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p43","w":16},{"h":"61278fe8c2aeb68e214f94b9be9cc7025946868ff253ce0fc2e02c1f7a872b01","name":"Nguyễn Thu Ngân","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p40","w":13},{"h":"0c83818bd6613cea8b3518172321f7af4338591193c8883f75f2322142b9d5d8","name":"ngô tiên","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p05","w":2},{"h":"fd2996477d1177a8b7049fa9895b68aa4aab6722cdb188c7d6c965b9276971ce","name":"Nguyễn Đức","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p11","w":19},{"h":"a45c1c4ecafa78f01393f233a24b63e19f3792a7eee1333eb4d28d60f9ae1764","name":"Ngô YattaD","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p22","w":8},{"h":"f3d436bf0ceef4e3629c3a73f50b5bfad5e0b13199066a930e17b5a2cc7645ce","name":"Trịnh Thắng","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p33","w":6},{"h":"0d999d5dae650e28c1ab49f083f3f0e5df84376dd9e816199c7d9e80d16958d4","name":"doan shawn","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p21","w":14},{"h":"ff50bbb7dbe1ac05022cb896bba6e4802c72aa2ee8609126c7489b155db891b1","name":"Phan Đạt","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p39","w":3},{"h":"7fdfcc234fe767f95f3b35f2228d52f7c7a510f4d9651b4d3701baecdaee4144","name":"Huỳnh Nhân Trung","tier":"Gói III","pal":"card-bg-navy.jpg","art":"p12","w":0},{"h":"c3f161944fa6d30a365c8d1486af01b4eb67d438f374cbc1a5fd3d95fcf939b0","name":"Nguyễn Huyền Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p26","w":11},{"h":"ffbffb6dea5a68f671389dd5f4b5ac255248705fbd27a8d604800ba5da99a11a","name":"Min Giang","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p01","w":5},{"h":"0ccfa942372d47da391c5ee7a95a7ced33ceb653a42b426a7822ae80e50cceca","name":"Lê Châu","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p29","w":4},{"h":"8f0148f3804cb50ed1d537c1ef690b42c1e8e89ccc06d7ea7c6590dc31b0aa19","name":"Nguyễn Thảo","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p04","w":10},{"h":"f164f912e274cc0e2aaf16118e46a0c1e0fdd143645166b34987fc01656da7b1","name":"Dương Quốc Vinh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-gold.jpg","art":"p50","w":2},{"h":"74c130fc305630bf07543b4e1a11646aa55556d9056140c2bafda8e77d63916f","name":"Nguyen Linh","tier":"Gói II","pal":"card-bg-navy.jpg","art":"p06","w":17},{"h":"9280075f61e6db2be089581f9d3fbfbfeb55942aed17be06da0c7e4601ac1036","name":"Duong Trung Nghia","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p53","w":12},{"h":"f37d7d24b64258ba4a48580d70c75f7e7e8be2c37c55409dd5acf992e90bbca4","name":"Anh Quỳnh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p13","w":14},{"h":"c4b8c9c7eeb779ddd2adfa13cb76a46861af1df5070abbbab54041acaa219c5f","name":"Thu Vo","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p54","w":15},{"h":"5224f12146bdc654d8c164ce13ef01513d3c9bc48588342c3cbefa3ab66597a9","name":"Phan Hieu","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p34","w":19},{"h":"750d7ae6431271bcab287285c68d64ff7a9894b1681c8b6c0a86a563eb327799","name":"Nguyen Huy","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p10","w":8},{"h":"638c2eb21d48e5cafc98386d4959e616a786f49c82884b1739af13bc8254f3dd","name":"Lê Đức Anh","tier":"Gói Người đỡ đầu","pal":"card-bg-navy.jpg","art":"p02","w":0},{"h":"bc61d5c4c44bb32fe3e76753dc1f9dea656913f0ec2b575cc59ea28c83127f51","name":"Sang Nguyen","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p27","w":9},{"h":"5280c377bed32236749c5d22029cfe585e9aa2ff557b7081d9f0d3f34f53bdb9","name":"Trần Anh Thư","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p52","w":18},{"h":"79e6c1d70a6661c48b16b8f0b43e4a462a9afa60c79a4a8e6cab98f023c55dbf","name":"hoàng phương","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p31","w":3},{"h":"d22e0c1ab28129016f6f9a8e41e7180909a24b8cebbd47fb892225beb6d46a08","name":"Phan Khắc Gia Bảo","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p15","w":6},{"h":"b4868527c54268bc86bdac756d0a7aa0831d3d56648038e036796ba914bb4fa9","name":"Phung Nhat Huy","tier":"Gói V","pal":"card-bg-gold.jpg","art":"p37","w":16},{"h":"ba4917857153d336eb534c0759737ab06af5c0ff6dfbc40a781c687d9e0f9477","name":"Phạm Trang","tier":"Gói I","pal":"card-bg-navy.jpg","art":"p17","w":13},{"h":"6c22d628c59648f087dde1f7a41843d22518375a124347bf9e42404267e14342","name":"Minh Tâm","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p49","w":7},{"h":"05c5fe4ef3618527811e348fd69084685df7378eaff9248b33e3d2d1b263cae6","name":"Mai Anh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p55","w":1},{"h":"077b6db5c3ae3484a164f3cc3147368d0d14c0d5046701f61dccd627aee4d341","name":"Anh Ninh","tier":"Gói II","pal":"card-bg-purple.jpg","art":"p16","w":2},{"h":"bc48095e371694ab452054b00f4f75a2b7e1b340706ef410e6b5b3e9bdc85559","name":"tôn nữ cát khuê","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p36","w":11},{"h":"fa89ba19e440232d58f9479a80983430a02dda5fdae5a33ad3997fb419c46f88","name":"Nguyễn Thị Linh Chi","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p20","w":17},{"h":"6b89a5fe572da1eeab72e7ec72ed4801eb59428e6baf26ceb85a1441693d3d1d","name":"Vũ Linh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p35","w":8},{"h":"ce1b684b0a9697c6f16ee0ed95062133c4aeb81c58d03f8b74fd2639f7980019","name":"Lê Đinh Chánh Quy","tier":"Gói II","pal":"card-bg-orange.jpg","art":"p25","w":19},{"h":"7891346b881a951106ca479ad2634d8bc9ed22d214d0c2e9dab79f456dffeb28","name":"Le Huu Phuc Hoa","tier":"Gói I","pal":"card-bg-pink.jpg","art":"p08","w":3},{"h":"e4c0b29467d3893bf4ef06bd05d526b5e3f5f3c70d1c0f8cc83056c6f3893e51","name":"Vo Minh Ngoc","tier":"Gói II","pal":"card-bg-purple.jpg","art":"p41","w":9},{"h":"3a7b1225cf0513bd00d3402a463fc0b7c8ea09c68874834bb2b3752404aaff95","name":"Trần Chi","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p14","w":7},{"h":"9bf9b6b5c6435954afab05385ab2760f0d54e8a3bbf2690ea94d6d3818c5a422","name":"Ngoc Mai","tier":"Gói II","pal":"card-bg-gold.jpg","art":"p23","w":1},{"h":"63a0b61c46a0ed82aefccf9a0807583ae92a0b5b66d5edbd58131d656c91449e","name":"Bùi Phước","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-navy.jpg","art":"p46","w":10},{"h":"bf70b55f7692a84dcaeaf58843fbe4300179655667d39b429485b796c016e48d","name":"Nguyễn Phúc","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p28","w":13},{"h":"1c5b47c74c2a40cb7476ce74f11052e7746e212230dab72c016b7cf6072693af","name":"B Dat","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p07","w":6},{"h":"daf4db1b83406498966c83069b647a76a411b7a39da1e3383e73432e502cf853","name":"Mộc Lan","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p38","w":14},{"h":"108f24298d4fac704f67c13a16b8153147ee7c598e41fe6ac940b77659dae494","name":"Lê Khuê","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p44","w":16},{"h":"f9f258b06f1a22dccbb4b5b6b383a96b74f3c8e18fac83adb3021b24866c674c","name":"Nguyễn Kim Dung","tier":"Gói II","pal":"card-bg-gold.jpg","art":"p45","w":15},{"h":"4606e4314f05fa2c17c6a709c388053a248eea81831aa7bc00b9a00b5a9f4920","name":"Nguyen Que Vy","tier":"Gói III","pal":"card-bg-navy.jpg","art":"p24","w":0},{"h":"97fbbe35ddbd32da37090b40dd660b122125a9cdb55dc261dd4da430c1653680","name":"Dang Ha","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-orange.jpg","art":"p42","w":4},{"h":"620e62a055bc95d0a1e422beb122a8f6af70c5ca5bc5f4d09143de2d4445e89d","name":"Nam Võ Huỳnh","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-pink.jpg","art":"p30","w":12},{"h":"e6b9f7dc79968f1327108d54f8227710eef4fd0e9191b06535ba2b1df4c558f6","name":"Lê Tuấn Dũng","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-purple.jpg","art":"p09","w":18},{"h":"84b0c9e3b79040d544e06253b404a55e8dfad53502b7b9e4de53498f9b2d3865","name":"Hoang SuBon","tier":"Gói II","pal":"card-bg-beige.jpg","art":"p03","w":5},{"h":"dd4ef2820c8aa1e0653c2e3abf4686a8ebdb622f0064c9092b04e49c06628bdc","name":"Phạm Tuân","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p19","w":11},{"h":"4ff72bf2712efad370dc4604b89afa306df356d3cd1f977f566579afcc9aed18","name":"Hà Phương","tier":"Gói II","pal":"card-bg-navy.jpg","art":"p18","w":1},{"h":"f5c61f42945ac81ec6f66815ed780e12cd322552d47b414550d6c492b58511c5","name":"Vi Chuyền","tier":"Gói I","pal":"card-bg-orange.jpg","art":"p51","w":8},{"h":"b1b9e42233eb783a7dfe7872d2b0b5408869d53d483d76a46f043c7773bccbe0","name":"Nguyễn Linh","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p32","w":7},{"h":"0a4b614d83bde4c320e4fe86d02d6c557b2e18c7ac3e989a0aa47b98efda13cb","name":"Cao Phan Tuân","tier":"Gói III","pal":"card-bg-purple.jpg","art":"p48","w":2},{"h":"8187ba2ae493aa5e2834c0de4bc1f2f128925d44b9e66349bda1878712af99ca","name":"B A","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p46","w":3},{"h":"94acd577b4c96655a2fe30faede542440007c46be9bc1c0583f79a62c4451273","name":"Liên Quỳnh","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p36","w":12},{"h":"bd77ae05ed97791e71e107cab29913b2cbc3898e4a56838d257b483aa5107cbe","name":"Cao Lệ Thuỷ","tier":"Gói II","pal":"card-bg-navy.jpg","art":"p37","w":15},{"h":"bfaed3a1bbc9694ef4ff96266c51d3724ac4473eadf6969cca558031bf3653e7","name":"Bùi Ngọc Chung","tier":"Gói II","pal":"card-bg-orange.jpg","art":"p01","w":10},{"h":"e6e510fac0ce596ae629cb92ff408e351aa9a8ace57b883962381caf48ea749f","name":"Bùi Phượng","tier":"Gói II","pal":"card-bg-pink.jpg","art":"p05","w":4},{"h":"c6b39ad16697f91b539172e429f573c1fbd0ff787dbb10b04da1badd427c7073","name":"Nguyễn Thị Hải","tier":"Gói I","pal":"card-bg-purple.jpg","art":"p42","w":6},{"h":"0cc3e78ee8892b4d34810eb298ca763da23bd449ae323128e25edb77122e8003","name":"Phạm Holder","tier":"Gói ủng hộ không nhận quà","pal":"card-bg-beige.jpg","art":"p35","w":5},{"h":"293f34f261e4a40e2a0651131a5f94b8e5ad88aba9e0aa2b8fe9252b182686cb","name":"Phạm Hương","tier":"Gói I","pal":"card-bg-gold.jpg","art":"p29","w":14},{"h":"50d617d29336a0093d2e9c75e39cb42c8ff1aa82cf290ff02e70dc9c6bcfd2f7","name":"Trịnh Hoàng Yến","tier":"Gói Người đỡ đầu","pal":"card-bg-navy.jpg","art":"p49","w":18}];
 // <BACKERS:END>
-
 // Người ủng hộ mới (chưa có trong khối BACKERS ở trên) được tra thẳng từ Google Sheet qua apps-script.gs.
 // Đây là URL ứng dụng web (/exec) đã triển khai; link Sheet không được đưa vào mã trang.
 const LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbxOFHw3FCB0GlPufsW2f9OMJ-97V9VadFlBzSoq8wqrA1ecLUPop_h_7-Ea4thOPmH6XQ/exec';
@@ -728,24 +855,24 @@ const arts = [
 const wishes = [
   'Cảm ơn bạn đã dành sự quan tâm và trở thành một người đồng hành đáng mến trên hành trình đưa Hoàng Thị Thế: Cõi trăng huyền truyện lên màn ảnh!',
   'Nhờ có sự chung tay của bạn, hành trình làm phim Hoàng Thị Thế không còn là nỗ lực riêng của ekip, mà là giấc mơ được nhiều người cùng vun đắp.',
-  'Để cô Thế và gốc đa có thể bay lên trời, ngoài trí tưởng tượng của đội ngũ làm phim, còn cần những làn gió từ những người tin yêu dự án. Cảm ơn bạn!',
+  'Thật ý nghĩa khi hành trình sáng tạo của chúng mình có thêm những người bạn cùng chia sẻ tình yêu dành cho nghệ thuật và văn hóa Việt Nam. Cảm ơn bạn đã đồng hành!',
   'Một bộ phim được làm nên từ hàng nghìn nét vẽ, vô vàn giờ lao động và cả những tấm lòng và sự tin tưởng của những người ủng hộ. Cảm ơn bạn đã góp sức!',
   'Mỗi người đến với dự án bằng một cách khác nhau, nhưng đều góp phần viết nên hành trình đặc biệt này. Cảm ơn bạn đã cùng chúng mình kể câu chuyện Hoàng Thị Thế!',
-  'Cảm ơn bạn đã góp một nét vẽ của riêng mình vào bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện, góp phần đưa bộ phim thành hình!',
-  'Từ những ý tưởng đầu tiên đến khi bộ phim thành hình là cả một hành trình dài. Cảm ơn bạn đã góp sức!',
+  'Cảm ơn bạn đã góp một "nét vẽ" của riêng mình vào bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện!',
+  'Từ những ý tưởng đầu tiên đến khi bộ phim thành hình là cả một hành trình dài. Cảm ơn bạn đã đồng hành cùng dự án!',
   'Cảm ơn bạn đã tiếp thêm động lực để chúng mình theo đuổi giấc mơ làm phim hoạt hình Việt và đưa câu chuyện Hoàng Thị Thế lên màn ảnh!',
   'Để một bộ phim thành hình cần rất nhiều bàn tay góp sức. Cảm ơn bạn đã trở thành một phần trong hành trình của Hoàng Thị Thế!',
-  'Mỗi nét vẽ đều cần rất nhiều tâm huyết và cả những người tin tưởng phía sau. Cảm ơn bạn đã dành tình cảm cho dự án!',
-  'Một bộ phim được tạo nên từ hàng nghìn nét vẽ, và hành trình ấy cũng bắt đầu từ những tấm lòng phía sau. Cảm ơn bạn đã góp một nét vẽ của riêng mình!',
-  'Từ cánh rừng Yên Thế đến ánh đèn Paris, hành trình của cô Thế đang dần hiện lên qua từng nét vẽ. Cảm ơn bạn đã cùng thắp sáng hành trình ấy!',
-  'Để những ký ức lịch sử được khoác lên một hình hài mới, chúng mình cần sự chung tay của nhiều người. Cảm ơn bạn đã góp sức!',
-  'Từ những nét phác thảo đầu tiên đến một bộ phim hoàn chỉnh là hành trình cần rất nhiều người chung sức. Cảm ơn bạn đã góp mặt!',
-  'Mỗi người đồng hành là một mảnh ghép làm nên bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện. Cảm ơn bạn đã giúp bức tranh ấy dần thành hình!',
+  'Mỗi nét vẽ đều cần rất nhiều tâm huyết và cả những người tin tưởng. Cảm ơn bạn đã dành tình cảm cho dự án!',
+  'Một bộ phim được tạo nên từ hàng nghìn nét vẽ, và hành trình ấy cũng bắt đầu từ những tấm lòng ủng hộ dự án. Cảm ơn bạn đã góp một "nét vẽ" của riêng mình!',
+  'Từ cánh rừng Yên Thế đến ánh đèn Paris, hành trình của cô Thế đang dần được thành hình. Cảm ơn bạn đã cùng thắp sáng hành trình ấy!',
+  'Để những ký ức lịch sử được khoác lên một hình hài mới, chúng mình cần sự chung tay của nhiều người. Cảm ơn bạn đã tin tưởng và đồng hành!',
+  'Từ những nét phác thảo đầu tiên đến một bộ phim hoàn chỉnh là hành trình cần rất nhiều người chung sức. Cảm ơn bạn đã ủng hộ dự án!',
+  'Mỗi người đồng hành là một mảnh ghép làm nên bức tranh Hoàng Thị Thế: Cõi trăng huyền truyện. Cảm ơn bạn!',
   'Mỗi khung hình là một phần của câu chuyện, mỗi sự ủng hộ là một phần của hành trình làm nên bộ phim. Cảm ơn bạn đã đồng hành!',
   'Một bộ phim hoạt hình là sự kết hợp của trí tưởng tượng, nghệ thuật và rất nhiều tâm huyết. Sự đóng góp của bạn có ý nghĩa rất lớn với chúng mình!',
-  'Đằng sau mỗi khung hình là hàng nghìn nét vẽ và những giờ làm việc miệt mài. Cảm ơn bạn đã tiếp thêm động lực cho ekip!',
-  'Một câu chuyện lịch sử được kể bằng hoạt hình là cách để quá khứ được tiếp nối và truyền lại. Cảm ơn bạn đã góp phần tạo nên hành trình ấy!',
-  'Khi những nét vẽ cuối cùng hoàn thiện, chúng mình hy vọng bộ phim sẽ mang theo cả tình cảm và niềm tin mà bạn đã gửi gắm!'
+  'Đằng sau mỗi khung hình là hàng nghìn nét vẽ và những giờ làm việc miệt mài. Sự đóng góp của bạn là một phần quan trọng trong hành trình ấy.',
+  'Khi một câu chuyện lịch sử được kể lại bằng hoạt hình là cách chúng mình tiếp nối câu chuyện của quá khứ tới những thế hệ về sau. Cảm ơn bạn đã góp phần tạo nên hành trình ấy!',
+  'Khi những nét vẽ cuối cùng hoàn thiện, chúng mình hy vọng bộ phim sẽ mang theo cả tình cảm và niềm tin mà bạn đã gửi gắm.'
 ];
 
 // QR code (chỉ dùng nếu cần vẽ ở nơi khác — trên thiệp QR đã in sẵn trên template bg)
@@ -998,6 +1125,120 @@ function isAnonymous(name){
   return !n || n === 'vo danh';
 }
 
+
+// ---------- Hiệu ứng theo gói ----------
+function foldStr(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d'); }
+// Gói III (1,5tr) → 1 bạc kim · Gói IV (5tr) / Người đỡ đầu → 2 vàng · Gói V (30tr) / Gói VI (100tr) → 3 hologram
+function tierLevel(t){
+  const n = foldStr(t);
+  if (/nguoi do dau|\biv\b/.test(n)) return 2;
+  if (/\bvi\b|\bv\b|nha tai tro/.test(n)) return 3;
+  if (/\biii\b/.test(n)) return 1;
+  return 0;
+}
+const FORCE_TIER = { '1':'Gói III', '2':'Gói IV', '3':'Gói V' }[new URLSearchParams(location.search).get('tier')] || '';  // ?tier=1|2|3 để xem thử
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeStars(hx, level){
+  return [];   // đã bỏ sao lấp lánh, chỉ giữ glow nền
+
+  const rnd = mulberry(parseInt(hx.slice(24, 32), 16) || 1), N = [0, 18, 26, 36][level] || 0, out = [];
+  const bad = (x, y) => (y > 79.5 && y < 90.5 && x > 6 && x < 94) || (y > 74.5 && y < 80 && x > 36 && x < 64) || (y > 61 && y < 71.5 && x > 34 && x < 81);   // tránh khối lời chúc và tên
+  out.push({ x: 27, y: 77.3, s: .045, d: .2 }, { x: 73, y: 77.3, s: .04, d: 1.3 });                       // lấp lánh hai đầu nhãn gói
+  while (out.length < N){
+    const x = 3 + rnd() * 94, y = 3 + rnd() * 94; if (bad(x, y)) continue;
+    out.push({ x: +x.toFixed(1), y: +y.toFixed(1), s: +(.02 + rnd() * .03).toFixed(4), d: +(rnd() * 2.8).toFixed(2) });
+  }
+  return out;
+}
+
+// Màu kim loại cho chữ gói + hoa văn (ép nhũ): [stops] theo gói và nền
+const METAL = {
+  1: { dark:['#c9d1e2','#ffffff','#9aa5bb','#f4f7fc','#aeb7ca','#ffffff'], light:['#6a758c','#9aa5bb','#4a546b','#8590a6','#3f4960','#6a758c'], sh:{dark:'rgba(8,8,40,.7)',light:'rgba(30,35,60,.55)'} },
+  2: { dark:['#e7bd54','#fff3c0','#b8861f','#ffe9a0','#c9972a','#fff3c0'], light:['#946806','#c9962a','#5e3d02','#b8861f','#6a4604','#a8780f'], sh:{dark:'rgba(40,20,0,.7)',light:'rgba(60,35,0,.6)'} },
+  3: { dark:['#ff9be0','#9bbcff','#8ff0d0','#fff0a0','#ff9be0','#9bbcff'], light:['#ff4fc0','#4f86ff','#22c79a','#e0a800','#ff4fc0','#4f86ff'], sh:{dark:'rgba(8,8,40,.7)',light:'rgba(30,35,60,.5)'} }
+};
+function applyOrnMetal(cardEl, lvl, theme){
+  cardEl.querySelectorAll('svg.orn').forEach((svg, i) => {
+    svg.querySelectorAll('defs.orn-defs,.orn-shine').forEach(d => d.remove());
+    if (!lvl) return;
+    const m = METAL[lvl], st = m[lvl === 3 ? 'dark' : 'dark'];
+    const gid = 'og' + i;
+    const hot = theme !== 'dark' && lvl === 3 ? ['#c0399f','#3b6fe0','#ffffff','#0e8f6c','#a87a00'] : theme !== 'dark' && lvl !== 3 ? (lvl === 2 ? ['#d69614','#ffeca0','#966206'] : ['#141c32','#ffffff','#141c32']) : lvl === 3 ? ['#ffc9e6','#bfe0ff','#ffffff','#c8f5e4','#fff0c4'] : lvl === 2 ? ['#ffce50','#fff6cc','#d69614'] : ['#46526e','#ffffff','#46526e'];
+    const n = hot.length, lo = 36, hi = 64;
+    const stops = [`<stop offset="0%" stop-color="${hot[0]}" stop-opacity="0"/>`, `<stop offset="${lo - 1}%" stop-color="${hot[0]}" stop-opacity="0"/>`]
+      .concat(hot.map((c, k) => `<stop class="hot" offset="${(lo + (hi - lo) * k / (n - 1)).toFixed(1)}%" stop-color="${c}" stop-opacity="0"/>`))
+      .concat([`<stop offset="${hi + 1}%" stop-color="${hot[n - 1]}" stop-opacity="0"/>`, `<stop offset="100%" stop-color="${hot[n - 1]}" stop-opacity="0"/>`]).join('');
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs'); defs.setAttribute('class', 'orn-defs');
+    defs.innerHTML = `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" spreadMethod="pad" x1="0" y1="0" x2="1201" y2="377">${stops}</linearGradient>`;
+    svg.insertBefore(defs, svg.firstChild);
+    svg.querySelectorAll('.orn-p').forEach(p => {
+      p.setAttribute('fill', (cardEl.style.getPropertyValue('--tc') || p.getAttribute('fill')));
+      const c = p.cloneNode(false); c.classList.add('orn-shine'); c.setAttribute('fill', `url(#${gid})`); p.after(c);
+    });
+  });
+}
+function applyFx(cardEl, data){
+  const lvl = tierLevel(data.tier);
+  cardEl.querySelectorAll('.fx-layer').forEach(n => n.remove());
+  const TC = { 1: { dark:'#aeb8cd', light:'#3f4960' }, 2: { dark:'#f2c85a', light:'#6e4a05' }, 3: { dark:'#ece2f0', light:'#6f5f86' } };
+  if (lvl) cardEl.style.setProperty('--tc', TC[lvl][data.theme === 'dark' ? 'dark' : 'light']); else cardEl.style.removeProperty('--tc');
+  applyOrnMetal(cardEl, lvl, data.theme);
+  if (cardEl.id === 'tcard') document.querySelectorAll('#videoBtn,#fcVideo').forEach(b => { b.style.display = lvl ? '' : 'none'; });
+  if (!lvl){ cardEl.removeAttribute('data-fx'); return; }
+  cardEl.dataset.fx = lvl;
+  const layer = document.createElement('div'); layer.className = 'fx-layer';
+  layer.innerHTML = '<div class="fx-burst"></div><div class="fx-glare"></div>' +
+    (data.fxStars || []).map(st => `<i class="fx-star" style="left:${st.x}%;top:${st.y}%;--s:calc(var(--cs)*${st.s});--d:${st.d}s"><b></b></i>`).join('');
+  cardEl.appendChild(layer);
+}
+
+// ---------- Nghiêng thiệp do người dùng tự thao tác (rê chuột / kéo trên cảm ứng) ----------
+(function(){
+  const stageEl = document.getElementById('stage'), cards = [document.getElementById('tcard'), document.getElementById('tcardFull')];
+  let tx = 0, ty = 0, ttx = 0, tty = 0, t0 = 0;
+  cards.forEach(c => {
+    if (!c) return;
+    const setT = e => { const r = c.getBoundingClientRect(); ttx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); tty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2)); };
+    c.addEventListener('pointermove', setT);
+    c.addEventListener('pointerdown', e => { try{ c.setPointerCapture(e.pointerId); }catch(_){} setT(e); });
+    const rest = () => { ttx = 0; tty = 0; };
+    c.addEventListener('pointerleave', e => { if (!c.hasPointerCapture || !c.hasPointerCapture(e.pointerId)) rest(); });
+    c.addEventListener('pointerup', rest); c.addEventListener('pointercancel', rest);
+  });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; ttx = Math.max(-1, Math.min(1, e.gamma / 25)); tty = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); }, { passive: true });
+  function tick(now){
+    requestAnimationFrame(tick);
+    const on = stageEl.dataset.state === 'card' && cards[0] && cards[0].dataset.fx;
+    if (!on){ t0 = 0; tx = ty = ttx = tty = 0; cards.forEach(c => c && c.classList.remove('live')); return; }
+    if (!t0) t0 = now;
+    if (now - t0 > 1300) cards.forEach(c => c && c.classList.add('live'));
+    tx += (ttx - tx) * .14; ty += (tty - ty) * .14;
+    const k = Math.min(1, Math.hypot(tx, ty * .8) * 1.7);
+    cards.forEach(c => { if (c){ c.style.setProperty('--tx', tx.toFixed(3)); c.style.setProperty('--ty', ty.toFixed(3)); c.style.setProperty('--k', k.toFixed(3)); } });
+    document.querySelectorAll('svg.orn linearGradient').forEach(g => {
+      g.setAttribute('gradientTransform', `translate(${(-tx * 520).toFixed(0)} 0)`);
+      g.querySelectorAll('stop.hot').forEach(st => st.setAttribute('stop-opacity', k.toFixed(3)));
+    });
+  }
+  requestAnimationFrame(tick);
+})();
+// Vẽ lấp lánh tĩnh lên ảnh tải về (1080×1080)
+function drawStarsOnCanvas(cv, data, theme){
+  const lvl = tierLevel(data.tier); if (!lvl) return;
+  const ctx = cv.getContext('2d'), W = cv.width;
+  (data.fxStars || []).forEach(st => {
+    const cx = st.x / 100 * W, cy = st.y / 100 * cv.height, r = st.s * W / 2;
+    let fill;
+    if (lvl === 3){ fill = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      const c = theme === 'dark' ? ['#ff8fe0','#8fb8ff','#7ff0cc'] : ['#ff5fcf','#5f95ff','#33d6a8']; c.forEach((v, i) => fill.addColorStop(i / 2, v)); }
+    else fill = lvl === 1 ? (theme === 'dark' ? '#f4f7ff' : '#7f8ba6') : (theme === 'dark' ? '#ffe9a0' : '#d9a21f');
+    const P = [[.5,0],[.6,.4],[1,.5],[.6,.6],[.5,1],[.4,.6],[0,.5],[.4,.4]];
+    ctx.save(); ctx.translate(cx - r, cy - r); ctx.beginPath();
+    P.forEach(([px, py], i) => i ? ctx.lineTo(px * 2 * r, py * 2 * r) : ctx.moveTo(px * 2 * r, py * 2 * r));
+    ctx.closePath(); ctx.globalAlpha = .95; ctx.shadowBlur = r * .9; ctx.shadowColor = lvl === 2 ? '#ffd36b' : (theme === 'dark' ? '#cfe0ff' : 'rgba(255,255,255,.9)'); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  });
+}
+
 function applyCardData(cardEl, data){
   cardEl.className = 'tcard ' + data.theme;
   cardEl.style.backgroundImage = `url(${data.tpl})`;
@@ -1021,6 +1262,7 @@ function applyCardData(cardEl, data){
   // Hoa văn SVG inline: tô trực tiếp theo theme (html2canvas/serialize không đọc được CSS currentColor)
   const ornFill = data.orn || getComputedStyle(cardEl.querySelector('.tcard-tier .label')).color;
   cardEl.querySelectorAll('.orn-p').forEach(p => p.setAttribute('fill', ornFill));
+  applyFx(cardEl, data);
   // Fit now if laid out; tcardFull (display:none until modal opens) is fit on open.
   if (cardEl.offsetWidth > 0){
     requestAnimationFrame(() => fitCardSignature(cardEl));
@@ -1042,7 +1284,7 @@ function buildCard(name, tier, seedHex, assign){
   const wish = (typeof a.w === 'number' && wishes[a.w]) ? wishes[a.w] : pickBy(wishes, hx, 16);
   // Normalise tier: UPPERCASE + fix typo 'trọ' → 'trợ'
   const tierTxt = 'GÓI ' + (tier || '').replace(/^Gói\s+/i, '').replace(/trọ$/i, 'trợ').toUpperCase();
-  currentCard = { name, tier: tierTxt, tpl: pal.tpl, theme: pal.theme, orn: pal.orn, art, wish };
+  currentCard = { name, tier: tierTxt, tpl: pal.tpl, theme: pal.theme, orn: pal.orn, art, wish, fxStars: makeStars(hx, tierLevel(tierTxt)) };
   applyCardData(tcard, currentCard);
   applyCardData(document.getElementById('tcardFull'), currentCard);
   console.log('[THIỆP CHO]', name, { template: pal.tpl, theme: pal.theme, art: art && art.key, wish, tier: tierTxt });
@@ -1101,6 +1343,7 @@ async function submit(){
     return;
   }
   clearErr();
+  if (FORCE_TIER) p = { ...p, tier: FORCE_TIER };
   buildCard(p.name, p.tier, await hashEmail(v + '|card|' + CARD_SEED), CARD_SEED ? null : p.assign);
   setState('wait');
 }
@@ -1143,17 +1386,16 @@ let downloadsApi = null;
   }
 })();
 
-async function exportCardAsPNG(){
-  if (!currentCard) return;
-  const btns = document.querySelectorAll('#downloadBtn,#fcDownload');
-  const origLabels = [];
-  btns.forEach(b => { origLabels.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo ảnh…'; });
-  try {
+async function renderCardCanvas(mask){
     // Build a 1080×1080 card node inside #renderRoot
     const root = document.getElementById('renderRoot');
     root.innerHTML = '';
     const render = tcardFull.cloneNode(true);
+    if (mask) render.classList.add('mask-mode');
     render.id = 'tcardRender';
+    render.classList.add('exporting');
+    render.querySelectorAll('.orn-shine').forEach(n => n.remove());
+    if (mask){ render.querySelectorAll('.orn-p').forEach(p => { p.setAttribute('fill', '#fff'); p.removeAttribute('filter'); }); render.style.setProperty('--tc', '#fff'); }
     // Đổi id trong SVG của bản clone để không trùng id với tcardFull (đang display:none → gradient/filter không resolve)
     render.querySelectorAll('[id]').forEach(el => { const o = el.id; el.id = 'r' + o;
       render.querySelectorAll('*').forEach(n => ['fill','filter','clip-path','stroke'].forEach(at => { if (n.getAttribute(at) === `url(#${o})`) n.setAttribute(at, `url(#r${o})`); })); });
@@ -1163,6 +1405,7 @@ async function exportCardAsPNG(){
     render.style.setProperty('--cs', '1080px');
     Object.assign(render.style, { position: 'absolute', left: '0', top: '0', width: '1080px', height: '1080px', transform: 'none' });
     await Promise.all([...render.querySelectorAll('.tcard-img')].map(async im => {
+      if (mask) return;
       if (!im.complete) await new Promise(r => { im.onload = im.onerror = r; });
       const box = im.parentElement, bw = box.offsetWidth, bh = box.offsetHeight;
       const nw = im.naturalWidth, nh = im.naturalHeight; if (!bw || !bh || !nw || !nh) return;
@@ -1212,17 +1455,29 @@ async function exportCardAsPNG(){
       scale: 1, backgroundColor: null, useCORS: true, logging: false,
       imageTimeout: 15000
     });
+    const outCv = document.createElement('canvas'); outCv.width = canvas.width; outCv.height = canvas.height;
+    outCv.getContext('2d').drawImage(canvas, 0, 0);
     root.innerHTML = '';
+    return outCv;
+}
+async function exportCardAsPNG(){
+  if (!currentCard) return;
+  const btns = document.querySelectorAll('#downloadBtn,#fcDownload');
+  const origLabels = [];
+  btns.forEach(b => { origLabels.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo ảnh…'; });
+  try {
+    const outCv = await renderCardCanvas(false);
+    drawStarsOnCanvas(outCv, currentCard, currentCard.theme);
     const safeName = (currentCard.name || 'thiep').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
     const filename = `thiep-cam-on-${safeName}.png`;
     // Get PNG blob
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 0.95));
+    const blob = await new Promise(res => outCv.toBlob(res, 'image/png', 0.95));
     // Save via Claude's downloads capability
     if (downloadsApi) {
       await downloadsApi.save({ filename, data: blob });
     } else if (IN_APP_BROWSER) {
       // Trình duyệt trong Zalo/Messenger/Facebook/Instagram thường chặn tải file → hiện ảnh để nhấn giữ và lưu
-      showSaveSheet(canvas.toDataURL('image/png'));
+      showSaveSheet(outCv.toDataURL('image/png'));
     } else {
       // Fallback (local test outside artifact viewer)
       const url = URL.createObjectURL(blob);
@@ -1242,6 +1497,7 @@ async function exportCardAsPNG(){
     btns.forEach((b, i) => { b.disabled = false; b.innerHTML = origLabels[i]; });
   }
 }
+
 // Nhận diện trình duyệt nhúng trong app (Zalo, Facebook, Messenger, Instagram, Line, TikTok)
 const IN_APP_BROWSER = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|musical_ly|TikTok/i.test(navigator.userAgent);
 function showSaveSheet(src){
@@ -1255,7 +1511,7 @@ function showSaveSheet(src){
       flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'14px', padding:'20px', textAlign:'center',
       color:'#F9EFE6', fontFamily:"'HTT Body',sans-serif", fontSize:'14px', lineHeight:'1.45' });
     sh.innerHTML = '<div style="max-width:320px">Nhấn giữ vào ảnh rồi chọn <b>Lưu ảnh</b> để tải thiệp về máy.</div>'
-      + '<img alt="Thiệp cảm ơn" style="width:min(86vw,62vh);height:auto;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto;pointer-events:auto">'
+      + '<img alt="Thiệp cảm ơn" style="width:min(86vw,62vh);height:auto;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;pointer-events:auto">'
       + '<button type="button" style="border:1px solid rgba(249,239,230,.6);background:transparent;color:#F9EFE6;border-radius:999px;padding:8px 22px;font:inherit;cursor:pointer">Đóng</button>';
     sh.querySelector('button').addEventListener('click', () => { sh.style.display = 'none'; });
     document.body.appendChild(sh);
@@ -1263,6 +1519,83 @@ function showSaveSheet(src){
   sh.querySelector('img').src = src;
   sh.style.display = 'flex';
 }
+
+// ---------- Tải video: thiệp nghiêng nhẹ hai bên để thấy ánh nhũ (Gói III trở lên) ----------
+const VID_BAND = {
+  1: { dark: [[70,82,110],[255,255,255],[255,255,255],[70,82,110]], light: [[20,28,50],[255,255,255],[255,255,255],[20,28,50]] },
+  2: { dark: [[255,206,80],[255,250,215],[255,250,215],[214,150,20]], light: [[214,150,20],[255,236,160],[255,236,160],[150,98,6]] },
+  3: { dark: [[255,201,230],[191,224,255],[255,255,255],[200,245,228],[255,240,196]], light: [[192,57,159],[59,111,224],[255,255,255],[14,143,108],[168,122,0]] }
+};
+function drawBand(ctx, W, H, cx, k, lvl, theme){
+  const cols = VID_BAND[lvl][theme === 'dark' ? 'dark' : 'light'], hw = W * .17, g = ctx.createLinearGradient(cx - hw, 0, cx + hw, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  cols.forEach((c, i) => g.addColorStop(.12 + .76 * i / (cols.length - 1), `rgba(${c[0]},${c[1]},${c[2]},${k.toFixed(3)})`));
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(cx - hw, 0, hw * 2, H);
+}
+async function exportCardAsVideo(){
+  if (!currentCard || !tierLevel(currentCard.tier)) return;
+  if (typeof MediaRecorder === 'undefined'){ alert('Trình duyệt này chưa hỗ trợ tạo video. Bạn hãy thử Chrome, Edge hoặc Safari bản mới nhé.'); return; }
+  const btns = document.querySelectorAll('#videoBtn,#fcVideo'), orig = [];
+  btns.forEach(b => { orig.push(b.innerHTML); b.disabled = true; b.textContent = 'Đang tạo video…'; });
+  try {
+    const lvl = tierLevel(currentCard.tier), theme = currentCard.theme;
+    const [base, mask] = [await renderCardCanvas(false), await renderCardCanvas(true)];
+    const N = 720, F = document.createElement('canvas'); F.width = F.height = N;
+    const S = document.createElement('canvas'); S.width = S.height = N;
+    const fctx = F.getContext('2d'), sctx = S.getContext('2d');
+    const out = document.createElement('canvas'); out.width = out.height = N;
+    const octx = out.getContext('2d');
+    const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+    const rec = new MediaRecorder(out.captureStream(30), Object.assign({ videoBitsPerSecond: 5000000 }, mime ? { mimeType: mime } : {}));
+    const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(res => { rec.onstop = res; });
+    const HOLD = .5, SWAY = 4.5, TOTAL = HOLD + SWAY + .4, D = 2200, SIZE = N * .8;   // thiệp chiếm 80% khung, chừa viền để nghiêng
+    function frame(tx){
+      const k = Math.min(1, Math.abs(tx) * 2.2);
+      fctx.clearRect(0, 0, N, N); fctx.drawImage(base, 0, 0, N, N);
+      sctx.clearRect(0, 0, N, N); sctx.globalCompositeOperation = 'source-over';
+      if (k > .01) drawBand(sctx, N, N, N / 2 + tx * N * .2, k, lvl, theme);
+      sctx.globalCompositeOperation = 'destination-in'; sctx.drawImage(mask, 0, 0, N, N);
+      fctx.drawImage(S, 0, 0);
+      const bg = octx.createRadialGradient(N / 2, N / 2, N * .1, N / 2, N / 2, N * .75);
+      bg.addColorStop(0, theme === 'dark' ? '#2b2740' : '#efe6d6'); bg.addColorStop(1, theme === 'dark' ? '#0f0d18' : '#c9bda6');
+      octx.fillStyle = bg; octx.fillRect(0, 0, N, N);
+      const th = tx * .36, c = Math.cos(th), sn = Math.sin(th), step = 3, half = N / 2;
+      octx.save(); octx.shadowColor = 'rgba(0,0,0,.45)'; octx.shadowBlur = 28; octx.shadowOffsetY = 14;
+      octx.fillStyle = '#000'; octx.fillRect(half - SIZE / 2 * c * .98, half - SIZE / 2 * .97, SIZE * c * .98, SIZE * .97); octx.restore();
+      for (let x = 0; x < N; x += step){
+        const u = (x + step / 2 - half) / N * SIZE, u2 = (x + step - half) / N * SIZE, u1 = (x - half) / N * SIZE;
+        const p = u1 => { const Z = u1 * sn, s = D / (D - Z); return [half + u1 * c * s, s]; };
+        const [a, s1] = p(u1), [b] = p(u2), [, sm] = p(u), h = SIZE * sm;
+        octx.drawImage(F, x, 0, step, N, a, half - h / 2, b - a + .6, h);
+      }
+    }
+    // thiệp được vẽ nhỏ lại SIZE: dùng ảnh gốc co về SIZE bằng cách scale nguồn khi vẽ strip
+    const t0 = performance.now(); rec.start();
+    await new Promise(res => {
+      (function loop(){
+        const t = (performance.now() - t0) / 1000;
+        if (t >= TOTAL){ res(); return; }
+        const tt = Math.max(0, Math.min(SWAY, t - HOLD)) / SWAY;
+        frame(Math.sin(tt * Math.PI * 2) * .9);
+        requestAnimationFrame(loop);
+      })();
+    });
+    frame(0); await new Promise(r => setTimeout(r, 120)); rec.stop(); await done;
+    const type = (rec.mimeType || mime || 'video/webm'), ext = /mp4/.test(type) ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type });
+    const safeName = (currentCard.name || 'thiep').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
+    const filename = `thiep-cam-on-${safeName}.${ext}`;
+    if (downloadsApi) await downloadsApi.save({ filename, data: blob });
+    else { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+  } catch (err) {
+    console.error('Video failed', err);
+    if (!(err && err.message && /denied|refused/i.test(err.message))) alert('Không tạo được video. Thử lại nhé.');
+  } finally { btns.forEach((b, i) => { b.disabled = false; b.innerHTML = orig[i]; }); }
+}
+document.getElementById('videoBtn').addEventListener('click', exportCardAsVideo);
+document.getElementById('fcVideo').addEventListener('click', exportCardAsVideo);
 document.getElementById('downloadBtn').addEventListener('click', exportCardAsPNG);
 document.getElementById('fcDownload').addEventListener('click', exportCardAsPNG);
 
@@ -1433,6 +1766,9 @@ requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('
   setState = function(s){ if (s!==state) stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'); return _setState(s); };
   window.addEventListener('resize', ()=>stage.querySelectorAll('.pc').forEach(pc=>pc.style.translate='0px 0px'));
 })();
+
+['copy','cut','dragstart','selectstart'].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('input,textarea,.cap-field')) e.preventDefault(); }));
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.tcard,.pc')) e.preventDefault(); });
 </script>
 </body>
 </html>
