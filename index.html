@@ -540,6 +540,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .cap-modal.open{display:flex}
 /* Nút chuyển ngôn ngữ (chỉ đổi chữ trang; thiệp luôn tiếng Việt) */
 #langSwitch{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:50;display:flex;padding:3px;gap:2px;border-radius:999px;background:rgba(254,254,254,.82);box-shadow:0 3px 10px rgba(51,45,79,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 11px/1 'HTT Body',sans-serif;letter-spacing:.08em}
+html.m #langSwitch{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:14px;transform:scale(.78);transform-origin:left bottom}
 #langSwitch button{border:0;background:none;margin:0;padding:7px 10px;border-radius:999px;color:var(--navy);font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #langSwitch button[aria-pressed="true"]{background:var(--navy);color:#F9EFE6;cursor:default}
 #langSwitch button:focus-visible{outline:2px solid #EB9363;outline-offset:1px}
@@ -1841,11 +1842,15 @@ function fit(){
     const f = document.querySelector('.footer').getBoundingClientRect();
     sw.style.left = '14px';
     sw.style.transform = 'scale(.78)'; sw.style.transformOrigin = 'left center';
+    sw.style.bottom = 'auto';
     sw.style.top = Math.round((f.top + f.bottom - sw.offsetHeight) / 2) + 'px';
-  } else { sw.style.left = sw.style.top = sw.style.transform = sw.style.transformOrigin = ''; }
+  } else { sw.style.left = sw.style.top = sw.style.bottom = sw.style.transform = sw.style.transformOrigin = ''; }
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', fit);
+window.addEventListener('load', fit);
+window.addEventListener('pageshow', fit);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 fit();
 if (document.fonts) document.fonts.ready.then(fit);   // nút VI/EN đổi bề rộng khi font tải xong
 requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('no-anim')));
