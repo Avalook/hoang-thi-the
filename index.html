@@ -120,14 +120,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#F1E6D2 url(
 /* MOBILE closed */
 .mobile[data-state="closed"] .pc-1{left:-18px;top:176px;width:150px;height:102px;transform:rotate(-8deg);opacity:1}
 .mobile[data-state="closed"] .pc-4{left:258px;top:170px;width:150px;height:100px;transform:rotate(8deg);opacity:1}
-.mobile[data-state="closed"] .pc-3{left:-16px;top:596px;width:132px;height:86px;transform:rotate(-7deg);opacity:1}
-.mobile[data-state="closed"] .pc-5{left:272px;top:590px;width:132px;height:88px;transform:rotate(7deg);opacity:1}
+.mobile[data-state="closed"] .pc-3{left:-16px;top:596px;width:calc(132px * var(--ps));height:calc(86px * var(--ps));transform:rotate(-7deg);opacity:1}
+.mobile[data-state="closed"] .pc-5{left:calc(404px - 132px * var(--ps));top:590px;width:calc(132px * var(--ps));height:calc(88px * var(--ps));transform:rotate(7deg);opacity:1}
 .mobile[data-state="closed"] .pc-2{left:-120px;top:420px;width:100px;height:136px;transform:rotate(-10deg);opacity:0;pointer-events:none}
 
 /* MOBILE email — 3 visible */
-.mobile[data-state="email"] .pc-1{left:-50px;top:548px;width:180px;height:122px;transform:rotate(-9deg);opacity:1}
-.mobile[data-state="email"] .pc-4{left:262px;top:562px;width:170px;height:113px;transform:rotate(10deg);opacity:1}
-.mobile[data-state="email"] .pc-3{left:122px;top:602px;width:150px;height:100px;transform:rotate(3deg);opacity:1}
+.mobile[data-state="email"] .pc-1{left:-50px;top:548px;width:calc(180px * var(--ps));height:calc(122px * var(--ps));transform:rotate(-9deg);opacity:1}
+.mobile[data-state="email"] .pc-4{left:calc(432px - 170px * var(--ps));top:562px;width:calc(170px * var(--ps));height:calc(113px * var(--ps));transform:rotate(10deg);opacity:1}
+.mobile[data-state="email"] .pc-3{left:calc(197px - 75px * var(--ps));top:602px;width:calc(150px * var(--ps));height:calc(100px * var(--ps));transform:rotate(3deg);opacity:1}
 .mobile[data-state="email"] .pc-2,.mobile[data-state="email"] .pc-5{opacity:0}
 
 /* Wait + Card: all postcards hidden */
@@ -417,7 +417,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 /* --- Stepper (vintage ticket strip) --- */
 .stepper{position:absolute;z-index:9;display:flex;align-items:center;transition:opacity .4s,top .6s;box-sizing:border-box;background:none;border-radius:0;box-shadow:none}
 .desktop .stepper{left:340px;top:600px;width:600px;gap:10px;padding:9px 22px}
-.mobile .stepper{left:96px;top:713px;width:198px;gap:6px;padding:6px 12px}
+.mobile .stepper{left:96px;top:728px;width:198px;gap:6px;padding:6px 12px}
 .stepper .step{display:flex;align-items:center}
 .desktop .stepper .step{gap:10px}
 .stepper .dot{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'HTT Head',sans-serif;background:var(--cream);color:var(--navy);border:1.5px solid var(--navy);box-shadow:0 0 0 2.5px var(--cream),0 0 0 4px rgba(51,45,79,.55);transition:all .4s}
@@ -443,7 +443,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 [data-state="email"] .step1,[data-state="wait"] .step1,[data-state="wait"] .step2,[data-state="card"] .step1,[data-state="card"] .step2{opacity:.35}
 [data-state="card"] .stepper{opacity:0;pointer-events:none}
 .desktop[data-state="email"] .stepper,.desktop[data-state="card"] .stepper{top:632px}
-.mobile[data-state="email"] .stepper,.mobile[data-state="card"] .stepper{top:713px}
+.mobile[data-state="email"] .stepper,.mobile[data-state="card"] .stepper{top:728px}
 
 /* --- Share row (card state) --- */
 .share-row{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s .5s;z-index:11}
@@ -483,7 +483,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 /* --- Restart --- */
 .restart{position:absolute;z-index:14;opacity:0;pointer-events:none;transition:opacity .4s .7s;background:transparent;border:1.5px dotted var(--navy);color:var(--navy);border-radius:999px;padding:4px 12px;height:24px;box-sizing:border-box;font-family:'HTT Body',sans-serif;font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .desktop .restart{left:44px;bottom:1px}   /* same row as the copyright, same side margin as the corner logo */
-.mobile .restart{left:50%;transform:translateX(-50%);bottom:48px}   /* centred just above the copyright */
+.mobile .restart{left:50%;transform:translateX(-50%);bottom:42px}   /* centred just above the copyright */
 [data-state="card"] .restart,[data-state="email"] .restart{opacity:.85;pointer-events:auto}
 .restart:hover{opacity:1;background:var(--cream)}
 
@@ -498,7 +498,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .drag-hint span{font-size:19px;line-height:1.1;transform:rotate(-3deg);opacity:.9}
 .drag-hint svg{width:42px;height:25px;margin:10px 0 0 129px;transform:rotate(62deg);overflow:visible;opacity:.85}
 .desktop .drag-hint{left:1004px;top:166px;margin-left:calc(var(--dx) * 1.55)}
-.mobile .drag-hint{left:122px;top:616px;margin-top:var(--dy);flex-direction:column;align-items:center;width:150px}
+.mobile .drag-hint{left:122px;top:624px;margin-top:calc(var(--dy) * .78);flex-direction:column;align-items:center;width:150px}
 .mobile .drag-hint span{font-size:14px;white-space:normal;width:150px;text-align:center;margin-top:0;text-wrap:balance}
 .mobile .drag-hint svg{width:30px;height:18px;margin:6px 0 0 70px;transform:rotate(-4deg)}
 .drag-hint.used,[data-state="email"] .drag-hint,[data-state="wait"] .drag-hint,[data-state="card"] .drag-hint{opacity:0}
@@ -514,7 +514,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .mobile .tilt-hint svg{margin:6px 0 0 0;transform:rotate(90deg)}
 
 /* ===== Responsive stage: keep the middle centred, spread photos into extra width/height ===== */
-#stage{--dx:0px;--dy:0px;--dyc:0px}
+#stage{--dx:0px;--dy:0px;--dyc:0px;--ps:1}
 .desktop .logo,.desktop .env-closed,.desktop .env-open,.desktop .env-pocket,.desktop .email-card,
 .desktop .tcard,.desktop .tape,.desktop .stepper{margin-left:var(--dx)}
 .desktop .pc-1,.desktop .pc-2,.desktop .pc-3{margin-left:calc(var(--dx) * .45)}
@@ -525,7 +525,7 @@ input,textarea,.cap-field,.cap-field *{-webkit-user-select:text;user-select:text
 .mobile .pc{margin-top:calc(var(--dy) * .75)}
 .mobile[data-state="closed"] .pc-1,.mobile[data-state="closed"] .pc-4{margin-top:calc(var(--dy) * .25)}
 /* photos sitting in the gold band follow the band/stepper 1:1 so they never run into the 1-2-3 stepper */
-.mobile[data-state="closed"] .pc-3,.mobile[data-state="closed"] .pc-5,.mobile[data-state="email"] .pc-1,.mobile[data-state="email"] .pc-3,.mobile[data-state="email"] .pc-4{margin-top:var(--dy)}
+.mobile[data-state="closed"] .pc-3,.mobile[data-state="closed"] .pc-5,.mobile[data-state="email"] .pc-1,.mobile[data-state="email"] .pc-3,.mobile[data-state="email"] .pc-4{margin-top:calc(var(--dy) * .78)}
 .mobile .tcard{margin-top:var(--dyc)}
 .mobile .share-row{margin-top:var(--dy)}
 
@@ -1816,6 +1816,7 @@ function fit(){
   stage.style.setProperty('--dx', (useMobile ? 0 : (w-1280)/2) + 'px');
   const dy = useMobile ? h-844 : 0;
   stage.style.setProperty('--dy', dy + 'px');
+  stage.style.setProperty('--ps', Math.max(.74, Math.min(1, 1 + dy/500)).toFixed(3));   // ảnh dải vàng nhỏ lại một chút trên màn hình thấp để các phần không dính nhau
   stage.style.setProperty('--dyc', (dy < 0 ? Math.max(dy, -148) : dy*0.5) + 'px');   // card never rises above ~92px, so it clears the CTA   // thank-you card block: follow short screens fully, tall ones halfway
   const scale = Math.min(vw/w, vh/h);
   stage.style.transform = `scale(${scale})`;
