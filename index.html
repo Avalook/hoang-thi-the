@@ -1569,10 +1569,14 @@ async function exportCardAsVideo(){
       octx.fillStyle = bg; octx.fillRect(0, 0, N, N);
       const th = tx * .36, c = Math.cos(th), sn = Math.sin(th), step = 3, half = N / 2;
       octx.save(); octx.shadowColor = 'rgba(0,0,0,.45)'; octx.shadowBlur = N * .039; octx.shadowOffsetY = N * .019;
-      octx.fillStyle = '#000'; octx.fillRect(half - SIZE / 2 * c * .98, half - SIZE / 2 * .97, SIZE * c * .98, SIZE * .97); octx.restore();
+      const p = u1 => { const Z = u1 * sn, s = D / (D - Z); return [half + u1 * c * s, s]; };
+      // Bóng đổ theo đúng hình thang của thiệp đang nghiêng (trước vẽ hình chữ nhật nên lòi mảng đen ở cạnh xa)
+      const [xl, sl] = p(-SIZE / 2 * .98), [xr, sr] = p(SIZE / 2 * .98), hl = SIZE * sl * .97 / 2, hr = SIZE * sr * .97 / 2;
+      octx.fillStyle = '#000'; octx.beginPath();
+      octx.moveTo(xl, half - hl); octx.lineTo(xr, half - hr); octx.lineTo(xr, half + hr); octx.lineTo(xl, half + hl);
+      octx.closePath(); octx.fill(); octx.restore();
       for (let x = 0; x < N; x += step){
         const u = (x + step / 2 - half) / N * SIZE, u2 = (x + step - half) / N * SIZE, u1 = (x - half) / N * SIZE;
-        const p = u1 => { const Z = u1 * sn, s = D / (D - Z); return [half + u1 * c * s, s]; };
         const [a, s1] = p(u1), [b] = p(u2), [, sm] = p(u), h = SIZE * sm;
         octx.drawImage(F, x, 0, step, N, a, half - h / 2, b - a + .6, h);
       }
